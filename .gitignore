@@ -1,3 +1,5 @@
 /.env
 /ollama_data/
 /open-webui-data/
+/.open-webui-restore-*/
+/.open-webui-recovery-*/
