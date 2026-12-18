@@ -20,6 +20,8 @@ docker compose up -d ollama
 
 The first command prepares all six models for the Flint screen. The second prepares the three needed for the Flint long-context suite. Check available model-volume space before downloading the full lineup. The [Qwen3.8 Flash Next profile](qwen3.8-flash-next/README.md#prepare-the-models) includes two split GGUF imports. The setup scripts leave model removal to the operator. The runner records the digests it actually sees.
 
+If an Ollama pull ends with EOF, the candidate setup script retries up to three times so Ollama can resume from its saved download.
+
 ## Run a suite
 
 Run from the repository root. The defaults address the local API and create a unique output directory under `benchmark-runs/`. Use `--out` to name a new directory yourself.
