@@ -3,3 +3,5 @@
 /open-webui-data/
 /.open-webui-restore-*/
 /.open-webui-recovery-*/
+/benchmark-runs/
+__pycache__/
