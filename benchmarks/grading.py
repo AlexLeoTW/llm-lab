@@ -4,7 +4,7 @@ import json
 import re
 
 
-VERSION = 1
+VERSION = 2
 
 
 def same_value(actual, expected):
@@ -65,7 +65,9 @@ def grade(trial, record):
             actual = structured_calls(response["message"])
         else:
             content = response.get("response", response.get("message", {}).get("content", ""))
-            actual = final_json(content)["answer"]
+            actual = final_json(content)
+            if trial.get("answer_format") != "json":
+                actual = actual["answer"]
     except (AttributeError, KeyError, TypeError, ValueError):
         return "malformed"
     return "passed" if same_value(actual, expected) else "incorrect"

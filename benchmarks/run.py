@@ -17,6 +17,7 @@ from urllib.request import Request, urlopen
 from uuid import uuid4
 
 import flint
+import qwen
 from grading import VERSION as GRADER_VERSION
 from host import hardware, memory_sampler
 from profiles import ROOT, load_profile, select_models
@@ -24,7 +25,7 @@ from profiles import ROOT, load_profile, select_models
 
 SCHEMA_VERSION = 1
 WARMUP = "Warm-up only: reply OK."
-WORKLOADS = {"flint": flint}
+WORKLOADS = {"flint": flint, "qwen": qwen}
 
 
 class OllamaError(RuntimeError):
@@ -60,49 +61,6 @@ def append_jsonl(stream, data):
     print(json.dumps(data, ensure_ascii=False), file=stream, flush=True)
 
 
-def build_trials(profile, suite):
-    workload = WORKLOADS[profile["workload"]]
-    for context in suite["contexts"]:
-        for repeat in range(1, suite["repeats"] + 1):
-            yield {
-                "id": f"throughput-{context}-{repeat}",
-                "kind": "throughput",
-                "repeat": repeat,
-                "endpoint": "generate",
-                "payload": {
-                    "prompt": workload.speed_prompt(context, repeat, suite["chars_per_context_token"]),
-                    "options": {**profile["sampling"], "num_ctx": context, "num_predict": suite["output"]},
-                },
-            }
-    if not suite["quality"]:
-        return
-    quality = profile["quality"]
-    options = {**profile["sampling"], "num_ctx": quality["context"], "num_predict": quality["output"]}
-    for name, question, expected in workload.QUESTIONS:
-        yield {
-            "id": name,
-            "kind": "coding",
-            "endpoint": "generate",
-            "payload": {
-                "prompt": question + '\nReturn only a JSON object with one key "answer" containing the answer. No markdown or explanation.',
-                "options": options,
-            },
-            "expected": expected,
-        }
-    for name, question, tool, arguments in workload.TOOL_CASES:
-        yield {
-            "id": name,
-            "kind": "tool",
-            "endpoint": "chat",
-            "payload": {
-                "messages": [{"role": "user", "content": question}],
-                "tools": workload.TOOLS,
-                "options": options,
-            },
-            "expected": [{"name": tool, "arguments": arguments}],
-        }
-
-
 def git_output(*args):
     try:
         result = subprocess.run(
@@ -124,7 +82,7 @@ def source_metadata(profile_name):
     }
 
 
-def run_info(args, models, started, out):
+def run_info(args, models, started, out, trials):
     hostname = platform.node()
     return {
         "schema_version": SCHEMA_VERSION,
@@ -144,7 +102,7 @@ def run_info(args, models, started, out):
         "suite": args.suite,
         "models": models,
         "think": args.think,
-        "warmup_prompt": WARMUP,
+        "warmup_prompt": WARMUP if any(trial["kind"] == "throughput" for trial in trials) else None,
         "timeout_seconds": args.timeout,
         "ollama_url": args.url,
     }
@@ -173,10 +131,27 @@ def unload(api, model):
         sleep(0.5)
 
 
+def thinking_value(think):
+    return {"on": True, "off": False}.get(think, think)
+
+
+def validate_chat(metadata, required, think, trials):
+    if not required:
+        return
+    for field, expected in required.items():
+        if metadata.get(field) != expected:
+            raise OllamaError(f"Expected {field}={expected!r}. Check the model and run setup_candidates.sh.")
+    levels = (metadata.get("thinking") or {}).get("values", [])
+    if thinking_value(think) not in levels:
+        raise OllamaError(f"Model does not advertise think={think!r}. Available values: {levels}")
+    if any("tools" in trial["payload"] for trial in trials) and "tools" not in metadata.get("capabilities", []):
+        raise OllamaError("The selected suite requires native tool calling.")
+
+
 def infer(api, endpoint, model, think, payload):
     request_body = {**payload, "model": model, "stream": False, "keep_alive": "10m"}
     if think != "auto":
-        request_body["think"] = {"on": True, "off": False}.get(think, think)
+        request_body["think"] = thinking_value(think)
     response = api(endpoint, request_body)
     field, expected_type = ("message", dict) if endpoint == "chat" else ("response", str)
     if response.get("done") is not True or not isinstance(response.get(field), expected_type):
@@ -204,7 +179,7 @@ def run_trial(api, model, trial, think, record):
         record["telemetry_error"] = str(error)
 
 
-def run_model(api, alias, model, manifest, trials, args, out):
+def run_model(api, alias, model, manifest, trials, required_chat, args, out):
     model_dir = out / alias
     model_dir.mkdir()
     metadata = {"tag": model, "manifest": manifest, "status": "running"}
@@ -218,6 +193,7 @@ def run_model(api, alias, model, manifest, trials, args, out):
             raise OllamaError(f"{model} must be a local model with a known digest")
         require_idle(api)
         metadata["show"] = api("show", {"model": model})
+        validate_chat(metadata["show"], required_chat, args.think, trials)
         with memory_sampler(args.local_ollama) as memory:
             metadata["host_memory"] = memory
             with (model_dir / "results.jsonl").open("x", encoding="utf-8") as stream:
@@ -264,10 +240,10 @@ def run_model(api, alias, model, manifest, trials, args, out):
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile")
-    parser.add_argument("--suite", default="screen")
+    parser.add_argument("--suite", help="suite from the profile")
     parser.add_argument("--models", nargs="+", metavar="ALIAS")
     parser.add_argument("--url", default="http://127.0.0.1:11434")
-    parser.add_argument("--think", default="auto", help="auto, on, off, or a model-supported thinking level")
+    parser.add_argument("--think", help="auto, on, off, or a model-supported thinking level")
     parser.add_argument("--timeout", type=float, default=7200, help="inference socket timeout in seconds")
     parser.add_argument("--out", type=Path, help="new directory for raw run output")
     placement = parser.add_mutually_exclusive_group()
@@ -293,18 +269,23 @@ def main():
     parser, args = parse_args()
     try:
         profile = load_profile(args.profile)
+        args.suite = args.suite or profile.get("default_suite", "screen")
+        args.think = args.think or profile.get("think", "auto")
+        required_chat = profile.get("required_chat", {})
+        if required_chat and args.think == "auto":
+            raise ValueError("This profile requires an explicit thinking level")
         if args.suite not in profile["suites"]:
             raise ValueError(f"Choose one of these suites: {', '.join(profile['suites'])}")
         suite = profile["suites"][args.suite]
         models = select_models(profile, args.models or suite["models"])
-        trials = list(build_trials(profile, suite))
+        trials = list(WORKLOADS[profile["workload"]].build_trials(profile, suite, args.suite))
     except (OSError, ValueError) as error:
         parser.error(str(error))
     started = datetime.now(timezone.utc)
     run_id = f"{started:%Y%m%dT%H%M%SZ}-{args.profile}-{args.suite}-{uuid4().hex[:8]}"
     out = args.out or ROOT / "benchmark-runs" / run_id
     out.mkdir(parents=True, exist_ok=False)
-    info = run_info(args, models, started, out)
+    info = run_info(args, models, started, out, trials)
     write_json(out / "run.json", info)
     print(f"Writing results to {out.resolve()}", flush=True)
     with (out / "trials.jsonl").open("x", encoding="utf-8") as stream:
@@ -323,7 +304,7 @@ def main():
         write_json(out / "run.json", info)
         complete = []
         for alias, tag in models.items():
-            complete.append(run_model(api, alias, tag, manifests.get(tag.casefold()), trials, args, out))
+            complete.append(run_model(api, alias, tag, manifests.get(tag.casefold()), trials, required_chat, args, out))
         info["status"] = "complete" if all(complete) else "partial"
     except (OllamaError, OSError, KeyError) as error:
         info.update(status="failed", error=str(error))

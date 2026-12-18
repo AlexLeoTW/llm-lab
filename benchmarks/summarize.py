@@ -64,38 +64,48 @@ def valid_responses(records):
     return [record for record in records if "response" in record and "error" not in record]
 
 
-def throughput_row(alias, context, records, expected):
+def performance_row(alias, group, records):
+    trial = group[0]
+    kind = trial["kind"]
+    options = trial["payload"]["options"]
+    context, output = options["num_ctx"], options["num_predict"]
+    throughput = kind == "throughput"
     successes = valid_responses(records)
     responses = [record["response"] for record in successes]
     allocations = [record.get("running_model") or {} for record in successes]
     potential_truncations = sum(
-        response["prompt_eval_count"] + expected["output"] >=
+        response["prompt_eval_count"] + output >=
         (allocation.get("context_length") or context) - 64
         for response, allocation in zip(responses, allocations)
         if response.get("prompt_eval_count") is not None
     )
     shorter_outputs = sum(
-        response["eval_count"] < expected["output"] * 0.8
+        response["eval_count"] < output * 0.8
         for response in responses if response.get("eval_count") is not None
     )
     gpu = [
         100 * item["size_vram"] / item["size"]
         for item in allocations if item.get("size") and item.get("size_vram") is not None
     ]
+    flags = [f"{potential_truncations} near context limit"]
+    if throughput:
+        flags.append(f"{shorter_outputs} short output")
+    label = [alias] if throughput else [alias, kind]
+    load_field = "warmup_response" if throughput else "response"
     return row(
-        alias, f"{context:,}", measured_range(item.get("context_length") for item in allocations),
-        f"{len(successes)}/{expected['count']}",
+        *label, f"{context:,}", measured_range(item.get("context_length") for item in allocations),
+        f"{len(successes)}/{len(group)}",
         measured_range(item.get("prompt_eval_count") for item in responses),
         measured_range(item.get("eval_count") for item in responses),
         metric_median(prefill(item) for item in responses),
         metric_median(rate(item.get("eval_count"), item.get("eval_duration")) for item in responses),
         metric_median(
-            warmup["load_duration"] / 1e9
-            for record in successes if (warmup := record.get("warmup_response", {})).get("load_duration") is not None
+            response["load_duration"] / 1e9
+            for record in successes if (response := record.get(load_field, {})).get("load_duration") is not None
         ),
         metric_median(record.get("wall_seconds") for record in successes),
         metric_median(gpu, "%"),
-        f"{potential_truncations} near context limit, {shorter_outputs} short output" if successes else "—",
+        ", ".join(flags) if successes else "—",
     )
 
 
@@ -128,15 +138,14 @@ def summarize(directory):
     if not trials_file.exists():
         raise ValueError(f"No trial definitions in {directory}")
     trials = list(read_jsonl(trials_file))
-    throughput = {}
+    performance = {}
+    quality = {}
     for trial in trials:
-        if trial["kind"] == "throughput":
-            options = trial["payload"]["options"]
-            throughput.setdefault(options["num_ctx"], []).append(trial)
-    quality = {
-        kind: [trial for trial in trials if trial["kind"] == kind]
-        for kind in ("coding", "tool")
-    }
+        kind = trial["kind"]
+        options = trial["payload"]["options"]
+        performance.setdefault((kind, options["num_ctx"], options["num_predict"]), []).append(trial)
+        if "expected" in trial:
+            quality.setdefault(kind, []).append(trial)
     lines = [
         f"## {info['profile']} / {info['suite']} / {info['run_id']}", "",
         f"- Run status `{info['status']}`",
@@ -153,10 +162,12 @@ def summarize(directory):
     if info.get("error"):
         lines.append(f"- Run error {info['error']}")
     model_rows = table("Alias", "Tag", "Ollama digest", "Status", "Minimum host RAM available (GiB)", "Peak host swap used (GiB)")
-    throughput_rows = table(
-        "Model", "Requested ctx", "Allocated ctx", "Responses / planned", "Input tokens", "Output tokens",
+    performance_columns = (
+        "Requested ctx", "Allocated ctx", "Responses / planned", "Input tokens", "Output tokens",
         "Median prefill t/s", "Median decode t/s", "Median load (s)", "Median wall (s)", "Median GPU allocation", "Flags",
     )
+    throughput_rows = []
+    scored_performance_rows = []
     quality_rows = table(
         "Model", "Check", "Passed / planned", "Incorrect", "Malformed", "Truncated", "Request errors",
         "Missing", "Median correct wall (s)",
@@ -182,16 +193,15 @@ def summarize(directory):
             metadata.get("status") or ("unfinished" if records else "not started"),
             gib(memory.get("min_ram_available_kib")), gib(memory.get("peak_swap_used_kib")),
         ))
-        for context, group in throughput.items():
+        for (kind, _, _), group in performance.items():
             present = [records[trial["id"]] for trial in group if trial["id"] in records]
-            output = group[0]["payload"]["options"]["num_predict"]
-            throughput_rows.append(throughput_row(alias, context, present, {"count": len(group), "output": output}))
+            rows = throughput_rows if kind == "throughput" else scored_performance_rows
+            rows.append(performance_row(alias, group, present))
             old_cache_counters |= any(
                 "prompt_eval_cached_count" not in record["response"] for record in valid_responses(present)
             )
         for kind, group in quality.items():
-            if group:
-                quality_rows.append(quality_row(alias, kind, group, records, quality_issues))
+            quality_rows.append(quality_row(alias, kind, group, records, quality_issues))
         for field in ("error", "cleanup_error"):
             if field in metadata:
                 notes.append(f"- {alias} {field} — {metadata[field]}")
@@ -202,11 +212,16 @@ def summarize(directory):
                 if field in record:
                     notes.append(f"- {alias} / {trial_id} — {record[field]}")
     lines.extend(["", "### Models and host memory", "", *model_rows])
-    if throughput:
-        lines.extend(["", "### Throughput", "", *throughput_rows])
+    if throughput_rows:
+        lines.extend(["", "### Throughput", "", *table("Model", *performance_columns), *throughput_rows])
+    if scored_performance_rows:
+        lines.extend([
+            "", "### Scored task performance", "",
+            *table("Model", "Check", *performance_columns), *scored_performance_rows,
+        ])
     if old_cache_counters:
         lines.extend(["", "Some responses omit the cached-token count. Their prefill rate uses all reported input tokens."])
-    if any(quality.values()):
+    if quality:
         lines.extend(["", "### Quality", "", *quality_rows])
     if quality_issues:
         lines.extend([

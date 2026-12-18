@@ -28,6 +28,22 @@ class GradeTests(unittest.TestCase):
             "passed",
         )
 
+    def test_scores_direct_json_from_chat(self):
+        trial = {"kind": "reasoning", "answer_format": "json", "expected": [381, 1000]}
+        self.assertEqual(
+            grade(trial, {"response": {"message": {"content": "[381, 1000]", "thinking": "Working"}}}),
+            "passed",
+        )
+        self.assertEqual(
+            grade(trial, {"response": {"message": {"content": '{"answer": [381, 1000]}'}}}),
+            "incorrect",
+        )
+
+    def test_scores_direct_json_string(self):
+        trial = {"kind": "coding", "answer_format": "json", "expected": "green"}
+        response = {"message": {"content": '```json\n"green"\n```'}}
+        self.assertEqual(grade(trial, {"response": response}), "passed")
+
     def test_distinguishes_invalid_outcomes(self):
         self.assertEqual(self.generated('<think>{"answer": [true, 2]}', done_reason="length"), "truncated")
         self.assertEqual(self.generated('<think>{"answer": [true, 2]}'), "malformed")

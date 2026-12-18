@@ -58,3 +58,45 @@ export const example{i} = {{ id: "item-{i:06d}", count: {i % 101}, active: true 
         i += 1
     blocks.append('''\nTask: Write a detailed TypeScript testing and refactoring plan for this codebase. Include at least 20 concrete examples with test cases and explain each. Continue until all examples are covered; do not stop after a short summary. Begin now.''')
     return ''.join(blocks)
+
+
+def build_trials(profile, suite, _suite_name):
+    for context in suite["contexts"]:
+        for repeat in range(1, suite["repeats"] + 1):
+            yield {
+                "id": f"throughput-{context}-{repeat}",
+                "kind": "throughput",
+                "repeat": repeat,
+                "endpoint": "generate",
+                "payload": {
+                    "prompt": speed_prompt(context, repeat, suite["chars_per_context_token"]),
+                    "options": {**profile["sampling"], "num_ctx": context, "num_predict": suite["output"]},
+                },
+            }
+    if not suite["quality"]:
+        return
+    quality = profile["quality"]
+    options = {**profile["sampling"], "num_ctx": quality["context"], "num_predict": quality["output"]}
+    for name, question, expected in QUESTIONS:
+        yield {
+            "id": name,
+            "kind": "coding",
+            "endpoint": "generate",
+            "payload": {
+                "prompt": question + '\nReturn only a JSON object with one key "answer" containing the answer. No markdown or explanation.',
+                "options": options,
+            },
+            "expected": expected,
+        }
+    for name, question, tool, arguments in TOOL_CASES:
+        yield {
+            "id": name,
+            "kind": "tool",
+            "endpoint": "chat",
+            "payload": {
+                "messages": [{"role": "user", "content": question}],
+                "tools": TOOLS,
+                "options": options,
+            },
+            "expected": [{"name": tool, "arguments": arguments}],
+        }

@@ -1,0 +1,43 @@
+{
+  "workload": "qwen",
+  "default_suite": "quick",
+  "think": "xhigh",
+  "required_chat": {
+    "renderer": "qwen3.8",
+    "parser": "qwen3.5"
+  },
+  "models": {
+    "q4": "qwen3.8-flash-next:125b-a6b-q4_K_M",
+    "iq4": "qwen3.8-flash-next:ud-iq4-xs",
+    "iq3": "qwen3.8-flash-next:ud-iq3-xxs"
+  },
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_penalty": 1.0,
+    "draft_num_predict": 0
+  },
+  "suites": {
+    "quick": {
+      "models": ["q4", "iq4", "iq3"],
+      "context": 32768,
+      "output": 8192,
+      "repeats": 1
+    },
+    "full": {
+      "models": ["q4", "iq4", "iq3"],
+      "context": 32768,
+      "output": 8192,
+      "repeats": 3
+    },
+    "long": {
+      "models": ["q4", "iq4", "iq3"],
+      "context": 262144,
+      "output": 8192,
+      "repeats": 1
+    }
+  }
+}

@@ -18,7 +18,7 @@ docker compose up -d ollama
 ./setup_candidates.sh flint-v1.1 q4 q6 q8
 ```
 
-The first command prepares all six models for the screen. The second prepares only the three needed for the long-context suite. Check available model-volume space before downloading the full lineup. Each script uses installed tags as-is and leaves model removal to the operator. The runner records the digests it actually sees.
+The first command prepares all six models for the Flint screen. The second prepares the three needed for the Flint long-context suite. Check available model-volume space before downloading the full lineup. The [Qwen3.8 Flash Next profile](qwen3.8-flash-next/README.md#prepare-the-models) includes two split GGUF imports. The setup scripts leave model removal to the operator. The runner records the digests it actually sees.
 
 ## Run a suite
 
@@ -72,4 +72,4 @@ Use these sections for each comparison:
 5. **Interpretation and limits.** Explain the practical trade-offs and the limits of comparing different model versions, runners, or hosts.
 6. **Reproduction and evidence.** Give the commands, run IDs, archive locations, and checksums.
 
-See the [Flint 1.1 report](flint-v1.1/report.md) for the first comparison.
+See the [Flint 1.1 report](flint-v1.1/report.md) and the [Qwen3.8 Flash Next comparison](qwen3.8-flash-next/README.md).
