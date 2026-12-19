@@ -94,4 +94,12 @@ for model in "${candidates[@]}"; do
         status=1
     fi
 done </dev/null
+
+installed=$(docker compose exec -T ollama ollama list </dev/null | awk 'NR > 1 { print $1 }')
+for model in "${candidates[@]}"; do
+    if ! grep -Fxiq -- "$model" <<< "$installed"; then
+        printf 'Missing from Ollama after setup: %s\n' "$model" >&2
+        status=1
+    fi
+done
 exit "$status"

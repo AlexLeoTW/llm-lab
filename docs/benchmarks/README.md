@@ -18,13 +18,15 @@ docker compose up -d ollama
 ./setup_candidates.sh flint-v1.1 q4 q6 q8
 ```
 
-The first command prepares all six models for the Flint screen. The second prepares the three needed for the Flint long-context suite. Check available model-volume space before downloading the full lineup. The [Qwen3.8 Flash Next profile](qwen3.8-flash-next/README.md#prepare-the-models) includes two split GGUF imports. The [Inkling 2 Mini profile](inkling-2-mini/README.md#reproduction-and-evidence) defaults to three general-purpose candidates and offers an opt-in Q8_0 pair for later harness tests. The setup scripts leave model removal to the operator. The runner records the digests it actually sees.
+The first command prepares all six models for the Flint screen. The second prepares the three needed for the Flint long-context suite. Check available model-volume space before downloading the full lineup. The [Qwen3.8 Flash Next profile](qwen3.8-flash-next/README.md#prepare-the-models) includes two split GGUF imports. The [Inkling 2 Mini profile](inkling-2-mini/README.md#reproduction-and-evidence) defaults to three general-purpose candidates and offers an opt-in Q8_0 pair for later harness tests. Candidate setup verifies that every requested tag is listed by Ollama. The setup scripts leave model removal to the operator.
 
 If an Ollama pull ends with EOF, the candidate setup script retries up to three times so Ollama can resume from its saved download.
 
 ## Run a suite
 
 Run from the repository root. The defaults address the local API and create a unique output directory under `benchmark-runs/`. Use `--out` to name a new directory yourself.
+
+The runner checks that all selected model tags are present before inference. If any are missing, it records them in the run manifest and prints a setup command for those aliases. Use `--models` to run an intentional subset. Completed runs record the installed model digests.
 
 ```sh
 python3 benchmarks/run.py flint-v1.1 --suite smoke --local-ollama

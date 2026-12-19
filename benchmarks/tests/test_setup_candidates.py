@@ -16,6 +16,8 @@ class SetupCandidatesTests(unittest.TestCase):
         scratch = Path(directory.name)
         self.log = scratch / "docker.log"
         self.delays = scratch / "sleep.log"
+        installed = scratch / "installed"
+        installed.touch()
         self.models = load_profile("flint-v1.1")["models"]
         docker = scratch / "docker"
         docker.write_text(
@@ -23,6 +25,10 @@ class SetupCandidatesTests(unittest.TestCase):
 cat >/dev/null
 printf '%s\n' "$*" >> "$MOCK_DOCKER_LOG"
 case "$6" in
+    list)
+        printf 'NAME ID SIZE MODIFIED\n'
+        cat "$MOCK_INSTALLED"
+        ;;
     show) exit 1 ;;
     pull)
         printf 'pulling manifest\n'
@@ -43,6 +49,9 @@ case "$6" in
                 exit 1
                 ;;
         esac
+        if [ "$MOCK_PULL_MODE" != no-install ]; then
+            printf '%s digest 1GB now\n' "$7" >> "$MOCK_INSTALLED"
+        fi
         ;;
 esac
 """,
@@ -60,6 +69,7 @@ esac
             "PATH": f"{scratch}:{os.environ['PATH']}",
             "MOCK_DOCKER_LOG": str(self.log),
             "MOCK_SLEEP_LOG": str(self.delays),
+            "MOCK_INSTALLED": str(installed),
         }
 
     def run_setup(self, *aliases, mode="success"):
@@ -105,3 +115,8 @@ esac
         self.assertEqual(self.pulls(), [self.models["q6"], self.models["q8"]])
         self.assertIn("401 Unauthorized", result.stdout)
         self.assertFalse(self.delays.exists())
+
+    def test_fails_when_tag_is_missing_after_successful_pull(self):
+        result = self.run_setup("q8", mode="no-install")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(f"Missing from Ollama after setup: {self.models['q8']}", result.stderr)

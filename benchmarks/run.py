@@ -187,8 +187,6 @@ def run_model(api, alias, model, manifest, trials, required_chat, args, out):
     previous_kind = None
     error_count = 0
     try:
-        if manifest is None:
-            raise OllamaError(f"{model} is missing. Run setup_candidates.sh to install it.")
         if manifest.get("remote_model") or manifest.get("remote_host") or not manifest.get("digest"):
             raise OllamaError(f"{model} must be a local model with a known digest")
         require_idle(api)
@@ -299,12 +297,18 @@ def main():
 
     try:
         info["ollama_version"] = api("version")["version"]
-        require_idle(api)
         manifests = {item["name"].casefold(): item for item in api("tags")["models"]}
+        missing = {alias: tag for alias, tag in models.items() if tag.casefold() not in manifests}
+        if missing:
+            info["missing_models"] = missing
+            names = ", ".join(f"{alias} ({tag})" for alias, tag in missing.items())
+            setup = f"./setup_candidates.sh {args.profile} {' '.join(missing)}"
+            raise OllamaError(f"Benchmark could not start. Missing Ollama models: {names}. Install with {setup}")
+        require_idle(api)
         write_json(out / "run.json", info)
         complete = []
         for alias, tag in models.items():
-            complete.append(run_model(api, alias, tag, manifests.get(tag.casefold()), trials, required_chat, args, out))
+            complete.append(run_model(api, alias, tag, manifests[tag.casefold()], trials, required_chat, args, out))
         info["status"] = "complete" if all(complete) else "partial"
     except (OllamaError, OSError, KeyError) as error:
         info.update(status="failed", error=str(error))
