@@ -132,8 +132,9 @@ def run(api: Ollama, family: Family, suite: Suite, candidates: list[Candidate], 
 
     needs_tools = any("tools" in t["payload"] for t in trials)
     think = think_value(suite.think)
-    per_model = sum(1 for _ in trials)
-    add("host", "plan", "pass", f"{len(candidates)} models x {per_model} trials, contexts up to {suite.max_context:,}")
+    per_model = len(trials)
+    models_word = "model" if len(candidates) == 1 else "models"
+    add("host", "plan", "pass", f"{len(candidates)} {models_word} x {per_model} trials, contexts up to {suite.max_context:,}")
 
     # --- install ------------------------------------------------------------
     models: dict = {}
