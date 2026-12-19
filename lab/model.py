@@ -130,7 +130,8 @@ def families() -> list[str]:
     return sorted(p.name for p in MODELS.iterdir() if (p / "model.toml").is_file()) if MODELS.is_dir() else []
 
 
-def load(name: str, root: Path = MODELS) -> Family:
+def load(name: str, root: Path | None = None) -> Family:
+    root = root or MODELS
     if not NAME.fullmatch(name):
         raise ConfigError(f"invalid family name {name!r}")
     path = root / name

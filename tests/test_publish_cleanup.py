@@ -22,8 +22,9 @@ def repo(tmp_path, monkeypatch):
                  ("remote", "add", "origin", str(remote))):
         sh("git", *args, cwd=work)
     shutil.copy(ROOT / ".gitattributes", work)
-    shutil.copytree(ROOT / "models" / "flint-1.1", work / "models" / "flint-1.1",
-                    ignore=shutil.ignore_patterns("runs"))
+    for name in ("flint-1.1", "inkling-2-mini"):
+        shutil.copytree(ROOT / "models" / name, work / "models" / name,
+                        ignore=shutil.ignore_patterns("runs", "charts", "report.md", "facts.json"))
     sh("git", "add", "-A", cwd=work)
     sh("git", "commit", "-qm", "init", cwd=work)
     sh("git", "push", "-q", "-u", "origin", "main", cwd=work)

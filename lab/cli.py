@@ -22,7 +22,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from . import check, cleanup, model, preflight, publish, runner, trials as trial_builder
+from . import check, cleanup, model, preflight, publish, report, runner, trials as trial_builder
 from .model import ConfigError
 from .ollama import Ollama, OllamaError
 from .paths import ROOT
@@ -279,6 +279,27 @@ def cmd_cleanup(args) -> int:
     return 1 if failures else 0
 
 
+# --- report -----------------------------------------------------------------
+
+def cmd_report(args) -> int:
+    family = family_arg(args)
+    rel = lambda p: str(p.relative_to(ROOT) if p.is_relative_to(ROOT) else p)  # noqa: E731
+    if args.check:
+        problems = report.check(family)
+        emit(args, {"ok": not problems, "problems": problems},
+             "\n".join(problems) if problems else f"{rel(family.path / 'report.md')} is current and complete.")
+        return 1 if problems else 0
+    changed = report.write(report.build(family))
+    todo = report.TODO.search(report.editorial_text((family.path / "report.md").read_text()))
+    lines = [f"updated {rel(p)}" for p in changed] or ["Already current."]
+    if todo:
+        lines.append(f"Editorial sections still need writing; use {rel(family.path / 'facts.json')}, "
+                     f"then run: lab report {family.name} --check")
+    emit(args, {"changed": [rel(p) for p in changed], "facts": rel(family.path / "facts.json"),
+                "editorial_todo": bool(todo)}, "\n".join(lines))
+    return 0
+
+
 # --- parser -----------------------------------------------------------------
 
 def parser() -> argparse.ArgumentParser:
@@ -323,6 +344,11 @@ def parser() -> argparse.ArgumentParser:
         else:
             p.add_argument("--runtime-note", action="append", default=[], help="record a server detail, e.g. driver")
             p.add_argument("--out", type=Path, help="new directory for the run (default runs/<run-id>)")
+
+    p = command("report", cmd_report, "Regenerate facts.json, charts, and the generated blocks of report.md.")
+    p.add_argument("family", nargs="?")
+    p.add_argument("--check", action="store_true",
+                   help="fail if generated output is stale, editorial sections are unfinished, or prose cites unknown numbers or runs")
 
     p = command("publish", cmd_publish, "Archive a run into models/FAMILY/runs, commit it, and push. Dry run unless --yes.")
     p.add_argument("run", nargs="?", help="run id under runs/ (default: pick an unpublished one)")
