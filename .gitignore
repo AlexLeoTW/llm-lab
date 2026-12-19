@@ -5,3 +5,6 @@
 /.open-webui-recovery-*/
 /benchmark-runs/
 __pycache__/
+/runs/
+.venv/
+.pytest_cache/

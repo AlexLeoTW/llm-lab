@@ -1,0 +1,51 @@
+family = "qwen3.8-flash-next"
+summary = "Qwen3.8 Flash Next 125B-A6B"
+default_suite = "quick"
+think = "xhigh"
+
+[expect]
+renderer = "qwen3.8"
+parser = "qwen3.5"
+capabilities = ["completion", "tools", "thinking"]
+
+[sampling]
+temperature = 1.0
+top_p = 0.95
+top_k = 20
+min_p = 0.0
+presence_penalty = 0.0
+repeat_penalty = 1.0
+draft_num_predict = 0
+
+[candidates.q4]
+tag = "qwen3.8-flash-next:125b-a6b-q4_K_M"
+label = "Ollama Q4_K_M"
+source = "https://ollama.com/library/qwen3.8-flash-next"
+default = true
+
+[candidates.iq4]
+tag = "qwen3.8-flash-next:ud-iq4-xs"
+label = "Unsloth UD-IQ4_XS"
+source = "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF"
+default = true
+
+[candidates.iq3]
+tag = "qwen3.8-flash-next:ud-iq3-xxs"
+label = "Unsloth UD-IQ3_XXS"
+source = "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF"
+default = true
+
+[suites.quick]
+description = "Nine chat cases at 32K, one repeat."
+candidates = ["q4", "iq4", "iq3"]
+blocks = [{ cases = "chat-quick", contexts = [32768], output = 8192 }]
+
+[suites.full]
+description = "Fourteen chat cases at 32K, three repeats."
+candidates = ["q4", "iq4", "iq3"]
+blocks = [{ cases = ["chat-quick", "chat-extra"], contexts = [32768], output = 8192, repeats = 3 }]
+
+[suites.long]
+description = "One synthetic retrieval case filling a 256K allocation."
+candidates = ["q4", "iq4", "iq3"]
+blocks = [{ cases = "retrieval", contexts = [262144], output = 8192 }]

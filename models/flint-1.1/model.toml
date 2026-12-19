@@ -1,0 +1,79 @@
+family = "flint-1.1"
+summary = "Flint 1.1 40B-A2B for local coding agents"
+default_suite = "screen"
+think = "auto"
+
+[expect]
+capabilities = ["completion", "tools"]
+
+[sampling]
+temperature = 0
+seed = 42
+top_k = 20
+top_p = 0.95
+min_p = 0.0
+repeat_penalty = 1.0
+
+[candidates.q4]
+tag = "flint-1.1:40b-a2b-q4_K_M"
+label = "Q4_K_M"
+source = "https://ollama.com/library/flint-1.1"
+default = true
+
+[candidates.q6]
+tag = "hf.co/unsloth/flint-v1.1-GGUF:UD-Q6_K_XL"
+label = "Unsloth Q6"
+source = "https://huggingface.co/unsloth/flint-v1.1-GGUF"
+default = true
+
+[candidates.q6-mixed]
+tag = "hf.co/AtomicChat/Flint-v1.1-GGUF:Flint-v1.1-Q6-Mixed.gguf"
+label = "AtomicChat Q6-Mixed"
+source = "https://huggingface.co/AtomicChat/Flint-v1.1-GGUF"
+default = true
+
+[candidates.q8]
+tag = "hf.co/unsloth/flint-v1.1-GGUF:Q8_0"
+label = "Unsloth Q8"
+source = "https://huggingface.co/unsloth/flint-v1.1-GGUF"
+default = true
+
+[candidates.nvfp4-v1]
+tag = "flint:40b-a2b-gguf-nvfp4"
+label = "Flint 1.0 NVFP4"
+source = "https://ollama.com/library/flint"
+default = true
+
+[candidates.q4-v1]
+tag = "flint:40b-a2b-q4_1"
+label = "Flint 1.0 Q4_1"
+source = "https://ollama.com/library/flint"
+default = true
+
+[suites.smoke]
+description = "Capture and grading sanity check on Q8."
+candidates = ["q8"]
+blocks = [
+  { cases = "throughput", contexts = [8192], output = 128 },
+  { cases = ["coding-answer", "tool-call"], contexts = [8192], output = 4096 },
+]
+
+[suites.screen]
+description = "All six variants at 8K and 32K, plus coding and tool-call checks."
+candidates = ["q4", "q6", "q6-mixed", "q8", "nvfp4-v1", "q4-v1"]
+blocks = [
+  { cases = "throughput", contexts = [8192, 32768], repeats = 2, output = 512 },
+  { cases = ["coding-answer", "tool-call"], contexts = [8192], output = 4096 },
+]
+
+[suites.long]
+description = "Finalists at 128K and 256K allocations."
+candidates = ["q4", "q6", "q8"]
+blocks = [
+  { cases = "throughput", contexts = [131072, 262144], repeats = 2, output = 1024 },
+]
+
+[serve.agent]
+tag = "flint-1.1:40b-a2b-q8-agent"
+candidate = "q8"
+use = "Coding agents on Hercules (262,144-token context)"

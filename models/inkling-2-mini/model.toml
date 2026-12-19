@@ -1,0 +1,72 @@
+family = "inkling-2-mini"
+summary = "Inkling 2 Mini 26B-A5B for general-purpose and Pi-harness agents"
+default_suite = "quick"
+think = "high"
+
+[expect]
+renderer = "inkling2"
+parser = "inkling2"
+capabilities = ["completion", "tools", "thinking"]
+
+[sampling]
+temperature = 1.0
+top_p = 1.0
+top_k = 0
+min_p = 0.0
+presence_penalty = 0.0
+frequency_penalty = 0.0
+repeat_penalty = 1.0
+draft_num_predict = 0
+
+[candidates.iq4]
+tag = "inkling-2-mini:26b-a5b-iq4_NL"
+label = "Ollama IQ4_NL (DFlash)"
+source = "https://ollama.com/library/inkling-2-mini:26b-a5b-iq4_NL"
+default = true
+
+[candidates.ud4]
+tag = "inkling-bench:ud4"
+label = "Unsloth UD-Q4_K_XL"
+source = "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF"
+default = true
+
+[candidates.ud8]
+tag = "inkling-bench:ud8"
+label = "Unsloth UD-Q8_K_XL"
+source = "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF"
+default = true
+
+[candidates.base8]
+tag = "inkling-bench:base8"
+label = "ggml-org Q8_0 (unadapted)"
+source = "https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF"
+
+[candidates.pi8]
+tag = "inkling-bench:pi8"
+label = "Harness Hub Pi-adapted Q8_0"
+source = "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted-GGUF"
+
+[suites.quick]
+description = "Nine chat cases at 32K, one repeat."
+candidates = ["iq4", "ud4", "ud8"]
+blocks = [{ cases = "chat-quick", contexts = [32768], output = 4096 }]
+
+[suites.full]
+description = "Fourteen chat cases at 32K, three repeats."
+candidates = ["iq4", "ud4", "ud8"]
+blocks = [{ cases = ["chat-quick", "chat-extra"], contexts = [32768], output = 4096, repeats = 3 }]
+
+[suites.draft]
+description = "Full cases on IQ4 with 4 draft tokens."
+candidates = ["iq4"]
+blocks = [{ cases = ["chat-quick", "chat-extra"], contexts = [32768], output = 4096, repeats = 3, options = { draft_num_predict = 4 } }]
+
+[suites.long]
+description = "One synthetic retrieval case filling a 256K allocation."
+candidates = ["iq4", "ud4", "ud8"]
+blocks = [{ cases = "retrieval", contexts = [262144], output = 8192 }]
+
+[suites.harness-pair]
+description = "Direct-API check of the matched Q8_0 pair before harness tests."
+candidates = ["base8", "pi8"]
+blocks = [{ cases = "chat-quick", contexts = [32768], output = 4096 }]
