@@ -59,7 +59,10 @@ def container() -> dict | None:
                              capture_output=True, text=True, timeout=10, check=True).stdout
     except (OSError, subprocess.SubprocessError):
         return None
-    image, image_id, env = (json.loads(part) for part in out.split(" ", 2))
+    try:
+        image, image_id, env = (json.loads(part) for part in (out or "").split(" ", 2))
+    except ValueError:
+        return None
     keep = ("OLLAMA_", "AMD_", "HIP_", "ROCR_", "CUDA_", "GGML_")
     settings = dict(item.split("=", 1) for item in env or [] if item.startswith(keep) and "=" in item)
     return {"image": image, "image_id": image_id, "env": settings}

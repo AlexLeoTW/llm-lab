@@ -210,7 +210,7 @@ def summarize(aliases, labels, speed, quality, memory) -> dict:
             best = better(values, key=values.get)
             entry[metric] = {"best": best, "values": values,
                              "delta_pct_vs_best": {a: rnd(100 * (v - values[best]) / values[best], 1)
-                                                   for a, v in values.items()}}
+                                                   if values[best] else None for a, v in values.items()}}
         by_context[context] = entry
 
     # Reference context: the largest one at least two candidates share.

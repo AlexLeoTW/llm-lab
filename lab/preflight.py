@@ -96,7 +96,10 @@ def run(api: Ollama, family: Family, suite: Suite, candidates: list[Candidate], 
     else:
         add("host", "idle", "pass", "no models loaded")
 
-    dirty = git("status", "--porcelain", "--", "lab", "scripts", str(family.path.relative_to(ROOT)))
+    # Report outputs and archived runs cannot change what a benchmark sends.
+    folder = str(family.path.relative_to(ROOT))
+    generated = [f":(exclude){folder}/{name}" for name in ("report.md", "facts.json", "charts", "runs")]
+    dirty = git("status", "--porcelain", "--", "lab", "scripts", folder, *generated)
     info["git_commit"] = git("rev-parse", "HEAD")
     if dirty is None:
         add("host", "git", "warn", "not a git checkout; the run cannot cite a source revision")
