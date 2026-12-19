@@ -18,10 +18,11 @@ from __future__ import annotations
 
 import argparse
 import json
+from pathlib import Path
 import subprocess
 import sys
 
-from . import check, model
+from . import check, model, preflight, runner, trials as trial_builder
 from .model import ConfigError
 from .ollama import Ollama, OllamaError
 from .paths import ROOT
@@ -189,6 +190,53 @@ def cmd_setup(args) -> int:
     return 1 if failed else 0
 
 
+# --- preflight and bench ----------------------------------------------------
+
+def suite_arg(args, family: model.Family) -> model.Suite:
+    # Prompt when interactive; otherwise fall back to the family's default suite.
+    if args.suite is None and (interactive(args) or family.default_suite is None):
+        args.suite = choose(args, f"suite for {family.name}", list(family.suites),
+                            {name: s.description for name, s in family.suites.items()})
+    return family.suite(args.suite)
+
+
+def prepare(args):
+    family = family_arg(args)
+    suite = suite_arg(args, family)
+    candidates = family.pick(args.models or suite.candidates)
+    trials = trial_builder.build(family, suite)
+    client = Ollama(args.url, timeout=args.timeout)
+    if args.local and not client.is_local:
+        raise Exit("--local needs a loopback Ollama URL")
+    options = preflight.Options(allow_dirty=args.allow_dirty, ollama_hostname=args.ollama_hostname,
+                                skip_inference=getattr(args, "static", False))
+    log = (lambda m: print(m, file=sys.stderr, flush=True)) if args.json else (lambda m: print(m, flush=True))
+    report = preflight.run(client, family, suite, candidates, trials, options, progress=log)
+    return family, suite, candidates, trials, client, report, log
+
+
+def cmd_preflight(args) -> int:
+    *_, report, _ = prepare(args)
+    emit(args, report.as_dict(), "\n".join(report.lines() + [
+        "Preflight passed." if report.ok else "Preflight failed. Nothing was run."]))
+    return 0 if report.ok else 1
+
+
+def cmd_bench(args) -> int:
+    family, suite, candidates, trials, client, report, log = prepare(args)
+    if not args.json:
+        print("\n".join(report.lines()))
+    if not report.ok:
+        emit(args, {"preflight": report.as_dict(), "run": None}, "Preflight failed. Nothing was run.")
+        return 1
+    directory, info = runner.run(client, family, suite, candidates, trials, report, args.runtime_note,
+                                 out=args.out, log=log)
+    rel = directory.relative_to(ROOT) if directory.is_relative_to(ROOT) else directory
+    emit(args, {"run_id": info["run_id"], "path": str(rel), "status": info["status"]},
+         f"Run {info['run_id']}: {info['status']}. Next: lab publish {info['run_id']}")
+    return 0 if info["status"] == "complete" else 1
+
+
 # --- parser -----------------------------------------------------------------
 
 def parser() -> argparse.ArgumentParser:
@@ -215,6 +263,24 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--yes", action="store_true", help="run the scripts")
     p.add_argument("--force", action="store_true", help="re-run scripts for targets that already verify")
     p.add_argument("--url")
+    for name, func, help_text in (
+        ("preflight", cmd_preflight, "Check host, installs, loading at max context, and a smoke answer. Runs nothing else."),
+        ("bench", cmd_bench, "Run preflight, then the suite, saving raw responses under runs/."),
+    ):
+        p = command(name, func, help_text)
+        p.add_argument("family", nargs="?")
+        p.add_argument("suite", nargs="?")
+        p.add_argument("--models", nargs="+", metavar="ALIAS", help="run a subset of the suite's candidates")
+        p.add_argument("--url", help="Ollama URL (default $LAB_OLLAMA_URL or http://127.0.0.1:11434)")
+        p.add_argument("--local", action="store_true", help="require Ollama on this machine")
+        p.add_argument("--ollama-hostname", help="hostname of a remote Ollama server")
+        p.add_argument("--allow-dirty", action="store_true", help="run with uncommitted changes (recorded)")
+        p.add_argument("--timeout", type=float, default=7200, help="inference timeout in seconds")
+        if name == "preflight":
+            p.add_argument("--static", action="store_true", help="skip the load and smoke inference checks")
+        else:
+            p.add_argument("--runtime-note", action="append", default=[], help="record a server detail, e.g. driver")
+            p.add_argument("--out", type=Path, help="new directory for the run (default runs/<run-id>)")
     return root
 
 

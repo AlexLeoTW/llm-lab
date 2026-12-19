@@ -1,0 +1,232 @@
+"""Checks that must pass before a suite spends hours on inference.
+
+Four groups, in order:
+  host     Ollama reachable and idle, git tree clean, disk space, server settings recorded
+  install  every tag present with a digest and the renderer/parser/capabilities in model.toml
+  load     each model loads at the suite's largest context with the full window allocated
+  smoke    each model returns a trivial JSON answer, and a native tool call when the suite needs one
+"""
+
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass, field
+import platform
+import shutil
+import subprocess
+
+from . import grading, host
+from .model import Candidate, Family, Suite
+from .ollama import Ollama, OllamaError, think_value
+from .paths import ROOT, RUNS
+from .verify import install_problems, think_problem
+
+SMOKE_JSON = "Return only the JSON array [1, 2, 3]. No prose."
+SMOKE_TOOL = {
+    "type": "function",
+    "function": {
+        "name": "read_file",
+        "description": "Read a workspace file by its relative path.",
+        "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]},
+    },
+}
+SMOKE_TOOL_PROMPT = "Use the read_file tool to read README.md. Do not answer in prose."
+MIN_FREE_BYTES = 2 * 1024**3
+
+
+@dataclass
+class Result:
+    group: str
+    target: str
+    status: str  # pass | warn | fail
+    detail: str
+    data: dict = field(default_factory=dict)
+
+
+@dataclass
+class Options:
+    allow_dirty: bool = False
+    ollama_hostname: str | None = None
+    skip_inference: bool = False  # install and host checks only
+
+
+@dataclass
+class Report:
+    results: list[Result]
+    host: dict
+    models: dict  # alias -> {"manifest", "show", "load"}
+
+    @property
+    def ok(self) -> bool:
+        return not any(r.status == "fail" for r in self.results)
+
+    def as_dict(self) -> dict:
+        return {"ok": self.ok, "results": [asdict(r) for r in self.results], "host": self.host,
+                "models": self.models}
+
+    def lines(self) -> list[str]:
+        marks = {"pass": "ok  ", "warn": "WARN", "fail": "FAIL"}
+        return [f"[{marks[r.status]}] {r.group:<7} {r.target:<10} {r.detail}" for r in self.results]
+
+
+def git(*args) -> str | None:
+    try:
+        return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True,
+                              check=True, timeout=5).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def run(api: Ollama, family: Family, suite: Suite, candidates: list[Candidate], trials: list[dict],
+        options: Options, progress=print) -> Report:
+    results: list[Result] = []
+    add = lambda *a, **k: results.append(Result(*a, **k))  # noqa: E731
+    info: dict = {"runner_hostname": platform.node(), "ollama_url": api.url, "ollama_is_local": api.is_local}
+
+    # --- host ---------------------------------------------------------------
+    try:
+        info["ollama_version"] = api.version()
+        add("host", "ollama", "pass", f"reachable at {api.url}, version {info['ollama_version']}")
+        running = api.running()
+    except OllamaError as error:
+        add("host", "ollama", "fail", f"unreachable: {error}")
+        return Report(results, info, {})
+    if running:
+        names = ", ".join(item.get("name", "?") for item in running)
+        add("host", "idle", "fail", f"models already loaded: {names}. Wait or unload them (ollama stop).")
+    else:
+        add("host", "idle", "pass", "no models loaded")
+
+    dirty = git("status", "--porcelain", "--", "lab", "scripts", str(family.path.relative_to(ROOT)))
+    info["git_commit"] = git("rev-parse", "HEAD")
+    if dirty is None:
+        add("host", "git", "warn", "not a git checkout; the run cannot cite a source revision")
+    elif dirty:
+        add("host", "git", "warn" if options.allow_dirty else "fail",
+            "uncommitted changes in lab/, scripts/, or the model folder"
+            + ("" if options.allow_dirty else "; commit them or pass --allow-dirty"),
+            {"changes": dirty.splitlines()})
+    else:
+        add("host", "git", "pass", f"clean at {info['git_commit'][:12]}")
+
+    RUNS.mkdir(exist_ok=True)
+    free = shutil.disk_usage(RUNS).free
+    add("host", "disk", "pass" if free >= MIN_FREE_BYTES else "fail", f"{free / 1024**3:.1f} GiB free for runs/")
+
+    if api.is_local:
+        info["ollama_hostname"] = platform.node()
+        info["hardware"] = host.hardware()
+        info["container"] = host.container()
+        if info["container"]:
+            env = info["container"]["env"]
+            add("host", "server", "pass", f"{info['container']['image']}; "
+                + ", ".join(f"{k}={v}" for k, v in sorted(env.items()) if k.startswith("OLLAMA_")))
+        else:
+            add("host", "server", "warn", "no running Compose ollama container; image and settings unrecorded")
+    else:
+        info["ollama_hostname"] = options.ollama_hostname
+        add("host", "server", "warn", "remote Ollama: host memory, image, and settings are not recorded"
+            + ("" if options.ollama_hostname else "; pass --ollama-hostname"))
+
+    needs_tools = any("tools" in t["payload"] for t in trials)
+    think = think_value(suite.think)
+    per_model = sum(1 for _ in trials)
+    add("host", "plan", "pass", f"{len(candidates)} models x {per_model} trials, contexts up to {suite.max_context:,}")
+
+    # --- install ------------------------------------------------------------
+    models: dict = {}
+    try:
+        installed = api.tags()
+    except OllamaError as error:
+        add("install", "ollama", "fail", str(error))
+        return Report(results, info, models)
+    for c in candidates:
+        problems, details = install_problems(api, c.tag, c.expect, installed)
+        show = details.get("show") or {}
+        if show:
+            if (problem := think_problem(show, think)) is not None:
+                problems.append(problem)
+            if needs_tools and "tools" not in (show.get("capabilities") or []):
+                problems.append("the suite sends native tool calls but the model lacks the tools capability")
+        models[c.alias] = {"tag": c.tag, **details}
+        if problems:
+            hint = f"; run: lab setup {family.name} {c.alias} --yes" if c.tag.casefold() not in installed or \
+                any("renderer" in p or "parser" in p for p in problems) else ""
+            add("install", c.alias, "fail", "; ".join(problems) + hint)
+        else:
+            digest = details["manifest"]["digest"]
+            add("install", c.alias, "pass", f"{c.tag} @ {digest[:12]}")
+    # Loading takes minutes per model; skip it when the run could not start anyway.
+    if options.skip_inference or any(r.status == "fail" for r in results):
+        return Report(results, info, models)
+
+    # --- load and smoke -----------------------------------------------------
+    output = max(block.output for block in suite.blocks)
+    for c in candidates:
+        progress(f"preflight: loading {c.alias} at {suite.max_context:,} tokens")
+        sampling = {**family.sampling, "num_ctx": suite.max_context}
+        try:
+            models[c.alias]["load"] = load_check(api, c, sampling, think, suite.max_context, add)
+            if models[c.alias]["load"] is not None:
+                smoke(api, c, sampling, think, output, needs_tools, add)
+        finally:
+            try:
+                api.unload(c.tag)
+            except OllamaError as error:
+                add("load", c.alias, "fail", f"could not unload: {error}")
+    return Report(results, info, models)
+
+
+def load_check(api, c, sampling, think, context, add) -> dict | None:
+    memory_before = host.read_memory() if api.is_local else None
+    try:
+        response = api.infer("generate", c.tag, {"prompt": "Reply OK.", "options": {**sampling, "num_predict": 8}},
+                             think=think)
+        loaded = next((m for m in api.running() if str(m.get("name") or m.get("model")).casefold()
+                       == c.tag.casefold()), None)
+    except OllamaError as error:
+        add("load", c.alias, "fail", f"could not load at {context:,} tokens: {error}")
+        return None
+    memory_after = host.read_memory() if api.is_local else None
+    data = {"load_seconds": (response.get("load_duration") or 0) / 1e9, "running": loaded,
+            "memory_before": memory_before, "memory_after": memory_after}
+    if loaded is None:
+        add("load", c.alias, "fail", "the model did not stay loaded after the request", data)
+        return data
+    allocated = loaded.get("context_length")
+    gpu = 100 * loaded["size_vram"] / loaded["size"] if loaded.get("size") else None
+    detail = f"{allocated or '?':,} ctx allocated" if allocated else "allocation unreported"
+    detail += f", {gpu:.0f}% on GPU" if gpu is not None else ""
+    detail += f", {data['load_seconds']:.1f}s load"
+    if memory_after:
+        detail += f", {memory_after['ram_available_kib'] / 1024**2:.1f} GiB RAM left"
+    if allocated is not None and allocated < context:
+        add("load", c.alias, "fail", detail + f"; requested {context:,}", data)
+    elif gpu is not None and gpu < 100:
+        add("load", c.alias, "warn", detail + "; partly offloaded to CPU, timings will not be comparable", data)
+    else:
+        add("load", c.alias, "pass", detail, data)
+    return data
+
+
+def smoke(api, c, sampling, think, output, needs_tools, add):
+    options = {**sampling, "num_predict": output}
+    cases = [("answer", {"kind": "coding", "answer_format": "json", "expected": [1, 2, 3]},
+              {"messages": [{"role": "user", "content": SMOKE_JSON}], "options": options})]
+    if needs_tools:
+        cases.append(("tool", {"kind": "tool", "expected": [{"name": "read_file", "arguments": {"path": "README.md"}}]},
+                      {"messages": [{"role": "user", "content": SMOKE_TOOL_PROMPT}], "tools": [SMOKE_TOOL],
+                       "options": options}))
+    for name, trial, payload in cases:
+        try:
+            record = {"response": api.infer("chat", c.tag, payload, think=think)}
+        except OllamaError as error:
+            record = {"error": str(error)}
+        outcome = grading.grade(trial, record)
+        message = (record.get("response") or {}).get("message") or {}
+        sample = (message.get("content") or str(message.get("tool_calls") or ""))[:120].replace("\n", " ")
+        if outcome == "passed":
+            add("smoke", c.alias, "pass", f"{name}: passed")
+        else:
+            add("smoke", c.alias, "fail", f"{name}: {outcome}; got {sample!r}"
+                + ("; check the chat template, renderer, and parser" if outcome in ("malformed", "incorrect") else ""),
+                {"record": record})
