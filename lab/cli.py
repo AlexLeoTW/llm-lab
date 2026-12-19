@@ -2,12 +2,13 @@
 
 The usual cycle, run on the Ollama host:
 
-  lab new FAMILY          scaffold models/FAMILY (agent: pick candidates)
+  lab quants REPO         list GGUF quants and whether they fit (agent: shortlist)
+  lab new FAMILY          scaffold models/FAMILY from the shortlist
   lab setup FAMILY        install candidates (dry run; add --yes)
   lab bench FAMILY SUITE  preflight, then run a suite into runs/
   lab publish RUN         archive the run, commit it, and git push
   lab report FAMILY       regenerate facts, tables, and charts (agent: write verdict)
-  lab select FAMILY NAME  install a tuned served tag such as *-agent
+  lab select FAMILY ALIAS install a tuned served tag such as *-agent
   lab cleanup FAMILY      remove unpicked tags, imports, and published runs
 
 Every command accepts --json. Without a terminal, missing arguments are
@@ -19,13 +20,15 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 
-from . import check, cleanup, model, preflight, publish, report, runner, trials as trial_builder
+from . import check, cleanup, model, preflight, publish, quants, registry, report, runner, scaffold
+from . import trials as trial_builder
 from .model import ConfigError
 from .ollama import Ollama, OllamaError
-from .paths import ROOT
+from .paths import MODELS, ROOT
 from .verify import install_problems
 
 
@@ -118,6 +121,8 @@ def cmd_check(args) -> int:
             found += check.problems(model.load(name))
         except ConfigError as error:
             found.append(str(error))
+    if not args.family and registry.stale():
+        found.append("docs/models.md is stale; run lab registry")
     emit(args, {"ok": not found, "problems": found},
          "\n".join(found) if found else f"OK: {', '.join(names)}")
     return 1 if found else 0
@@ -300,6 +305,130 @@ def cmd_report(args) -> int:
     return 0
 
 
+# --- new, quants, select, registry -------------------------------------------
+
+def show_files(root, files: dict[str, str]) -> list[str]:
+    lines = []
+    for rel, content in files.items():
+        lines.append(f"--- {(root / rel).relative_to(ROOT) if (root / rel).is_relative_to(ROOT) else root / rel}")
+        lines += [f"    {line}" for line in content.rstrip().splitlines()]
+    return lines
+
+
+def key_values(items, what) -> dict[str, str]:
+    result = {}
+    for item in items or []:
+        key, sep, value = item.partition("=")
+        if not sep or not key or not value:
+            raise Exit(f"{what} must be KEY=VALUE, got {item!r}")
+        result[key] = value
+    return result
+
+
+def cmd_new(args) -> int:
+    specs = [scaffold.CandidateSpec.parse(text) for text in args.candidate or []]
+    labels = key_values(args.label, "--label")
+    for spec in specs:
+        spec.label = labels.get(spec.alias)
+    files = scaffold.new_family(args.family, args.summary, specs, args.renderer, args.parser, args.think,
+                                not args.no_tools)
+    root = MODELS / args.family
+    if root.exists():
+        raise Exit(f"models/{args.family} already exists")
+    if not args.yes:
+        emit(args, {"dry_run": True, "files": files},
+             "\n".join(show_files(root, files) + ["Dry run. Re-run with --yes to write these files."]))
+        return 0
+    scaffold.write_files(root, files)
+    problems = check.problems(model.load(args.family))
+    emit(args, {"dry_run": False, "files": list(files), "problems": problems},
+             "\n".join([f"Created models/{args.family}."] + problems + [
+                 "Next: edit [sampling] from the model card, then "
+                 f"lab setup {args.family} --yes && lab bench {args.family} smoke"]))
+    return 1 if problems else 0
+
+
+def cmd_quants(args) -> int:
+    try:
+        result = quants.list_quants(args.repo, args.revision)
+    except quants.QuantsError as error:
+        raise Exit(str(error), 1)
+    quants.add_fit(result, args.context, args.budget_gib, args.kv_bytes_per_token)
+    fit = result["fit"]
+    lines = [f"{result['repo']} @ {result['revision'][:12]} ({result['architecture'] or 'architecture ?'}, "
+             f"trained context {result['context_length'] or '?'})",
+             f"Budget {fit['budget_gib']} GiB at {fit['context']:,} tokens; KV cache {fit['kv_basis']}"
+             + (f" ({fit['kv_cache_gib']} GiB)" if fit["kv_cache_gib"] is not None else ""), ""]
+    for q in result["quants"]:
+        mark = {True: "fits", False: "too big", None: "?"}[q["fits"]]
+        source = q["ollama_pull"] or f"hf download ({q['shards']} file(s): {q['files'][0]})"
+        lines.append(f"  {q['quant']:<14} {q['size_gb']:>7.2f} GB  ~{q['estimated_gib']:>6.1f} GiB  {mark:<8} {source}")
+    if result["projectors"]:
+        lines.append(f"  projectors: {', '.join(p['path'] for p in result['projectors'])}")
+    emit(args, result, "\n".join(lines))
+    return 0
+
+
+def default_context(family: model.Family, alias: str) -> int | None:
+    facts_path = family.path / "facts.json"
+    if not facts_path.exists():
+        return None
+    facts = json.loads(facts_path.read_text())
+    measured = [r["context"] for r in facts["speed"] if r["alias"] == alias and r["responses"] == r["planned"] > 0]
+    return max(measured, default=None)
+
+
+def cmd_select(args) -> int:
+    family = family_arg(args)
+    if args.candidate not in family.candidates:
+        raise Exit(f"unknown candidate {args.candidate!r}. Choose from: {', '.join(family.candidates)}")
+    name = args.name
+    if not model.ALIAS.fullmatch(name):
+        raise Exit("--as must be a short lowercase name such as agent or pi")
+    if name in family.serve and not args.replace:
+        raise Exit(f"{family.name} already serves {name!r} ({family.serve[name].tag}); pass --replace to change it")
+    num_ctx = args.num_ctx or default_context(family, args.candidate)
+    if not num_ctx:
+        raise Exit(f"no archived run completed {args.candidate} at any context; pass --num-ctx")
+    params = {"num_ctx": str(num_ctx), **key_values(args.param, "--param")}
+    tag = args.tag or f"{family.name}:{args.candidate}-{name}"
+    files = scaffold.serve_files(family, args.candidate, name, tag, params)
+    root = family.path / "serve" / name
+    toml_entry = scaffold.serve_toml(name, tag, args.candidate, args.use or "")
+    plan = show_files(root, files) + [f"--- append to models/{family.name}/model.toml", *[f"    {l}" for l in toml_entry.strip().splitlines()],
+                                      "--- regenerate docs/models.md"]
+    if not args.yes:
+        emit(args, {"dry_run": True, "tag": tag, "files": files, "toml": toml_entry},
+             "\n".join(plan + ["Dry run. Re-run with --yes to write these files and install the tag."]))
+        return 0
+    toml_path = family.path / "model.toml"
+    text = toml_path.read_text()
+    if name in family.serve:
+        text = re.sub(rf"\n\[serve\.{re.escape(name)}\]\n(?:(?!\n\[).)*", "", text, flags=re.DOTALL)
+    toml_path.write_text(text.rstrip() + "\n" + toml_entry)
+    scaffold.write_files(root, files)
+    family = model.load(family.name)
+    problems = check.problems(family)
+    if problems:
+        raise Exit("\n".join(problems), 1)
+    registry.write()
+    if args.no_install:
+        emit(args, {"dry_run": False, "tag": tag, "installed": False}, f"Wrote {tag}; install with lab setup {family.name} --serve {name} --yes")
+        return 0
+    args.aliases, args.serve, args.force = [], [name], args.replace
+    return cmd_setup(args)
+
+
+def cmd_registry(args) -> int:
+    if args.check:
+        stale = registry.stale()
+        emit(args, {"ok": not stale}, "docs/models.md is stale; run lab registry" if stale else "docs/models.md is current.")
+        return 1 if stale else 0
+    changed = registry.write()
+    emit(args, {"changed": changed}, "updated docs/models.md" if changed else "Already current.")
+    return 0
+
+
 # --- parser -----------------------------------------------------------------
 
 def parser() -> argparse.ArgumentParser:
@@ -344,6 +473,42 @@ def parser() -> argparse.ArgumentParser:
         else:
             p.add_argument("--runtime-note", action="append", default=[], help="record a server detail, e.g. driver")
             p.add_argument("--out", type=Path, help="new directory for the run (default runs/<run-id>)")
+
+    p = command("new", cmd_new, "Scaffold models/FAMILY: model.toml and one setup.sh per candidate. Dry run unless --yes.")
+    p.add_argument("family")
+    p.add_argument("--summary", required=True, help="one line: the model and what it is for")
+    p.add_argument("--candidate", action="append", metavar="ALIAS=SOURCE",
+                   help="Ollama tag or hf.co/ORG/REPO:QUANT; repeat per candidate")
+    p.add_argument("--label", action="append", metavar="ALIAS=LABEL", help="display name, e.g. q8='Unsloth Q8'")
+    p.add_argument("--renderer", help="rebuild hf.co candidates with this Ollama renderer")
+    p.add_argument("--parser", help="rebuild hf.co candidates with this Ollama parser")
+    p.add_argument("--think", default="auto", help="auto, on, off, or a level such as high")
+    p.add_argument("--no-tools", action="store_true", help="the model has no native tool calling")
+    p.add_argument("--yes", action="store_true", help="write the files")
+
+    p = command("quants", cmd_quants, "List a Hugging Face repo's GGUF quants with sizes and a rough memory fit.")
+    p.add_argument("repo", help="e.g. unsloth/flint-v1.1-GGUF or hf.co/unsloth/flint-v1.1-GGUF")
+    p.add_argument("--revision", default="main")
+    p.add_argument("--context", type=int, default=262144, help="target num_ctx for the fit estimate")
+    p.add_argument("--budget-gib", type=float, help="memory for the model (default: this host's RAM minus 8 GiB)")
+    p.add_argument("--kv-bytes-per-token", type=float,
+                   help="KV cache bytes per token (2 x layers x kv_heads x head_dim x bytes per element)")
+
+    p = command("select", cmd_select, "Pick a candidate: write serve/NAME, add it to model.toml and docs/models.md, install it.")
+    p.add_argument("family")
+    p.add_argument("candidate")
+    p.add_argument("--as", dest="name", default="agent", help="served tag suffix, e.g. agent or pi (default agent)")
+    p.add_argument("--tag", help="served Ollama tag (default FAMILY:CANDIDATE-NAME)")
+    p.add_argument("--num-ctx", type=int, help="default: the largest context the candidate completed in archived runs")
+    p.add_argument("--param", action="append", metavar="KEY=VALUE", help="extra Modelfile PARAMETER, e.g. temperature=1.0")
+    p.add_argument("--use", help="what the tag is for, shown in docs/models.md")
+    p.add_argument("--replace", action="store_true", help="change an existing served tag")
+    p.add_argument("--no-install", action="store_true", help="write files only")
+    p.add_argument("--yes", action="store_true", help="write and install")
+    p.add_argument("--url")
+
+    p = command("registry", cmd_registry, "Regenerate docs/models.md from every family's served tags.")
+    p.add_argument("--check", action="store_true")
 
     p = command("report", cmd_report, "Regenerate facts.json, charts, and the generated blocks of report.md.")
     p.add_argument("family", nargs="?")
