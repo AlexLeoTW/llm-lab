@@ -1,0 +1,27 @@
+{
+  "family": "qwen3.8-flash-next",
+  "grader_version": 3,
+  "candidate_order": [],
+  "candidates": {},
+  "runs": [],
+  "summary": {
+    "speed_rows": [],
+    "contexts": [],
+    "reference_context": null,
+    "by_context": {},
+    "quality_totals": {},
+    "min_ram_available_gib": {},
+    "pareto_front": [],
+    "speed_source": "scored",
+    "runs": []
+  },
+  "speed": [],
+  "quality": [],
+  "failures": [],
+  "memory": [],
+  "gaps": [
+    "q4: never measured in an archived run",
+    "iq4: never measured in an archived run",
+    "iq3: never measured in an archived run"
+  ]
+}

@@ -1,0 +1,1189 @@
+{
+  "family": "flint-1.1",
+  "grader_version": 3,
+  "candidate_order": [
+    "q4",
+    "q6",
+    "q6-mixed",
+    "q8",
+    "nvfp4-v1",
+    "q4-v1"
+  ],
+  "candidates": {
+    "q4": {
+      "label": "Q4_K_M",
+      "tag": "flint-1.1:40b-a2b-q4_K_M",
+      "digests": [
+        "30fdf40783d20f2dff249039dc7e55afa3121e68d82285824b8224b44460de28"
+      ],
+      "size_gb": 24.17
+    },
+    "q6": {
+      "label": "Unsloth Q6",
+      "tag": "hf.co/unsloth/flint-v1.1-GGUF:UD-Q6_K_XL",
+      "digests": [
+        "31ba1c3e7eba7c0ffec55920661a0192b874fdeeb3a37c2bacfde98462693db0"
+      ],
+      "size_gb": 36.37
+    },
+    "q6-mixed": {
+      "label": "AtomicChat Q6-Mixed",
+      "tag": "hf.co/AtomicChat/Flint-v1.1-GGUF:Flint-v1.1-Q6-Mixed.gguf",
+      "digests": [
+        "f561aec3dcc7c6c72a9577802b0161091253a59209ebaf568c7fac1353146af7"
+      ],
+      "size_gb": 37.15
+    },
+    "q8": {
+      "label": "Unsloth Q8",
+      "tag": "hf.co/unsloth/flint-v1.1-GGUF:Q8_0",
+      "digests": [
+        "da3201655b0746d720a5fb214b6bc7aa16c21b51a4cf760a6c951c10c2ab1286"
+      ],
+      "size_gb": 42.35
+    },
+    "nvfp4-v1": {
+      "label": "Flint 1.0 NVFP4",
+      "tag": "flint:40b-a2b-gguf-nvfp4",
+      "digests": [
+        "9543f736310ddf3daee4f3d5467229d0ac16cdc3d58339a97eecac1c27d37872"
+      ],
+      "size_gb": 22.86
+    },
+    "q4-v1": {
+      "label": "Flint 1.0 Q4_1",
+      "tag": "flint:40b-a2b-q4_1",
+      "digests": [
+        "10f49bd042a0401ab9e976957f83ddde12b7bed4c30459b8ac3157cf872b4509"
+      ],
+      "size_gb": 25.99
+    }
+  },
+  "runs": [
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "suite": "screen",
+      "status": "complete",
+      "started_at": "2026-12-19T01:27:45.386112+00:00",
+      "finished_at": "2026-12-19T01:52:03.832496+00:00",
+      "schema": 1,
+      "grader_version_at_run": 2,
+      "commit": "2418b21f2a6d7e9e09098c4243c6494a4314048e",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.23",
+      "image": "ollama/ollama:latest sha256:fd07cd63f1f4bd2243d7d85d1b1b0ab89404ce29f21ad87128bf5e75426c93d8",
+      "server_env": {},
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.0.0-44-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128799604,
+          "ram_available_kib": 125544136,
+          "swap_total_kib": 8388604,
+          "swap_used_kib": 1235188
+        }
+      },
+      "think": "auto",
+      "models": [
+        "q4",
+        "q6",
+        "q6-mixed",
+        "q8",
+        "nvfp4-v1",
+        "q4-v1"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        8192,
+        32768
+      ],
+      "trials_per_model": 12,
+      "planned": 72,
+      "recorded": 72,
+      "archive": "flint-screen-20261219T012405Z.tar.gz",
+      "sha256": "ad45258cb866bc5d6add28dd840fc91cc162e15494ebdb2291fb18d7ded06b71",
+      "checksum_ok": true
+    },
+    {
+      "run_id": "flint-long-20261219T012405Z",
+      "suite": "long",
+      "status": "complete",
+      "started_at": "2026-12-19T01:52:04.127691+00:00",
+      "finished_at": "2026-12-19T02:35:09.961241+00:00",
+      "schema": 1,
+      "grader_version_at_run": 2,
+      "commit": "2418b21f2a6d7e9e09098c4243c6494a4314048e",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.23",
+      "image": "ollama/ollama:latest sha256:fd07cd63f1f4bd2243d7d85d1b1b0ab89404ce29f21ad87128bf5e75426c93d8",
+      "server_env": {},
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.0.0-44-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128799604,
+          "ram_available_kib": 126243448,
+          "swap_total_kib": 8388604,
+          "swap_used_kib": 1235964
+        }
+      },
+      "think": "auto",
+      "models": [
+        "q4",
+        "q6",
+        "q8"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        131072,
+        262144
+      ],
+      "trials_per_model": 4,
+      "planned": 12,
+      "recorded": 12,
+      "archive": "flint-long-20261219T012405Z.tar.gz",
+      "sha256": "227223ab4b7a9cd2797229d9a18bad6a26460e8fc3ef33ec6272f7f938d51ceb",
+      "checksum_ok": true
+    }
+  ],
+  "summary": {
+    "speed_rows": [
+      [
+        "flint-screen-20261219T012405Z",
+        "throughput",
+        "q4",
+        8192
+      ],
+      [
+        "flint-screen-20261219T012405Z",
+        "throughput",
+        "q4",
+        32768
+      ],
+      [
+        "flint-screen-20261219T012405Z",
+        "throughput",
+        "q6",
+        8192
+      ],
+      [
+        "flint-screen-20261219T012405Z",
+        "throughput",
+        "q6",
+        32768
+      ],
+      [
+        "flint-screen-20261219T012405Z",
+        "throughput",
+        "q6-mixed",
+        8192
+      ],
+      [
+        "flint-screen-20261219T012405Z",
+        "throughput",
+        "q6-mixed",
+        32768
+      ],
+      [
+        "flint-screen-20261219T012405Z",
+        "throughput",
+        "q8",
+        8192
+      ],
+      [
+        "flint-screen-20261219T012405Z",
+        "throughput",
+        "q8",
+        32768
+      ],
+      [
+        "flint-screen-20261219T012405Z",
+        "throughput",
+        "nvfp4-v1",
+        8192
+      ],
+      [
+        "flint-screen-20261219T012405Z",
+        "throughput",
+        "nvfp4-v1",
+        32768
+      ],
+      [
+        "flint-screen-20261219T012405Z",
+        "throughput",
+        "q4-v1",
+        8192
+      ],
+      [
+        "flint-screen-20261219T012405Z",
+        "throughput",
+        "q4-v1",
+        32768
+      ],
+      [
+        "flint-long-20261219T012405Z",
+        "throughput",
+        "q4",
+        131072
+      ],
+      [
+        "flint-long-20261219T012405Z",
+        "throughput",
+        "q4",
+        262144
+      ],
+      [
+        "flint-long-20261219T012405Z",
+        "throughput",
+        "q6",
+        131072
+      ],
+      [
+        "flint-long-20261219T012405Z",
+        "throughput",
+        "q6",
+        262144
+      ],
+      [
+        "flint-long-20261219T012405Z",
+        "throughput",
+        "q8",
+        131072
+      ],
+      [
+        "flint-long-20261219T012405Z",
+        "throughput",
+        "q8",
+        262144
+      ]
+    ],
+    "contexts": [
+      8192,
+      32768,
+      131072,
+      262144
+    ],
+    "reference_context": 262144,
+    "by_context": {
+      "8192": {
+        "decode_tps": {
+          "best": "q4-v1",
+          "values": {
+            "q4": 74.03,
+            "q6": 55.78,
+            "q6-mixed": 56.44,
+            "q8": 54.3,
+            "nvfp4-v1": 64.33,
+            "q4-v1": 75.41
+          },
+          "delta_pct_vs_best": {
+            "q4": -1.8,
+            "q6": -26.0,
+            "q6-mixed": -25.2,
+            "q8": -28.0,
+            "nvfp4-v1": -14.7,
+            "q4-v1": 0.0
+          }
+        },
+        "prefill_tps": {
+          "best": "q4-v1",
+          "values": {
+            "q4": 1370.39,
+            "q6": 1297.05,
+            "q6-mixed": 1314.36,
+            "q8": 1359.65,
+            "nvfp4-v1": 1234.18,
+            "q4-v1": 1540.05
+          },
+          "delta_pct_vs_best": {
+            "q4": -11.0,
+            "q6": -15.8,
+            "q6-mixed": -14.7,
+            "q8": -11.7,
+            "nvfp4-v1": -19.9,
+            "q4-v1": 0.0
+          }
+        },
+        "wall_s": {
+          "best": "q4-v1",
+          "values": {
+            "q4": 10.04,
+            "q6": 12.48,
+            "q6-mixed": 12.32,
+            "q8": 12.58,
+            "nvfp4-v1": 11.42,
+            "q4-v1": 9.57
+          },
+          "delta_pct_vs_best": {
+            "q4": 4.9,
+            "q6": 30.4,
+            "q6-mixed": 28.7,
+            "q8": 31.5,
+            "nvfp4-v1": 19.3,
+            "q4-v1": 0.0
+          }
+        }
+      },
+      "32768": {
+        "decode_tps": {
+          "best": "q4-v1",
+          "values": {
+            "q4": 65.47,
+            "q6": 52.06,
+            "q6-mixed": 52.31,
+            "q8": 50.88,
+            "nvfp4-v1": 58.2,
+            "q4-v1": 66.76
+          },
+          "delta_pct_vs_best": {
+            "q4": -1.9,
+            "q6": -22.0,
+            "q6-mixed": -21.6,
+            "q8": -23.8,
+            "nvfp4-v1": -12.8,
+            "q4-v1": 0.0
+          }
+        },
+        "prefill_tps": {
+          "best": "q4-v1",
+          "values": {
+            "q4": 1249.9,
+            "q6": 1193.27,
+            "q6-mixed": 1204.23,
+            "q8": 1257.11,
+            "nvfp4-v1": 1133.75,
+            "q4-v1": 1372.62
+          },
+          "delta_pct_vs_best": {
+            "q4": -8.9,
+            "q6": -13.1,
+            "q6-mixed": -12.3,
+            "q8": -8.4,
+            "nvfp4-v1": -17.4,
+            "q4-v1": 0.0
+          }
+        },
+        "wall_s": {
+          "best": "q4-v1",
+          "values": {
+            "q4": 21.9,
+            "q6": 24.57,
+            "q6-mixed": 24.39,
+            "q8": 24.06,
+            "nvfp4-v1": 24.31,
+            "q4-v1": 20.49
+          },
+          "delta_pct_vs_best": {
+            "q4": 6.9,
+            "q6": 19.9,
+            "q6-mixed": 19.0,
+            "q8": 17.4,
+            "nvfp4-v1": 18.6,
+            "q4-v1": 0.0
+          }
+        }
+      },
+      "131072": {
+        "decode_tps": {
+          "best": "q4",
+          "values": {
+            "q4": 46.79,
+            "q6": 39.32,
+            "q8": 38.05
+          },
+          "delta_pct_vs_best": {
+            "q4": 0.0,
+            "q6": -16.0,
+            "q8": -18.7
+          }
+        },
+        "prefill_tps": {
+          "best": "q4",
+          "values": {
+            "q4": 926.53,
+            "q6": 842.44,
+            "q8": 809.63
+          },
+          "delta_pct_vs_best": {
+            "q4": 0.0,
+            "q6": -9.1,
+            "q8": -12.6
+          }
+        },
+        "wall_s": {
+          "best": "q4",
+          "values": {
+            "q4": 97.85,
+            "q6": 109.83,
+            "q8": 113.81
+          },
+          "delta_pct_vs_best": {
+            "q4": 0.0,
+            "q6": 12.2,
+            "q8": 16.3
+          }
+        }
+      },
+      "262144": {
+        "decode_tps": {
+          "best": "q4",
+          "values": {
+            "q4": 33.21,
+            "q6": 28.62,
+            "q8": 28.11
+          },
+          "delta_pct_vs_best": {
+            "q4": 0.0,
+            "q6": -13.8,
+            "q8": -15.4
+          }
+        },
+        "prefill_tps": {
+          "best": "q4",
+          "values": {
+            "q4": 588.55,
+            "q6": 548.35,
+            "q8": 560.62
+          },
+          "delta_pct_vs_best": {
+            "q4": 0.0,
+            "q6": -6.8,
+            "q8": -4.7
+          }
+        },
+        "wall_s": {
+          "best": "q4",
+          "values": {
+            "q4": 273.7,
+            "q6": 295.78,
+            "q8": 290.96
+          },
+          "delta_pct_vs_best": {
+            "q4": 0.0,
+            "q6": 8.1,
+            "q8": 6.3
+          }
+        }
+      }
+    },
+    "quality_totals": {
+      "q4": {
+        "passed": 8,
+        "planned": 8,
+        "pass_pct": 100.0
+      },
+      "q6": {
+        "passed": 8,
+        "planned": 8,
+        "pass_pct": 100.0
+      },
+      "q6-mixed": {
+        "passed": 8,
+        "planned": 8,
+        "pass_pct": 100.0
+      },
+      "q8": {
+        "passed": 7,
+        "planned": 8,
+        "pass_pct": 87.5
+      },
+      "nvfp4-v1": {
+        "passed": 7,
+        "planned": 8,
+        "pass_pct": 87.5
+      },
+      "q4-v1": {
+        "passed": 7,
+        "planned": 8,
+        "pass_pct": 87.5
+      }
+    },
+    "min_ram_available_gib": {
+      "q4": 91.31,
+      "q6": 81.37,
+      "q6-mixed": 85.13,
+      "q8": 75.77,
+      "nvfp4-v1": 98.7,
+      "q4-v1": 96.33
+    },
+    "pareto_front": [
+      "q4"
+    ],
+    "speed_source": "throughput",
+    "runs": [
+      "flint-screen-20261219T012405Z",
+      "flint-long-20261219T012405Z"
+    ]
+  },
+  "speed": [
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q4",
+      "kind": "throughput",
+      "context": 8192,
+      "planned": 2,
+      "responses": 2,
+      "input_tokens": 4249.0,
+      "output_tokens": 512.0,
+      "prefill_tps": 1370.39,
+      "decode_tps": 74.03,
+      "load_s": 19.44,
+      "wall_s": 10.04,
+      "allocated_context": 8192.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 22.54
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q4",
+      "kind": "throughput",
+      "context": 32768,
+      "planned": 2,
+      "responses": 2,
+      "input_tokens": 17535.0,
+      "output_tokens": 512.0,
+      "prefill_tps": 1249.9,
+      "decode_tps": 65.47,
+      "load_s": 4.54,
+      "wall_s": 21.9,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 22.59
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q4",
+      "kind": "scored",
+      "context": 8192,
+      "planned": 8,
+      "responses": 8,
+      "input_tokens": 88.0,
+      "output_tokens": 652.0,
+      "prefill_tps": 322.55,
+      "decode_tps": 78.15,
+      "load_s": 0.0,
+      "wall_s": 8.64,
+      "allocated_context": 8192.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 22.54
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q6",
+      "kind": "throughput",
+      "context": 8192,
+      "planned": 2,
+      "responses": 2,
+      "input_tokens": 4248.0,
+      "output_tokens": 512.0,
+      "prefill_tps": 1297.05,
+      "decode_tps": 55.78,
+      "load_s": 28.79,
+      "wall_s": 12.48,
+      "allocated_context": 8192.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 33.76
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q6",
+      "kind": "throughput",
+      "context": 32768,
+      "planned": 2,
+      "responses": 2,
+      "input_tokens": 17534.0,
+      "output_tokens": 512.0,
+      "prefill_tps": 1193.27,
+      "decode_tps": 52.06,
+      "load_s": 6.7,
+      "wall_s": 24.57,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 33.81
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q6",
+      "kind": "scored",
+      "context": 8192,
+      "planned": 8,
+      "responses": 8,
+      "input_tokens": 88.0,
+      "output_tokens": 712.0,
+      "prefill_tps": 279.42,
+      "decode_tps": 59.42,
+      "load_s": 0.0,
+      "wall_s": 12.37,
+      "allocated_context": 8192.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 33.76
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q6-mixed",
+      "kind": "throughput",
+      "context": 8192,
+      "planned": 2,
+      "responses": 2,
+      "input_tokens": 4248.0,
+      "output_tokens": 512.0,
+      "prefill_tps": 1314.36,
+      "decode_tps": 56.44,
+      "load_s": 31.1,
+      "wall_s": 12.32,
+      "allocated_context": 8192.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 34.49
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q6-mixed",
+      "kind": "throughput",
+      "context": 32768,
+      "planned": 2,
+      "responses": 2,
+      "input_tokens": 17534.0,
+      "output_tokens": 512.0,
+      "prefill_tps": 1204.23,
+      "decode_tps": 52.31,
+      "load_s": 6.48,
+      "wall_s": 24.39,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 34.53
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q6-mixed",
+      "kind": "scored",
+      "context": 8192,
+      "planned": 8,
+      "responses": 8,
+      "input_tokens": 88.0,
+      "output_tokens": 464.0,
+      "prefill_tps": 281.45,
+      "decode_tps": 59.68,
+      "load_s": 0.0,
+      "wall_s": 8.14,
+      "allocated_context": 8192.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 34.49
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q8",
+      "kind": "throughput",
+      "context": 8192,
+      "planned": 2,
+      "responses": 2,
+      "input_tokens": 4248.0,
+      "output_tokens": 512.0,
+      "prefill_tps": 1359.65,
+      "decode_tps": 54.3,
+      "load_s": 35.5,
+      "wall_s": 12.58,
+      "allocated_context": 8192.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 39.33
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q8",
+      "kind": "throughput",
+      "context": 32768,
+      "planned": 2,
+      "responses": 2,
+      "input_tokens": 17534.0,
+      "output_tokens": 512.0,
+      "prefill_tps": 1257.11,
+      "decode_tps": 50.88,
+      "load_s": 7.42,
+      "wall_s": 24.06,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 39.38
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q8",
+      "kind": "scored",
+      "context": 8192,
+      "planned": 8,
+      "responses": 8,
+      "input_tokens": 88.0,
+      "output_tokens": 776.0,
+      "prefill_tps": 292.84,
+      "decode_tps": 57.44,
+      "load_s": 0.0,
+      "wall_s": 13.74,
+      "allocated_context": 8192.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 39.33
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "nvfp4-v1",
+      "kind": "throughput",
+      "context": 8192,
+      "planned": 2,
+      "responses": 2,
+      "input_tokens": 4249.0,
+      "output_tokens": 512.0,
+      "prefill_tps": 1234.18,
+      "decode_tps": 64.33,
+      "load_s": 18.39,
+      "wall_s": 11.42,
+      "allocated_context": 8192.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 20.91
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "nvfp4-v1",
+      "kind": "throughput",
+      "context": 32768,
+      "planned": 2,
+      "responses": 2,
+      "input_tokens": 17535.0,
+      "output_tokens": 512.0,
+      "prefill_tps": 1133.75,
+      "decode_tps": 58.2,
+      "load_s": 4.22,
+      "wall_s": 24.31,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 20.96
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "nvfp4-v1",
+      "kind": "scored",
+      "context": 8192,
+      "planned": 8,
+      "responses": 8,
+      "input_tokens": 88.0,
+      "output_tokens": 450.0,
+      "prefill_tps": 274.55,
+      "decode_tps": 66.66,
+      "load_s": 0.0,
+      "wall_s": 7.51,
+      "allocated_context": 8192.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 20.91
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q4-v1",
+      "kind": "throughput",
+      "context": 8192,
+      "planned": 2,
+      "responses": 2,
+      "input_tokens": 4249.0,
+      "output_tokens": 512.0,
+      "prefill_tps": 1540.05,
+      "decode_tps": 75.41,
+      "load_s": 20.44,
+      "wall_s": 9.57,
+      "allocated_context": 8192.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 23.26
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q4-v1",
+      "kind": "throughput",
+      "context": 32768,
+      "planned": 2,
+      "responses": 2,
+      "input_tokens": 17535.0,
+      "output_tokens": 512.0,
+      "prefill_tps": 1372.62,
+      "decode_tps": 66.76,
+      "load_s": 4.62,
+      "wall_s": 20.49,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 23.3
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q4-v1",
+      "kind": "scored",
+      "context": 8192,
+      "planned": 8,
+      "responses": 8,
+      "input_tokens": 88.0,
+      "output_tokens": 369.0,
+      "prefill_tps": 367.24,
+      "decode_tps": 79.37,
+      "load_s": 0.0,
+      "wall_s": 4.86,
+      "allocated_context": 8192.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 23.26
+    },
+    {
+      "run_id": "flint-long-20261219T012405Z",
+      "alias": "q4",
+      "kind": "throughput",
+      "context": 131072,
+      "planned": 2,
+      "responses": 2,
+      "input_tokens": 70224.0,
+      "output_tokens": 1024.0,
+      "prefill_tps": 926.53,
+      "decode_tps": 46.79,
+      "load_s": 20.06,
+      "wall_s": 97.85,
+      "allocated_context": 131072.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 23.18
+    },
+    {
+      "run_id": "flint-long-20261219T012405Z",
+      "alias": "q4",
+      "kind": "throughput",
+      "context": 262144,
+      "planned": 2,
+      "responses": 2,
+      "input_tokens": 142423.0,
+      "output_tokens": 1024.0,
+      "prefill_tps": 588.55,
+      "decode_tps": 33.21,
+      "load_s": 6.36,
+      "wall_s": 273.7,
+      "allocated_context": 262144.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 23.35
+    },
+    {
+      "run_id": "flint-long-20261219T012405Z",
+      "alias": "q6",
+      "kind": "throughput",
+      "context": 131072,
+      "planned": 2,
+      "responses": 2,
+      "input_tokens": 70223.0,
+      "output_tokens": 1024.0,
+      "prefill_tps": 842.44,
+      "decode_tps": 39.32,
+      "load_s": 28.67,
+      "wall_s": 109.83,
+      "allocated_context": 131072.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 34.2
+    },
+    {
+      "run_id": "flint-long-20261219T012405Z",
+      "alias": "q6",
+      "kind": "throughput",
+      "context": 262144,
+      "planned": 2,
+      "responses": 2,
+      "input_tokens": 142422.0,
+      "output_tokens": 1024.0,
+      "prefill_tps": 548.35,
+      "decode_tps": 28.62,
+      "load_s": 6.85,
+      "wall_s": 295.78,
+      "allocated_context": 262144.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 34.25
+    },
+    {
+      "run_id": "flint-long-20261219T012405Z",
+      "alias": "q8",
+      "kind": "throughput",
+      "context": 131072,
+      "planned": 2,
+      "responses": 2,
+      "input_tokens": 70223.0,
+      "output_tokens": 1024.0,
+      "prefill_tps": 809.63,
+      "decode_tps": 38.05,
+      "load_s": 35.26,
+      "wall_s": 113.81,
+      "allocated_context": 131072.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 39.57
+    },
+    {
+      "run_id": "flint-long-20261219T012405Z",
+      "alias": "q8",
+      "kind": "throughput",
+      "context": 262144,
+      "planned": 2,
+      "responses": 2,
+      "input_tokens": 142422.0,
+      "output_tokens": 1024.0,
+      "prefill_tps": 560.62,
+      "decode_tps": 28.11,
+      "load_s": 11.34,
+      "wall_s": 290.96,
+      "allocated_context": 262144.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 39.82
+    }
+  ],
+  "quality": [
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q4",
+      "kind": "coding",
+      "planned": 6,
+      "passed": 6,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 12.01
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q4",
+      "kind": "tool",
+      "planned": 2,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 0.92
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q6",
+      "kind": "coding",
+      "planned": 6,
+      "passed": 6,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 21.99
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q6",
+      "kind": "tool",
+      "planned": 2,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 1.29
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q6-mixed",
+      "kind": "coding",
+      "planned": 6,
+      "passed": 6,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 12.68
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q6-mixed",
+      "kind": "tool",
+      "planned": 2,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 1.19
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q8",
+      "kind": "coding",
+      "planned": 6,
+      "passed": 5,
+      "incorrect": 1,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 14.33
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q8",
+      "kind": "tool",
+      "planned": 2,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 1.27
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "nvfp4-v1",
+      "kind": "coding",
+      "planned": 6,
+      "passed": 5,
+      "incorrect": 1,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 8.45
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "nvfp4-v1",
+      "kind": "tool",
+      "planned": 2,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 1.25
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q4-v1",
+      "kind": "coding",
+      "planned": 6,
+      "passed": 5,
+      "incorrect": 0,
+      "malformed": 1,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 5.58
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q4-v1",
+      "kind": "tool",
+      "planned": 2,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 0.96
+    }
+  ],
+  "failures": [
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q8",
+      "trial": "python-aliasing",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "<think>We need answer only JSON object with key answer. Need determine result value in Python 3. Let's parse. a = [[0]] * 3 creates list with three references t"
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "nvfp4-v1",
+      "trial": "python-aliasing",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "{\"answer\": \"[[[0, 1], [2], [0, 1]], [[0, 1], [0, 1], [0, 1]]]\"}"
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q4-v1",
+      "trial": "python-aliasing",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "{\"answer\": [[[0, 1], [2], [0, 1]], [[0, 1], [0, 1], [0, 1]]]]}"
+    }
+  ],
+  "memory": [
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q4",
+      "min_ram_available_gib": 96.8,
+      "peak_swap_used_gib": 1.18,
+      "baseline_ram_available_gib": 119.73
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q6",
+      "min_ram_available_gib": 85.87,
+      "peak_swap_used_gib": 1.18,
+      "baseline_ram_available_gib": 120.17
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q6-mixed",
+      "min_ram_available_gib": 85.13,
+      "peak_swap_used_gib": 1.19,
+      "baseline_ram_available_gib": 120.39
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q8",
+      "min_ram_available_gib": 80.25,
+      "peak_swap_used_gib": 1.19,
+      "baseline_ram_available_gib": 120.45
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "nvfp4-v1",
+      "min_ram_available_gib": 98.7,
+      "peak_swap_used_gib": 1.19,
+      "baseline_ram_available_gib": 120.47
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q4-v1",
+      "min_ram_available_gib": 96.33,
+      "peak_swap_used_gib": 1.19,
+      "baseline_ram_available_gib": 120.39
+    },
+    {
+      "run_id": "flint-long-20261219T012405Z",
+      "alias": "q4",
+      "min_ram_available_gib": 91.31,
+      "peak_swap_used_gib": 1.18,
+      "baseline_ram_available_gib": 120.4
+    },
+    {
+      "run_id": "flint-long-20261219T012405Z",
+      "alias": "q6",
+      "min_ram_available_gib": 81.37,
+      "peak_swap_used_gib": 1.19,
+      "baseline_ram_available_gib": 120.39
+    },
+    {
+      "run_id": "flint-long-20261219T012405Z",
+      "alias": "q8",
+      "min_ram_available_gib": 75.77,
+      "peak_swap_used_gib": 1.27,
+      "baseline_ram_available_gib": 120.38
+    }
+  ],
+  "gaps": [
+    "flint-screen-20261219T012405Z: server settings (OLLAMA_* such as KV cache type) unrecorded",
+    "flint-long-20261219T012405Z: server settings (OLLAMA_* such as KV cache type) unrecorded"
+  ]
+}

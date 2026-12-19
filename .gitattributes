@@ -1,3 +1,2 @@
-benchmark-archives/**/*.tar.gz filter=lfs diff=lfs merge=lfs -text
 models/*/runs/*.tar.gz filter=lfs diff=lfs merge=lfs -text
 models/*/runs/**/*.zip filter=lfs diff=lfs merge=lfs -text
