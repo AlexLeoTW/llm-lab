@@ -22,7 +22,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from . import check, model, preflight, runner, trials as trial_builder
+from . import check, cleanup, model, preflight, publish, runner, trials as trial_builder
 from .model import ConfigError
 from .ollama import Ollama, OllamaError
 from .paths import ROOT
@@ -237,6 +237,48 @@ def cmd_bench(args) -> int:
     return 0 if info["status"] == "complete" else 1
 
 
+# --- publish and cleanup ----------------------------------------------------
+
+def cmd_publish(args) -> int:
+    if not args.run:
+        runs = sorted((p.name for p in runner.RUNS.iterdir()
+                       if p.is_dir() and not publish.marker_path(p).exists()), reverse=True) if runner.RUNS.is_dir() else []
+        args.run = choose(args, "unpublished run", runs)
+    plan = publish.plan(args.run)
+    push = not args.no_push
+    if not args.yes:
+        lines = [f"Would publish {plan.run_id} ({plan.status}) on branch {plan.branch}:"]
+        lines += [f"  {step}" for step in plan.actions(push)] + [f"  ! {w}" for w in plan.warnings]
+        lines.append("Dry run. Re-run with --yes to commit" + (" and push." if push else "."))
+        emit(args, {"dry_run": True, **plan.as_dict(push)}, "\n".join(lines))
+        return 0
+    log = (lambda m: print(m, file=sys.stderr)) if args.json else print
+    marker = publish.execute(plan, push=push, log=log)
+    emit(args, {"dry_run": False, **plan.as_dict(push), **marker},
+         f"Published {plan.run_id} in {marker['commit'][:12]}"
+         + (" and pushed." if marker["pushed"] else " (not pushed)."))
+    return 0
+
+
+def cmd_cleanup(args) -> int:
+    family = family_arg(args)
+    plan = cleanup.plan(api(args), family, args.keep or [], args.runs_only)
+    lines = [f"Keep {tag} — {why}" for tag, why in plan.keep.items()] + [f"Note: {n}" for n in plan.notes]
+    lines += [f"Skip runs/{run_id} — {why}" for run_id, why in plan.skipped_runs.items()]
+    commands = plan.commands()
+    if not commands:
+        emit(args, {"dry_run": not args.yes, **plan.as_dict()}, "\n".join(lines + ["Nothing to remove."]))
+        return 0
+    if not args.yes:
+        lines += ["Would run:"] + [f"  {c}" for c in commands] + ["Dry run. Re-run with --yes to remove these."]
+        emit(args, {"dry_run": True, **plan.as_dict()}, "\n".join(lines))
+        return 0
+    failures = cleanup.execute(plan, log=(lambda m: print(m, file=sys.stderr)) if args.json else print)
+    emit(args, {"dry_run": False, **plan.as_dict(), "failures": failures},
+         "\n".join(failures) if failures else "Cleanup finished.")
+    return 1 if failures else 0
+
+
 # --- parser -----------------------------------------------------------------
 
 def parser() -> argparse.ArgumentParser:
@@ -281,6 +323,19 @@ def parser() -> argparse.ArgumentParser:
         else:
             p.add_argument("--runtime-note", action="append", default=[], help="record a server detail, e.g. driver")
             p.add_argument("--out", type=Path, help="new directory for the run (default runs/<run-id>)")
+
+    p = command("publish", cmd_publish, "Archive a run into models/FAMILY/runs, commit it, and push. Dry run unless --yes.")
+    p.add_argument("run", nargs="?", help="run id under runs/ (default: pick an unpublished one)")
+    p.add_argument("--yes", action="store_true", help="write, commit, and push")
+    p.add_argument("--no-push", action="store_true", help="commit only; cleanup keeps the raw run until pushed")
+
+    p = command("cleanup", cmd_cleanup,
+                "Remove a family's unserved tags, their imported GGUFs, and runs whose push is verified. Dry run unless --yes.")
+    p.add_argument("family", nargs="?")
+    p.add_argument("--keep", nargs="+", metavar="ALIAS", help="also keep these candidates installed")
+    p.add_argument("--runs-only", action="store_true", help="only remove published raw runs")
+    p.add_argument("--yes", action="store_true", help="remove")
+    p.add_argument("--url")
     return root
 
 
@@ -298,6 +353,9 @@ def main(argv=None) -> int:
     except Exit as error:
         print(f"lab: {error}", file=sys.stderr)
         return error.code
+    except publish.PublishError as error:
+        print(f"lab: {error}", file=sys.stderr)
+        return 1
     except OllamaError as error:
         print(f"lab: Ollama: {error}", file=sys.stderr)
         return 1

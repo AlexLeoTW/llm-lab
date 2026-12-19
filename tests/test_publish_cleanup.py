@@ -1,0 +1,119 @@
+import json
+import shutil
+import subprocess
+
+import pytest
+
+from lab import cleanup, cli, model, publish
+from lab.paths import ROOT
+
+
+def sh(*args, cwd):
+    subprocess.run(args, cwd=cwd, check=True, capture_output=True)
+
+
+@pytest.fixture
+def repo(tmp_path, monkeypatch):
+    """A scratch checkout with a bare 'origin', one family, and one finished run."""
+    remote, work = tmp_path / "origin.git", tmp_path / "work"
+    sh("git", "init", "-q", "--bare", str(remote), cwd=tmp_path)
+    sh("git", "init", "-q", "-b", "main", str(work), cwd=tmp_path)
+    for args in (("config", "user.email", "t@example.com"), ("config", "user.name", "t"),
+                 ("remote", "add", "origin", str(remote))):
+        sh("git", *args, cwd=work)
+    shutil.copy(ROOT / ".gitattributes", work)
+    shutil.copytree(ROOT / "models" / "flint-1.1", work / "models" / "flint-1.1",
+                    ignore=shutil.ignore_patterns("runs"))
+    sh("git", "add", "-A", cwd=work)
+    sh("git", "commit", "-qm", "init", cwd=work)
+    sh("git", "push", "-q", "-u", "origin", "main", cwd=work)
+    runs = work / "runs"
+    run = runs / "flint-1.1-smoke-20261219T000000Z"
+    (run / "q8").mkdir(parents=True)
+    (run / "run.json").write_text(json.dumps({"family": "flint-1.1", "status": "complete",
+                                              "finished_at": "x", "run_id": run.name}))
+    (run / "q8" / "results.jsonl").write_text("{}\n")
+    for module in (publish, cleanup):
+        monkeypatch.setattr(module, "ROOT", work)
+        monkeypatch.setattr(module, "RUNS", runs)
+    monkeypatch.setattr(publish, "MODELS", work / "models")
+    monkeypatch.setattr(model, "MODELS", work / "models")
+    return work, run
+
+
+def test_archive_is_reproducible(repo):
+    _, run = repo
+    assert publish.archive_bytes(run) == publish.archive_bytes(run)
+
+
+def test_publish_dry_run_changes_nothing(repo, capsys):
+    work, run = repo
+    assert cli.main(["publish", run.name, "--json"]) == 0
+    plan = json.loads(capsys.readouterr().out)
+    assert plan["dry_run"] and plan["archive"] == f"models/flint-1.1/runs/{run.name}.tar.gz"
+    assert not (work / plan["archive"]).exists()
+
+
+def test_publish_commits_pushes_and_marks(repo, capsys):
+    work, run = repo
+    assert cli.main(["publish", run.name, "--yes"]) == 0
+    archive = work / "models/flint-1.1/runs" / f"{run.name}.tar.gz"
+    sums = (archive.parent / "SHA256SUMS").read_text()
+    assert archive.name in sums
+    log = subprocess.run(["git", "log", "--oneline", "origin/main"], cwd=work, capture_output=True, text=True).stdout
+    assert f"chore(runs): add {run.name}" in log
+    assert publish.verified_published(run) == (True, publish.verified_published(run)[1])
+    # Publishing again is a no-op with the same checksum.
+    assert cli.main(["publish", run.name, "--yes"]) == 0
+
+
+def test_publish_refuses_running_runs(repo, capsys):
+    _, run = repo
+    (run / "run.json").write_text(json.dumps({"family": "flint-1.1", "status": "running"}))
+    assert cli.main(["publish", run.name]) == 1
+    assert "still running" in capsys.readouterr().err
+
+
+def test_unpushed_run_is_not_cleaned(repo):
+    _, run = repo
+    publish.execute(publish.plan(run.name), push=False, log=lambda m: None)
+    assert publish.verified_published(run) == (False, "published without push")
+
+
+def test_cleanup_keeps_served_tags_and_removes_the_rest(repo, fake_ollama, capsys, monkeypatch):
+    work, run = repo
+    for tag in ("hf.co/unsloth/flint-v1.1-GGUF:Q8_0", "flint-1.1:40b-a2b-q8-agent", "flint-1.1:40b-a2b-q4_K_M",
+                "flint:40b-a2b-q4_1"):
+        fake_ollama.add(tag)
+    publish.execute(publish.plan(run.name), log=lambda m: None)
+    unpublished = run.with_name("flint-1.1-screen-20261219T010000Z")
+    shutil.copytree(run, unpublished)
+
+    assert cli.main(["cleanup", "flint-1.1", "--json"]) == 0
+    plan = json.loads(capsys.readouterr().out)
+    assert plan["dry_run"]
+    assert sorted(plan["tags"]) == ["flint-1.1:40b-a2b-q4_K_M", "flint:40b-a2b-q4_1"]
+    assert "hf.co/unsloth/flint-v1.1-GGUF:Q8_0" in plan["keep"]
+    assert plan["runs"] == [run.name]
+    assert plan["skipped_runs"] == {unpublished.name: "not published"}
+
+    calls = []
+    real_run = subprocess.run
+
+    def fake_run(command, **kwargs):
+        if command[0] != "docker":
+            return real_run(command, **kwargs)
+        calls.append(command)
+        return subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    assert cli.main(["cleanup", "flint-1.1", "--yes"]) == 0
+    assert [c[-1] for c in calls] == ["flint-1.1:40b-a2b-q4_K_M", "flint:40b-a2b-q4_1"]
+    assert not run.exists() and unpublished.exists()
+
+
+def test_cleanup_without_a_pick_keeps_models(repo, fake_ollama, capsys):
+    fake_ollama.add("inkling-bench:ud4")
+    assert cli.main(["cleanup", "inkling-2-mini", "--json"]) == 0
+    plan = json.loads(capsys.readouterr().out)
+    assert plan["tags"] == [] and "serves no tag yet" in plan["notes"][0]
