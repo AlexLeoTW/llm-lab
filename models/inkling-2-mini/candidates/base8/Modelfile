@@ -1,0 +1,4 @@
+# Appended after the FROM lines of the source tag (see create_from in scripts/lib.sh).
+TEMPLATE {{ .Prompt }}
+RENDERER inkling2
+PARSER inkling2

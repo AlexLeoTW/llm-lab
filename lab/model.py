@@ -48,6 +48,7 @@ class Candidate:
     default: bool
     source: str | None
     path: Path
+    imports: tuple[str, ...] = ()  # dirs under ollama_data the setup creates
 
     @property
     def setup_script(self) -> Path:
@@ -167,6 +168,7 @@ def _parse(name: str, path: Path, data: dict) -> Family:
             default=item.get("default", False),
             source=item.get("source"),
             path=path / "candidates" / alias,
+            imports=tuple(item.get("imports", ())),
         )
 
     suites = {}

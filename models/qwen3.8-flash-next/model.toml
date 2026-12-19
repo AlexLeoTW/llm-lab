@@ -24,12 +24,14 @@ source = "https://ollama.com/library/qwen3.8-flash-next"
 default = true
 
 [candidates.iq4]
+imports = ["imports/qwen3.8-flash-next/f547710bbef973955bfaeaa89ad8e31ccae9e67c/UD-IQ4_XS"]
 tag = "qwen3.8-flash-next:ud-iq4-xs"
 label = "Unsloth UD-IQ4_XS"
 source = "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF"
 default = true
 
 [candidates.iq3]
+imports = ["imports/qwen3.8-flash-next/f547710bbef973955bfaeaa89ad8e31ccae9e67c/UD-IQ3_XXS"]
 tag = "qwen3.8-flash-next:ud-iq3-xxs"
 label = "Unsloth UD-IQ3_XXS"
 source = "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF"
