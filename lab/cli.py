@@ -365,6 +365,8 @@ def cmd_quants(args) -> int:
         lines.append(f"  {q['quant']:<14} {q['size_gb']:>7.2f} GB  ~{q['estimated_gib']:>6.1f} GiB  {mark:<8} {source}")
     if result["projectors"]:
         lines.append(f"  projectors: {', '.join(p['path'] for p in result['projectors'])}")
+    if result["drafters"]:
+        lines.append(f"  drafters (MTP/speculative, not candidates): {', '.join(d['path'] for d in result['drafters'])}")
     emit(args, result, "\n".join(lines))
     return 0
 

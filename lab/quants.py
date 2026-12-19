@@ -44,12 +44,20 @@ def parse_repo(source: str) -> tuple[str, str | None]:
     return repo, quant or None
 
 
+def is_drafter(path: str) -> bool:
+    """MTP or draft-model weights that ship beside the main GGUFs; not candidates on their own."""
+    parts = [part.lower() for part in path.split("/")]
+    name = parts[-1]
+    return name.startswith(("mtp-", "draft-")) or any(part in ("mtp", "draft", "drafter") for part in parts[:-1])
+
+
 def list_quants(source: str, revision: str = "main") -> dict:
     repo, _ = parse_repo(source)
     files = get_json(f"{API}/{quote(repo)}/tree/{quote(revision)}?recursive=true")
-    info = get_json(f"{API}/{quote(repo)}?expand[]=gguf&expand[]=sha")
+    # Model info at the requested revision, so the reported sha is the one listed.
+    info = get_json(f"{API}/{quote(repo)}/revision/{quote(revision)}?expand[]=gguf&expand[]=sha")
     groups: dict[str, dict] = defaultdict(lambda: {"files": [], "bytes": 0})
-    projectors = []
+    projectors, drafters = [], []
     for item in files:
         path = item.get("path", "")
         if item.get("type") != "file" or not path.lower().endswith(".gguf"):
@@ -58,6 +66,9 @@ def list_quants(source: str, revision: str = "main") -> dict:
         name = path.rsplit("/", 1)[-1]
         if "mmproj" in name.lower():
             projectors.append({"path": path, "bytes": size})
+            continue
+        if is_drafter(path):
+            drafters.append({"path": path, "bytes": size})
             continue
         key = SHARD.sub(".gguf", path)
         match = QUANT.search(name)
@@ -78,7 +89,7 @@ def list_quants(source: str, revision: str = "main") -> dict:
     gguf = info.get("gguf") or {}
     return {"repo": repo, "revision": info.get("sha") or revision, "architecture": gguf.get("architecture"),
             "context_length": gguf.get("context_length"), "total_params": gguf.get("total"),
-            "quants": quants, "projectors": projectors}
+            "quants": quants, "projectors": projectors, "drafters": drafters}
 
 
 def add_fit(result: dict, context: int, budget_gib: float | None, kv_bytes_per_token: float | None) -> dict:

@@ -105,15 +105,20 @@ def test_quants_groups_shards_and_estimates_fit(monkeypatch, capsys):
         {"type": "file", "path": "UD-Q8_K_XL/Model-UD-Q8_K_XL-00001-of-00002.gguf", "lfs": {"size": 30 * 10**9}},
         {"type": "file", "path": "UD-Q8_K_XL/Model-UD-Q8_K_XL-00002-of-00002.gguf", "lfs": {"size": 30 * 10**9}},
         {"type": "file", "path": "mmproj-F16.gguf", "lfs": {"size": 10**9}},
+        {"type": "file", "path": "MTP/mtp-Model-Q8_0.gguf", "lfs": {"size": 4 * 10**9}},
+        {"type": "file", "path": "MTP/mtp-Model-shared-Q4_K_M.gguf", "lfs": {"size": 2 * 10**9}},
         {"type": "file", "path": "README.md", "size": 100},
     ]
     info = {"sha": "abc123def4567890", "gguf": {"architecture": "gemma5", "context_length": 262144}}
 
+    urls = []
+
     def fake_urlopen(request, timeout):
+        urls.append(request.full_url)
         return io.BytesIO(json.dumps(tree if "/tree/" in request.full_url else info).encode())
 
     monkeypatch.setattr(quants, "urlopen", fake_urlopen)
-    code, out, _ = run(capsys, "quants", "hf.co/org/Model-GGUF", "--budget-gib", "50", "--json")
+    code, out, _ = run(capsys, "quants", "hf.co/org/Model-GGUF", "--revision", "abc123", "--budget-gib", "50", "--json")
     result = json.loads(out)
     by_quant = {q["quant"]: q for q in result["quants"]}
     assert code == 0
@@ -121,3 +126,7 @@ def test_quants_groups_shards_and_estimates_fit(monkeypatch, capsys):
     assert by_quant["UD-Q8_K_XL"]["shards"] == 2 and by_quant["UD-Q8_K_XL"]["size_gb"] == 60.0
     assert by_quant["UD-Q8_K_XL"]["ollama_pull"] is None and by_quant["UD-Q8_K_XL"]["fits"] is False
     assert result["projectors"][0]["path"] == "mmproj-F16.gguf"
+    # Drafters are listed apart, and both requests use the pinned revision.
+    assert set(by_quant) == {"Q4_K_M", "UD-Q8_K_XL"}
+    assert [d["path"] for d in result["drafters"]] == ["MTP/mtp-Model-Q8_0.gguf", "MTP/mtp-Model-shared-Q4_K_M.gguf"]
+    assert all("abc123" in url for url in urls) and any("/revision/abc123" in url for url in urls)
