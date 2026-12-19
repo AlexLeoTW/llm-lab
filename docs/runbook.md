@@ -2,6 +2,8 @@
 
 Run everything from the repository root on the Ollama host (Hercules), with `uv run lab …`. Every command prints `--help`, accepts `--json`, and, when a terminal is attached, asks for missing arguments. Commands that change the host (`setup`, `select`, `publish`, `cleanup`, `new`) show a dry run first and act only with `--yes`.
 
+To type `lab` instead of `uv run lab`, add `alias lab='uv run --project ~/docker/ollama-host lab'` to your shell profile; the commands below use the short form.
+
 ## The cycle
 
 | Step | Command | Who decides |
