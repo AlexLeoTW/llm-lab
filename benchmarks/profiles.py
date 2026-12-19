@@ -39,7 +39,8 @@ def main():
     parser.add_argument("aliases", nargs="*")
     args = parser.parse_args()
     try:
-        models = select_models(load_profile(args.profile), args.aliases)
+        profile = load_profile(args.profile)
+        models = select_models(profile, args.aliases or profile.get("setup_models"))
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(*models.values(), sep="\n")

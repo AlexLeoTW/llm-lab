@@ -1,4 +1,4 @@
-"""Synthetic chat workloads for Qwen3.8 Flash Next."""
+"""Synthetic chat workloads for Qwen3.8 Flash Next and Inkling 2 Mini."""
 
 from dataclasses import dataclass
 
@@ -123,8 +123,8 @@ Return a JSON array [numerator, denominator] in lowest terms.""", [1, 2]),
 
 def build_trials(profile, suite, suite_name):
     context, output = suite["context"], suite["output"]
-    cases = get_cases(suite_name, context, output)
-    options = {**profile["sampling"], "num_ctx": context, "num_predict": output}
+    cases = get_cases(suite.get("cases", suite_name), context, output)
+    options = {**profile["sampling"], **suite.get("options", {}), "num_ctx": context, "num_predict": output}
     for repeat in range(1, suite["repeats"] + 1):
         for case in cases:
             payload = {

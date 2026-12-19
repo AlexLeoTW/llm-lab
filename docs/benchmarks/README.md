@@ -18,7 +18,7 @@ docker compose up -d ollama
 ./setup_candidates.sh flint-v1.1 q4 q6 q8
 ```
 
-The first command prepares all six models for the Flint screen. The second prepares the three needed for the Flint long-context suite. Check available model-volume space before downloading the full lineup. The [Qwen3.8 Flash Next profile](qwen3.8-flash-next/README.md#prepare-the-models) includes two split GGUF imports. The setup scripts leave model removal to the operator. The runner records the digests it actually sees.
+The first command prepares all six models for the Flint screen. The second prepares the three needed for the Flint long-context suite. Check available model-volume space before downloading the full lineup. The [Qwen3.8 Flash Next profile](qwen3.8-flash-next/README.md#prepare-the-models) includes two split GGUF imports. The [Inkling 2 Mini profile](inkling-2-mini/README.md#reproduction-and-evidence) defaults to three general-purpose candidates and offers an opt-in Q8_0 pair for later harness tests. The setup scripts leave model removal to the operator. The runner records the digests it actually sees.
 
 If an Ollama pull ends with EOF, the candidate setup script retries up to three times so Ollama can resume from its saved download.
 
@@ -74,4 +74,4 @@ Use these sections for each comparison:
 5. **Interpretation and limits.** Explain the practical trade-offs and the limits of comparing different model versions, runners, or hosts.
 6. **Reproduction and evidence.** Give the commands, run IDs, archive locations, and checksums.
 
-See the [Flint 1.1 report](flint-v1.1/report.md) and the [Qwen3.8 Flash Next comparison](qwen3.8-flash-next/README.md).
+See the [Flint 1.1 report](flint-v1.1/report.md), [Qwen3.8 Flash Next comparison](qwen3.8-flash-next/README.md), and [Inkling 2 Mini comparison](inkling-2-mini/README.md).

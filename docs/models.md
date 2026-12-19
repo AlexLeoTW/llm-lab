@@ -14,4 +14,6 @@ Select `flint-1.1:40b-a2b-q8-agent` in your agent harness. The alias requests a 
 
 ## Recording future picks
 
+The [Inkling 2 Mini comparison](benchmarks/inkling-2-mini/README.md) tracks the general-purpose agent candidates and the later Pi-adapted evaluation.
+
 When selecting another model, add its exact Ollama tag, intended use, reason, and supporting report. Mark a replaced pick as **Retired** and keep its row for reference.
