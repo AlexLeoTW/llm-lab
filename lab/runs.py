@@ -7,6 +7,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import tarfile
+import zipfile
 
 from .paths import ROOT
 
@@ -50,7 +51,7 @@ class Run:
         return self.info.get("status", "unknown")
 
     @property
-    def schema(self) -> int:
+    def schema(self):
         return self.info.get("schema_version", 1)
 
     @property
@@ -113,6 +114,74 @@ def read_archive(path: Path, sums: dict[str, str] | None = None) -> Run:
     return run
 
 
+GIB = 1024**3
+LEGACY_KINDS = {"tool_selection": "tool"}
+
+
+def read_legacy_zip(path: Path, sums: dict[str, str] | None = None) -> Run:
+    """Inkling benchmark revision 2 ZIPs (metadata.json, results.jsonl, summary.csv).
+
+    They predate trials.jsonl: prompts were not archived, and each record holds
+    its original grade. Those grades are kept as legacy_outcome rather than re-graded.
+    """
+    data = path.read_bytes()
+    with zipfile.ZipFile(path) as archive:
+        base = path.stem
+        meta_info = archive.getinfo(f"{base}/metadata.json")
+        meta = json.loads(archive.read(meta_info))
+        rows = _jsonl(archive.read(f"{base}/results.jsonl"), f"{path.name}/results.jsonl")
+    args = meta["args"]
+    year, month, day, hour, minute, second = meta_info.date_time
+    tags = {t["name"]: t for t in meta.get("tags", [])}
+    mapping = meta.get("model_mapping") or {}
+    trials: dict[str, dict] = {}
+    models: dict[str, ModelRun] = {}
+    for row in rows:
+        alias = row["model_id"]
+        trial_id = f"{row['task']}-r{row['round']}"
+        trials.setdefault(trial_id, {
+            "id": trial_id, "case": row["task"], "kind": LEGACY_KINDS.get(row["category"], row["category"]),
+            "context": row["requested_ctx"], "repeat": row["round"], "expected": row.get("expected"),
+            "payload": {"options": {"num_ctx": row["requested_ctx"], "num_predict": args["max_tokens"]}},
+            "prompt_archived": False,
+        })
+        if row["status"] == "ok":
+            outcome = "passed" if row["correct"] else "incorrect"
+        else:
+            outcome = "truncated" if row.get("done_reason") == "length" else "request_error"
+        response = {k: row.get(k) for k in ("done_reason", "total_duration", "load_duration", "prompt_eval_count",
+                                             "prompt_eval_duration", "prompt_eval_cached_count", "eval_count",
+                                             "eval_duration")}
+        response["message"] = {"content": row.get("content"), "thinking": row.get("thinking"),
+                               "tool_calls": row.get("tool_calls")}
+        record = {"trial_id": trial_id, "response": response, "wall_seconds": row.get("wall_s"),
+                  "legacy_outcome": outcome, "legacy_parsed": row.get("parsed"),
+                  "running_model": {"context_length": row.get("actual_ctx"),
+                                    "size": (row.get("reported_size_gib") or 0) * GIB or None,
+                                    "size_vram": (row.get("reported_vram_gib") or 0) * GIB or None}}
+        if row["status"] != "ok":
+            record["error"] = f"legacy status {row['status']} ({row.get('done_reason')})"
+        if alias not in models:
+            tag = mapping.get(alias) or row["model"]
+            models[alias] = ModelRun(alias, tag, alias, {"tag": tag, "manifest": tags.get(tag), "status": "complete"}, {})
+        models[alias].records[trial_id] = record
+    info = {
+        "schema_version": "legacy", "run_id": base, "family": "inkling-2-mini", "suite": f"legacy-{args['suite']}",
+        "status": "complete", "started_at": f"{year:04d}-{month:02d}-{day:02d}T{hour:02d}:{minute:02d}:{second:02d}",
+        "started_at_basis": "ZIP entry time of metadata.json (time zone unrecorded)",
+        "ollama_version": (meta.get("version") or {}).get("version"), "think": args.get("think"),
+        "models": {alias: m.tag for alias, m in models.items()},
+        "source": {"git_commit": None, "benchmark_revision": meta.get("benchmark_revision")},
+        "legacy_args": args,
+    }
+    run = Run(base, "inkling-2-mini", info["suite"], info, list(trials.values()), models, path,
+              sha256(data).hexdigest())
+    if sums is not None:
+        run.checksum_ok = sums.get(path.name) == run.sha256
+    run.notes.append("legacy format: prompts not archived; original per-trial grades kept")
+    return run
+
+
 def read_directory(path: Path) -> Run:
     files = {str(p.relative_to(path)): p.read_bytes() for p in path.rglob("*") if p.is_file()}
     return parse(files, str(path))
@@ -163,4 +232,5 @@ def family_runs(folder: Path) -> list[Run]:
         return []
     sums = read_sums(runs_dir)
     runs = [read_archive(p, sums) for p in sorted(runs_dir.glob("*.tar.gz"))]
+    runs += [read_legacy_zip(p, sums) for p in sorted(runs_dir.glob("*.zip"))]
     return sorted(runs, key=lambda r: r.started_at)

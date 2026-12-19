@@ -105,6 +105,7 @@ class Family:
     suites: dict[str, Suite]
     serve: dict[str, Serve]
     default_suite: str | None
+    summary_runs: tuple[str, ...] = ()  # runs that feed the report's headline comparison; empty = all
 
     def pick(self, aliases) -> list[Candidate]:
         unknown = [alias for alias in aliases if alias not in self.candidates]
@@ -229,4 +230,5 @@ def _parse(name: str, path: Path, data: dict) -> Family:
         suites=suites,
         serve=serve,
         default_suite=default_suite,
+        summary_runs=tuple(data.get("report", {}).get("summary_runs", ())),
     )

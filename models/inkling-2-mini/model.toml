@@ -70,3 +70,8 @@ blocks = [{ cases = "retrieval", contexts = [262144], output = 8192 }]
 description = "Direct-API check of the matched Q8_0 pair before harness tests."
 candidates = ["base8", "pi8"]
 blocks = [{ cases = "chat-quick", contexts = [32768], output = 4096 }]
+
+# The headline comparison uses matched runs only. inkling-32k-with-draft is
+# excluded: its metadata records draft off, so it repeats the no-draft setup.
+[report]
+summary_runs = ["inkling-32k-no-draft", "inkling-256k-no-draft", "inkling-pi8-32k"]

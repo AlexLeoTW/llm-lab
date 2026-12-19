@@ -56,6 +56,8 @@ def grade(trial: dict, record: dict) -> str | None:
     """Return an outcome from OUTCOMES, or None for ungraded throughput trials."""
     if trial["kind"] == "throughput":
         return None
+    if "legacy_outcome" in record:
+        return record["legacy_outcome"]  # graded by the benchmark that produced the archive
     if "error" in record or "response" not in record:
         return "request_error"
     response = record["response"]

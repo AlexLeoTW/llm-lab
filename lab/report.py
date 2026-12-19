@@ -89,7 +89,9 @@ def block_glance(f: dict) -> list[str]:
                    "vs fastest", f"Wall s at {ctx(ref)}", "Min. free RAM (GiB)"], rows, "llrrrrrr")
     lines += ["", f"★ Pareto front on checks passed and decode speed at {ctx(ref)}. **Bold** marks the best value "
               f"at {ctx(ref)}, the largest context at least two candidates share. Speeds are medians of "
-              f"{s['speed_source']} trials. — means not measured."]
+              f"{s['speed_source']} trials. — means not measured.",
+              "", f"Summary runs: {', '.join(f'`{r}`' for r in s['runs'])}. Set `[report] summary_runs` in "
+              "model.toml to choose them; Results lists every run."]
     return lines
 
 
@@ -112,12 +114,12 @@ def block_results(f: dict) -> list[str]:
             rows = [[labels.get(r["alias"], r["alias"]), ctx(r["context"]), num(r["allocated_context"], 0),
                      f"{r['responses']}/{r['planned']}", num(r["input_tokens"], 0), num(r["output_tokens"], 0),
                      num(r["prefill_tps"]), num(r["decode_tps"]), num(r["load_s"]), num(r["wall_s"]),
-                     "—" if r["gpu_pct"] is None else f"{r['gpu_pct']:.0f}%"]
+                     num(r.get("vram_gib")), "—" if r["gpu_pct"] is None else f"{r['gpu_pct']:.0f}%"]
                     for r in speed if r["kind"] == kind]
             if rows:
                 lines += [f"**{title}** (medians)", ""] + table(
                     ["Candidate", "Context", "Allocated", "Responses", "Input tok", "Output tok",
-                     "Prefill t/s", "Decode t/s", "Load s", "Wall s", "GPU"], rows) + [""]
+                     "Prefill t/s", "Decode t/s", "Load s", "Wall s", "VRAM GiB", "GPU"], rows) + [""]
         quality = [q for q in f["quality"] if q["run_id"] == run["run_id"]]
         if quality:
             rows = [[labels.get(q["alias"], q["alias"]), q["kind"], f"{q['passed']}/{q['planned']}", q["incorrect"],

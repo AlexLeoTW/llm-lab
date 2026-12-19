@@ -227,7 +227,8 @@ def build(facts: dict) -> dict[str, str]:
     summary = facts["summary"]
     charts = {}
     source = summary["speed_source"]
-    rows = [r for r in facts["speed"] if r["kind"] == source]
+    used = {tuple(key) for key in summary["speed_rows"]}
+    rows = [r for r in facts["speed"] if (r["run_id"], r["kind"], r["alias"], r["context"]) in used]
     contexts = summary["contexts"]
     basis = "throughput trials" if source == "throughput" else "scored trials"
     for metric, name, title, unit in (("decode_tps", "decode.svg", "Decode speed by context size", "tokens/s"),
@@ -241,12 +242,14 @@ def build(facts: dict) -> dict[str, str]:
                                       contexts, series, labels, order)
     totals = {}
     for q in facts["quality"]:
+        if q["run_id"] not in summary["runs"]:
+            continue
         entry = totals.setdefault(q["alias"], {"planned": 0})
         entry["planned"] += q["planned"]
         for outcome in STATUS:
             entry[outcome] = entry.get(outcome, 0) + q.get(outcome, 0)
     if totals:
-        charts["quality.svg"] = quality_chart("Graded checks by outcome", "All graded trials across archived runs.",
+        charts["quality.svg"] = quality_chart("Graded checks by outcome", "All graded trials in the runs the summary uses.",
                                               totals, labels, order)
     reference = summary["reference_context"]
     decode = ((summary["by_context"].get(reference) or {}).get("decode_tps") or {}).get("values", {})

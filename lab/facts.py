@@ -62,6 +62,7 @@ def speed_row(run: Run, alias: str, kind: str, context: int, trials: list[dict])
         "wall_s": rnd(med(r.get("wall_seconds") for r in good)),
         "allocated_context": rnd(med(a.get("context_length") for a in allocations), 0),
         "gpu_pct": rnd(med(gpu), 1),
+        "vram_gib": rnd(med(a["size_vram"] / GIB for a in allocations if a.get("size_vram"))),
     }
 
 
@@ -100,11 +101,13 @@ def compute(family: Family, runs: list[Run]) -> dict:
             "ollama_hostname": run.ollama_hostname, "ollama_version": run.info.get("ollama_version"),
             "image": run.image, "server_env": run.server_env, "hardware": run.hardware,
             "think": run.info.get("think"), "models": list(run.models),
+            "legacy_args": run.info.get("legacy_args"), "benchmark_revision": (run.info.get("source") or {}).get("benchmark_revision"),
             "contexts": sorted({trial_context(t) for t in run.trials}),
             "trials_per_model": len(run.trials), "planned": planned, "recorded": recorded,
             "archive": run.archive.name if run.archive else None, "sha256": run.sha256,
             "checksum_ok": run.checksum_ok,
         })
+        gaps += [f"{run.run_id}: {note}" for note in run.notes]
         if run.checksum_ok is False:
             gaps.append(f"{run.run_id}: archive does not match SHA256SUMS")
         if run.status != "complete":
@@ -165,13 +168,28 @@ def compute(family: Family, runs: list[Run]) -> dict:
         if a not in measured:
             gaps.append(f"{a}: never measured in an archived run")
 
-    summary = summarize(measured, labels, speed, quality, memory)
+    known = {r.run_id for r in runs}
+    unknown = [r for r in family.summary_runs if r not in known]
+    if unknown:
+        gaps.append(f"model.toml [report] summary_runs names missing runs: {', '.join(unknown)}")
+    chosen = [r.run_id for r in runs if r.run_id in family.summary_runs] if family.summary_runs else [r.run_id for r in runs]
+    pick = lambda rows: [r for r in rows if r["run_id"] in chosen]  # noqa: E731
+    summary = summarize(measured, labels, latest(pick(speed), chosen), pick(quality), pick(memory))
+    summary["runs"] = chosen
     return {
         "family": family.name, "grader_version": grading.VERSION,
         "candidate_order": measured, "candidates": candidates, "runs": run_entries,
         "summary": summary, "speed": speed, "quality": quality, "failures": failures,
         "memory": memory, "gaps": gaps,
     }
+
+
+def latest(rows: list[dict], order: list[str]) -> list[dict]:
+    """One row per (kind, alias, context): the latest run wins where runs overlap."""
+    keep = {}
+    for row in sorted(rows, key=lambda r: order.index(r["run_id"])):
+        keep[(row["kind"], row["alias"], row["context"])] = row
+    return list(keep.values())
 
 
 def summarize(aliases, labels, speed, quality, memory) -> dict:
@@ -221,6 +239,7 @@ def summarize(aliases, labels, speed, quality, memory) -> dict:
             if not dominated:
                 pareto.append(a)
 
-    return {"contexts": contexts, "reference_context": reference, "by_context": by_context,
+    return {"speed_rows": [[r["run_id"], r["kind"], r["alias"], r["context"]] for r in source],
+            "contexts": contexts, "reference_context": reference, "by_context": by_context,
             "quality_totals": totals, "min_ram_available_gib": min_ram, "pareto_front": pareto,
             "speed_source": "throughput" if throughput else "scored"}
