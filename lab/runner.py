@@ -86,8 +86,10 @@ def run(api: Ollama, family: Family, suite: Suite, candidates: list[Candidate], 
             append_jsonl(stream, trial)
     log(f"Writing results to {directory}")
 
+    baseline = preflight.host.get("memory_baseline_kib")
     try:
-        outcomes = [run_model(api, c, preflight.models[c.alias], trials, think, directory, log) for c in candidates]
+        outcomes = [run_model(api, c, preflight.models[c.alias], trials, think, directory, log, baseline)
+                    for c in candidates]
         info["status"] = "complete" if all(outcomes) else "partial"
     except KeyboardInterrupt:
         info["status"] = "interrupted"
@@ -101,12 +103,19 @@ def run(api: Ollama, family: Family, suite: Suite, candidates: list[Candidate], 
     return directory, info
 
 
-def run_model(api: Ollama, c: Candidate, checked: dict, trials: list[dict], think, directory: Path, log) -> bool:
+def unload_and_settle(api: Ollama, tag: str, baseline, waits: list) -> None:
+    api.unload(tag)
+    waits.append(host.wait_for_release(baseline))
+
+
+def run_model(api: Ollama, c: Candidate, checked: dict, trials: list[dict], think, directory: Path, log,
+              baseline=None) -> bool:
     model_dir = directory / c.alias
     model_dir.mkdir()
     metadata = {"tag": c.tag, "label": c.label, "manifest": checked.get("manifest"), "show": checked.get("show"),
                 "preflight_load": checked.get("load"), "status": "running"}
     errors = 0
+    waits: list = []  # seconds waited for host RAM after each unload; None = gave up
     attempted = False
     previous_kind = None
     try:
@@ -120,7 +129,7 @@ def run_model(api: Ollama, c: Candidate, checked: dict, trials: list[dict], thin
                     record = {"trial_id": trial["id"], "digest": metadata["manifest"]["digest"]}
                     # Throughput trials start from a cold, freshly warmed model.
                     if (trial["kind"] == "throughput" or previous_kind == "throughput") and attempted:
-                        api.unload(c.tag)
+                        unload_and_settle(api, c.tag, baseline, waits)
                         attempted = False
                     try:
                         attempted = True
@@ -141,10 +150,11 @@ def run_model(api: Ollama, c: Candidate, checked: dict, trials: list[dict], thin
     finally:
         try:
             if attempted:
-                api.unload(c.tag)
+                unload_and_settle(api, c.tag, baseline, waits)
         except OllamaError as error:
             metadata.update(status="failed", cleanup_error=str(error))
         metadata["request_errors"] = errors
+        metadata["release_waits_s"] = waits
         write_json(model_dir / "model.json", metadata)
     return metadata["status"] == "complete"
 

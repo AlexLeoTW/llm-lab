@@ -46,6 +46,8 @@ Suites pick case sets from the shared library in [lab/cases](../lab/cases): `thr
 - **Load**: each model loads at the suite's largest context; the check fails if Ollama allocated less and warns on partial CPU offload.
 - **Smoke**: each model returns a trivial JSON answer and, if the suite uses tools, a native tool call.
 
+After unloading each model, preflight and the runner wait (up to 3 minutes) until the host's available RAM is back within 2 GiB of where it started, because Ollama reports a model unloaded before the memory is free and loading the next one too soon can time out. The waits are recorded in `preflight.json` and each `model.json`. A model that still times out starting is retried once and reported as a warning.
+
 For a remote Ollama, pass `--url http://HOST:11434 --ollama-hostname HOST`. Host memory, image, and settings are then not recorded.
 
 ## Runs and archives

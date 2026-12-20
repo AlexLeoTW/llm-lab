@@ -165,11 +165,13 @@ def run(api: Ollama, family: Family, suite: Suite, candidates: list[Candidate], 
 
     # --- load and smoke -----------------------------------------------------
     output = max(block.output for block in suite.blocks)
+    baseline = host.available_kib() if api.is_local else None
+    info["memory_baseline_kib"] = baseline
     for c in candidates:
         progress(f"preflight: loading {c.alias} at {suite.max_context:,} tokens")
         sampling = {**family.sampling, "num_ctx": suite.max_context}
         try:
-            models[c.alias]["load"] = load_check(api, c, sampling, think, suite.max_context, add)
+            models[c.alias]["load"] = load_check(api, c, sampling, think, suite.max_context, add, baseline, progress)
             if models[c.alias]["load"] is not None:
                 smoke(api, c, sampling, think, output, needs_tools, add)
         finally:
@@ -177,22 +179,51 @@ def run(api: Ollama, family: Family, suite: Suite, candidates: list[Candidate], 
                 api.unload(c.tag)
             except OllamaError as error:
                 add("load", c.alias, "fail", f"could not unload: {error}")
+            settle(baseline, c.alias, add, progress, models[c.alias])
     return Report(results, info, models)
 
 
-def load_check(api, c, sampling, think, context, add) -> dict | None:
+def settle(baseline, alias, add, progress, record: dict) -> None:
+    """Give the host its memory back before the next model loads."""
+    waited = host.wait_for_release(baseline)
+    record["release_wait_s"] = waited
+    if waited is None:
+        add("load", alias, "warn", f"host RAM did not recover within {host.RELEASE_TIMEOUT}s after unloading; "
+            "the next model may start slowly")
+    elif waited >= 5:
+        progress(f"preflight: waited {waited:.0f}s for host RAM after unloading {alias}")
+
+
+STARTUP_TIMEOUT = "timed out waiting for llama-server to start"
+
+
+def load_check(api, c, sampling, think, context, add, baseline=None, progress=print) -> dict | None:
     memory_before = host.read_memory() if api.is_local else None
-    try:
-        response = api.infer("generate", c.tag, {"prompt": "Reply OK.", "options": {**sampling, "num_predict": 8}},
-                             think=think)
-        loaded = next((m for m in api.running() if str(m.get("name") or m.get("model")).casefold()
-                       == c.tag.casefold()), None)
-    except OllamaError as error:
-        add("load", c.alias, "fail", f"could not load at {context:,} tokens: {error}")
-        return None
+    payload = {"prompt": "Reply OK.", "options": {**sampling, "num_predict": 8}}
+    attempts = 0
+    while True:
+        attempts += 1
+        try:
+            response = api.infer("generate", c.tag, payload, think=think)
+            loaded = next((m for m in api.running() if str(m.get("name") or m.get("model")).casefold()
+                           == c.tag.casefold()), None)
+            break
+        except OllamaError as error:
+            # A slow start is retried once, after the host has its memory back.
+            if attempts == 1 and STARTUP_TIMEOUT in str(error):
+                progress(f"preflight: {c.alias} timed out starting; waiting for host RAM and retrying once")
+                try:
+                    api.unload(c.tag)
+                except OllamaError:
+                    pass
+                host.wait_for_release(baseline)
+                continue
+            add("load", c.alias, "fail", f"could not load at {context:,} tokens: {error}"
+                + (" (after one retry)" if attempts > 1 else ""))
+            return None
     memory_after = host.read_memory() if api.is_local else None
     data = {"load_seconds": (response.get("load_duration") or 0) / 1e9, "running": loaded,
-            "memory_before": memory_before, "memory_after": memory_after}
+            "memory_before": memory_before, "memory_after": memory_after, "attempts": attempts}
     if loaded is None:
         add("load", c.alias, "fail", "the model did not stay loaded after the request", data)
         return data
@@ -205,6 +236,8 @@ def load_check(api, c, sampling, think, context, add) -> dict | None:
         detail += f", {memory_after['ram_available_kib'] / 1024**2:.1f} GiB RAM left"
     if allocated is not None and allocated < context:
         add("load", c.alias, "fail", detail + f"; requested {context:,}", data)
+    elif attempts > 1:
+        add("load", c.alias, "warn", detail + "; loaded on the second attempt after a start-up timeout", data)
     elif gpu is not None and gpu < 100:
         add("load", c.alias, "warn", detail + "; partly offloaded to CPU, timings will not be comparable", data)
     else:

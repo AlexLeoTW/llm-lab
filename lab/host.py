@@ -6,6 +6,7 @@ from pathlib import Path
 import platform
 import subprocess
 from threading import Event, Thread
+from time import monotonic, sleep
 
 from .paths import ROOT
 
@@ -66,6 +67,35 @@ def container() -> dict | None:
     keep = ("OLLAMA_", "AMD_", "HIP_", "ROCR_", "CUDA_", "GGML_")
     settings = dict(item.split("=", 1) for item in env or [] if item.startswith(keep) and "=" in item)
     return {"image": image, "image_id": image_id, "env": settings}
+
+
+RELEASE_SLACK_KIB = 2 * 1024**2  # 2 GiB
+RELEASE_TIMEOUT = 180
+
+
+def available_kib() -> int | None:
+    memory = read_memory()
+    return memory["ram_available_kib"] if memory else None
+
+
+def wait_for_release(baseline_kib: int | None, timeout: float | None = None, interval: float = 1.0) -> float | None:
+    """Wait until available RAM is back within 2 GiB of baseline_kib.
+
+    Ollama reports a model unloaded before the host has its memory back. Loading
+    the next model too soon can time out. Returns the seconds waited, or None if
+    RAM did not recover within timeout. Without a baseline it returns 0.
+    """
+    if baseline_kib is None:
+        return 0.0
+    timeout = RELEASE_TIMEOUT if timeout is None else timeout
+    started = monotonic()
+    while True:
+        available = available_kib()
+        if available is None or available >= baseline_kib - RELEASE_SLACK_KIB:
+            return round(monotonic() - started, 1)
+        if monotonic() - started >= timeout:
+            return None
+        sleep(interval)
 
 
 @contextmanager
