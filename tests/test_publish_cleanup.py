@@ -138,3 +138,27 @@ def test_publish_refuses_plain_blob_archives(repo, capsys):
     staged = subprocess.run(["git", "diff", "--cached", "--name-only"], cwd=work, capture_output=True, text=True)
     assert staged.stdout == ""
     assert not publish.marker_path(run).exists()
+
+
+def test_squash_merged_run_is_still_verified(repo):
+    work, run = repo
+    sh("git", "switch", "-q", "-c", "bench/x", cwd=work)
+    publish.execute(publish.plan(run.name), log=lambda m: None)
+    # Squash-merge into main, then delete the branch: the marker's commit is on no remote branch.
+    sh("git", "switch", "-q", "main", cwd=work)
+    sh("git", "merge", "-q", "--squash", "bench/x", cwd=work)
+    sh("git", "commit", "-qm", "squash", cwd=work)
+    sh("git", "push", "-q", "origin", "main", ":bench/x", cwd=work)
+    sh("git", "fetch", "-q", "--prune", cwd=work)
+    assert publish.verified_published(run) == (True, "archive on origin/main")
+
+
+def test_run_missing_from_remotes_is_not_verified(repo):
+    work, run = repo
+    sh("git", "switch", "-q", "-c", "bench/x", cwd=work)
+    publish.execute(publish.plan(run.name), log=lambda m: None)
+    # Delete the pushed branch: the archive is still checked out here, but no remote branch holds it.
+    sh("git", "push", "-q", "origin", ":bench/x", cwd=work)
+    sh("git", "fetch", "-q", "--prune", cwd=work)
+    ok, reason = publish.verified_published(run)
+    assert not ok and "not on any remote branch" in reason

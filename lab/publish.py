@@ -171,6 +171,12 @@ def verified_published(run_dir: Path) -> tuple[bool, str]:
     archive = ROOT / marker["archive"]
     if not archive.is_file() or sha256(archive.read_bytes()).hexdigest() != marker["sha256"]:
         return False, "archive missing or changed in this checkout"
-    if not git("branch", "-r", "--contains", marker["commit"], check=False):
-        return False, "commit not on any remote branch"
-    return True, f"pushed in {marker['commit'][:12]}"
+    if git("branch", "-r", "--contains", marker["commit"], check=False):
+        return True, f"pushed in {marker['commit'][:12]}"
+    # A rebase or squash merge replaces the commit but keeps the archive: find it by content.
+    pointer = f"oid sha256:{marker['sha256']}"
+    refs = git("for-each-ref", "--format=%(refname:short) %(symref)", "refs/remotes", check=False).splitlines()
+    for ref in (line.split()[0] for line in refs if len(line.split()) == 1):  # skip origin/HEAD
+        if pointer in git("cat-file", "-p", f"{ref}:{marker['archive']}", check=False):
+            return True, f"archive on {ref}"
+    return False, "archive not on any remote branch (try git fetch --prune)"
