@@ -51,3 +51,8 @@ blocks = [{ cases = ["chat-quick", "chat-extra"], contexts = [32768], output = 8
 description = "One synthetic retrieval case filling a 256K allocation."
 candidates = ["q4", "iq4", "iq3"]
 blocks = [{ cases = "retrieval", contexts = [262144], output = 8192 }]
+
+[serve.agent]
+tag = "qwen3.8-flash-next:ud-iq3-xxs-agent"
+candidate = "iq3"
+use = "Coding agents on Hercules (262,144-token context)"

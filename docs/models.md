@@ -7,7 +7,9 @@ These tags stay installed side by side on the Ollama host. `lab cleanup` never r
 | Tag | Use | Family | Base candidate | Context (num_ctx) | Evidence |
 | --- | --- | --- | --- | ---: | --- |
 | `flint-1.1:40b-a2b-q8-agent` | Coding agents on Hercules (262,144-token context) | flint-1.1 | Unsloth Q8 (`hf.co/unsloth/flint-v1.1-GGUF:Q8_0`) | 262,144 | [report](../models/flint-1.1/report.md) |
+| `qwen3.8-flash-next:ud-iq3-xxs-agent` | Coding agents on Hercules (262,144-token context) | qwen3.8-flash-next | Unsloth UD-IQ3_XXS (`qwen3.8-flash-next:ud-iq3-xxs`) | 262,144 | [report](../models/qwen3.8-flash-next/report.md) |
 
 ## Parameters
 
 - **`flint-1.1:40b-a2b-q8-agent`**: `num_ctx 262144`, `num_predict -1`, `temperature 1.0`, `top_p 0.95`, `top_k 20`, `min_p 0.0`, `repeat_penalty 1.0`. Set up with `uv run lab setup flint-1.1 --serve agent --yes`. [Modelfile](../models/flint-1.1/serve/agent/Modelfile)
+- **`qwen3.8-flash-next:ud-iq3-xxs-agent`**: `num_ctx 262144`, `num_predict -1`. Set up with `uv run lab setup qwen3.8-flash-next --serve agent --yes`. [Modelfile](../models/qwen3.8-flash-next/serve/agent/Modelfile)

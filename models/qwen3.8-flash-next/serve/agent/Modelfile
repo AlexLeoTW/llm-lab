@@ -1,0 +1,3 @@
+FROM qwen3.8-flash-next:ud-iq3-xxs
+PARAMETER num_ctx 262144
+PARAMETER num_predict -1
