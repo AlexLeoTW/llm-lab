@@ -66,6 +66,11 @@ description = "One synthetic retrieval case filling a 256K allocation."
 candidates = ["iq4", "ud4", "ud8"]
 blocks = [{ cases = "retrieval", contexts = [262144], output = 8192 }]
 
+[suites.long-draft]
+description = "The long retrieval case on IQ4 with 4 draft tokens."
+candidates = ["iq4"]
+blocks = [{ cases = "retrieval", contexts = [262144], output = 8192, options = { draft_num_predict = 4 } }]
+
 [suites.harness-pair]
 description = "Direct-API check of the matched Q8_0 pair before harness tests."
 candidates = ["base8", "pi8"]
