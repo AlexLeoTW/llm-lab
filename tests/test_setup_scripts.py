@@ -47,6 +47,14 @@ def test_script_installs_its_tag(tmp_path, script, tag):
     assert f"ollama pull {tag}" in log or f"sh {tag}" in log  # pull or create
 
 
-def test_pull_skips_installed_tags(tmp_path):
-    log = run_stubbed(tmp_path, ROOT / "models/flint-1.1/candidates/q8/setup.sh", installed=True)
-    assert "ollama pull" not in log
+def candidate_scripts():
+    for name in model.families():
+        for c in model.load(name).candidates.values():
+            yield pytest.param(c.setup_script, id=f"{name}/{c.alias}")
+
+
+@pytest.mark.parametrize("script", list(candidate_scripts()))
+def test_installed_candidates_are_left_alone(tmp_path, script):
+    log = run_stubbed(tmp_path, script, installed=True)
+    assert "ollama pull" not in log and "ollama create" not in log and "ollama rm" not in log
+    assert "hf download" not in log

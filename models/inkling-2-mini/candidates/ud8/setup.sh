@@ -4,5 +4,7 @@
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 source "$here/../../../../scripts/lib.sh"
 
+already_installed inkling-bench:ud8 && exit 0
+
 pull hf.co/unsloth/Inkling-2-Mini-GGUF:UD-Q8_K_XL
 create_from inkling-bench:ud8 hf.co/unsloth/Inkling-2-Mini-GGUF:UD-Q8_K_XL "$here/Modelfile"

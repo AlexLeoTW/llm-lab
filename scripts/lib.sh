@@ -19,6 +19,14 @@ installed() {
     ollama show "$1" >/dev/null 2>&1
 }
 
+# already_installed TAG: succeed, with a note, if Ollama already has TAG.
+# Scripts that build their own tag start with `already_installed TAG && exit 0`,
+# so a re-run neither downloads again nor rebuilds the tag from newer weights.
+already_installed() {
+    installed "$1" || return 1
+    printf 'Already installed: %s\n' "$1"
+}
+
 # pull TAG: download TAG from a registry (ollama.com or hf.co).
 # Skips a tag that is already installed, so a re-run never swaps in newer
 # weights than the ones benchmarked. Retries up to three times when the pull

@@ -57,7 +57,7 @@ def candidate_files(family: str, spec: CandidateSpec, renderer: str | None, pars
         lines += [f"RENDERER {renderer}"] if renderer else []
         lines += [f"PARSER {parser}"] if parser else []
         files["Modelfile"] = "\n".join(lines) + "\n"
-        body = f'pull {source}\ncreate_from {tag} {source} "$here/Modelfile"\n'
+        body = f'already_installed {tag} && exit 0\n\npull {source}\ncreate_from {tag} {source} "$here/Modelfile"\n'
         comment = f"{spec.label or spec.alias} from {source}, rebuilt with Ollama's native chat handling."
     else:
         tag = source
