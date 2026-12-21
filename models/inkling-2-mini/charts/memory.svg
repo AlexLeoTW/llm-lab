@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="262" viewBox="0 0 720 262" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img">
+<rect x="0.5" y="0.5" width="719" height="261" rx="8" fill="#ffffff" stroke="rgba(11,11,11,0.10)"/>
+<text x="24" y="32" font-size="15" font-weight="600" fill="#191919">Host memory headroom</text>
+<text x="24" y="52" font-size="12" fill="#666666">Lowest available RAM sampled while each model ran. Longer bars leave more room.</text>
+<text x="168.0" y="92.0" font-size="12" text-anchor="end" fill="#191919">Ollama IQ4_NL (DFlash)</text>
+<path d="M180.0,76.0 H603.6 Q607.6,76.0 607.6,80.0 V94.0 Q607.6,98.0 603.6,98.0 H180.0 Z" fill="#257de0"/>
+<text x="615.6" y="92.0" font-size="12" text-anchor="start" fill="#191919">95.0 GiB</text>
+<text x="168.0" y="126.0" font-size="12" text-anchor="end" fill="#191919">Unsloth UD-Q4_K_XL</text>
+<path d="M180.0,110.0 H603.8 Q607.8,110.0 607.8,114.0 V128.0 Q607.8,132.0 603.8,132.0 H180.0 Z" fill="#257de0"/>
+<text x="615.8" y="126.0" font-size="12" text-anchor="start" fill="#191919">95.1 GiB</text>
+<text x="168.0" y="160.0" font-size="12" text-anchor="end" fill="#191919">Unsloth UD-Q8_K_XL</text>
+<path d="M180.0,144.0 H584.5 Q588.5,144.0 588.5,148.0 V162.0 Q588.5,166.0 584.5,166.0 H180.0 Z" fill="#257de0"/>
+<text x="596.5" y="160.0" font-size="12" text-anchor="start" fill="#191919">90.8 GiB</text>
+<text x="168.0" y="194.0" font-size="12" text-anchor="end" fill="#191919">ggml-org Q8_0 (unadapted)</text>
+<path d="M180.0,178.0 H590.4 Q594.4,178.0 594.4,182.0 V196.0 Q594.4,200.0 590.4,200.0 H180.0 Z" fill="#257de0"/>
+<text x="602.4" y="194.0" font-size="12" text-anchor="start" fill="#191919">92.1 GiB</text>
+<text x="168.0" y="228.0" font-size="12" text-anchor="end" fill="#191919">Harness Hub Pi-adapted Q8_0</text>
+<path d="M180.0,212.0 H592.4 Q596.4,212.0 596.4,216.0 V230.0 Q596.4,234.0 592.4,234.0 H180.0 Z" fill="#257de0"/>
+<text x="604.4" y="228.0" font-size="12" text-anchor="start" fill="#191919">92.5 GiB</text>
+<line x1="180" y1="72" x2="180" y2="238" stroke="#c2c2c2"/>
+</svg>

@@ -71,7 +71,12 @@ description = "Direct-API check of the matched Q8_0 pair before harness tests."
 candidates = ["base8", "pi8"]
 blocks = [{ cases = "chat-quick", contexts = [32768], output = 4096 }]
 
-# The headline comparison uses matched runs only. inkling-32k-with-draft is
-# excluded: its metadata records draft off, so it repeats the no-draft setup.
+# The headline uses the repository-suite runs. The draft run is a variant of
+# full (IQ4 with draft tokens), and legacy runs used other prompts and sampling.
 [report]
-summary_runs = ["inkling-32k-no-draft", "inkling-256k-no-draft", "inkling-pi8-32k"]
+summary_runs = ["inkling-2-mini-full-20261221T101520Z", "inkling-2-mini-long-20261221T122922Z", "inkling-2-mini-harness-pair-20261221T111132Z"]
+
+[serve.agent]
+tag = "inkling-2-mini:26b-a5b-iq4_nl-agent"
+candidate = "iq4"
+use = "General-purpose agents on Hercules (262,144-token context)"
