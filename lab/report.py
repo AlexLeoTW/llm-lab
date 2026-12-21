@@ -183,7 +183,7 @@ def block_evidence(f: dict, family: Family) -> list[str]:
               f"(cd models/{family.name}/runs && sha256sum -c SHA256SUMS)", f"uv run lab report {family.name}",
               "```", "", "Reproduce on the Ollama host:", "", "```sh",
               f"uv run lab setup {family.name} --yes"]
-    for suite in sorted({r["suite"] for r in f["runs"]}):
+    for suite in dict.fromkeys(r["suite"] for r in sorted(f["runs"], key=lambda r: r["started_at"])):
         lines.append(f"uv run lab bench {family.name} {suite}")
     lines += ["```"]
     return lines

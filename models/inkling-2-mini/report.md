@@ -395,7 +395,7 @@ Reproduce on the Ollama host:
 
 ```sh
 uv run lab setup inkling-2-mini --yes
-uv run lab bench inkling-2-mini legacy-full
 uv run lab bench inkling-2-mini legacy-quick
+uv run lab bench inkling-2-mini legacy-full
 ```
 <!-- /lab:generated evidence -->

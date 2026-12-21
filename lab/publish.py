@@ -24,6 +24,10 @@ class PublishError(RuntimeError):
     pass
 
 
+LFS_POINTER = "version https://git-lfs.github.com/spec/v1"
+NO_LFS = "Git LFS is not set up in this checkout: install git-lfs and run `git lfs install`."
+
+
 def git(*args: str, check: bool = True) -> str:
     result = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
     if check and result.returncode:
@@ -108,6 +112,8 @@ def plan(run: str) -> Plan:
     branch = git("rev-parse", "--abbrev-ref", "HEAD")
     if branch == "HEAD":
         raise PublishError("detached HEAD; check out a branch before publishing")
+    if "git-lfs" not in git("config", "--get", "filter.lfs.clean", check=False):
+        raise PublishError(NO_LFS)
     return Plan(run_dir, run_dir.name, family, status, archive, digest, data, branch, warnings)
 
 
@@ -131,6 +137,10 @@ def execute(p: Plan, push: bool = True, log=print) -> dict:
     if git("check-attr", "filter", "--", rel).split(": ")[-1] != "lfs":
         raise PublishError(f"{rel} is not routed to Git LFS; check .gitattributes")
     git("add", "--", rel, rel_sums)
+    blob = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-p", f":{rel}"], capture_output=True).stdout
+    if not blob.startswith(LFS_POINTER.encode()):
+        git("reset", "-q", "--", rel, rel_sums)
+        raise PublishError(f"{rel} was staged as a plain Git object, not an LFS pointer. {NO_LFS}")
     staged = subprocess.run(["git", "-C", str(ROOT), "diff", "--cached", "--quiet", "--", rel, rel_sums])
     if staged.returncode == 0:
         log("Archive already committed.")

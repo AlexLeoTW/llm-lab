@@ -195,7 +195,7 @@ Reproduce on the Ollama host:
 
 ```sh
 uv run lab setup flint-1.1 --yes
-uv run lab bench flint-1.1 long
 uv run lab bench flint-1.1 screen
+uv run lab bench flint-1.1 long
 ```
 <!-- /lab:generated evidence -->

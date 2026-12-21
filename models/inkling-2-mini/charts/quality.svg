@@ -3,26 +3,26 @@
 <text x="24" y="32" font-size="15" font-weight="600" fill="#191919">Graded checks by outcome</text>
 <text x="24" y="52" font-size="12" fill="#666666">All graded trials in the runs the summary uses.</text>
 <rect x="24" y="70" width="12" height="12" rx="3" fill="#0aac23"/>
-<text x="44.0" y="80.0" font-size="12" fill="#666666" text-anchor="start">Passed</text>
+<text x="44.0" y="80.0" font-size="12" text-anchor="start" fill="#666666">Passed</text>
 <rect x="100.4" y="70" width="12" height="12" rx="3" fill="#dc3c3d"/>
-<text x="120.4" y="80.0" font-size="12" fill="#666666" text-anchor="start">Wrong answer</text>
+<text x="120.4" y="80.0" font-size="12" text-anchor="start" fill="#666666">Wrong answer</text>
 <rect x="215.20000000000002" y="70" width="12" height="12" rx="3" fill="#fbb315"/>
-<text x="235.2" y="80.0" font-size="12" fill="#666666" text-anchor="start">Hit output cap</text>
-<text x="168.0" y="124.0" font-size="12" fill="#191919" text-anchor="end">Ollama IQ4_NL (DFlash)</text>
+<text x="235.2" y="80.0" font-size="12" text-anchor="start" fill="#666666">Hit output cap</text>
+<text x="168.0" y="124.0" font-size="12" text-anchor="end" fill="#191919">Ollama IQ4_NL (DFlash)</text>
 <rect x="180.0" y="108" width="446.5" height="22" fill="#0aac23"/>
 <rect x="628.5" y="108" width="4.5" height="22" fill="#dc3c3d"/>
 <path d="M635.0,108.0 H644.0 Q648.0,108.0 648.0,112.0 V126.0 Q648.0,130.0 644.0,130.0 H635.0 Z" fill="#fbb315"/>
-<text x="656.0" y="124.0" font-size="12" fill="#191919" text-anchor="start">138/144</text>
-<text x="168.0" y="158.0" font-size="12" fill="#191919" text-anchor="end">Unsloth UD-Q4_K_XL</text>
+<text x="656.0" y="124.0" font-size="12" text-anchor="start" fill="#191919">138/144</text>
+<text x="168.0" y="158.0" font-size="12" text-anchor="end" fill="#191919">Unsloth UD-Q4_K_XL</text>
 <rect x="180.0" y="142" width="453.0" height="22" fill="#0aac23"/>
 <path d="M635.0,142.0 H644.0 Q648.0,142.0 648.0,146.0 V160.0 Q648.0,164.0 644.0,164.0 H635.0 Z" fill="#fbb315"/>
-<text x="656.0" y="158.0" font-size="12" fill="#191919" text-anchor="start">140/144</text>
-<text x="168.0" y="192.0" font-size="12" fill="#191919" text-anchor="end">Unsloth UD-Q8_K_XL</text>
+<text x="656.0" y="158.0" font-size="12" text-anchor="start" fill="#191919">140/144</text>
+<text x="168.0" y="192.0" font-size="12" text-anchor="end" fill="#191919">Unsloth UD-Q8_K_XL</text>
 <path d="M180.0,176.0 H644.0 Q648.0,176.0 648.0,180.0 V194.0 Q648.0,198.0 644.0,198.0 H180.0 Z" fill="#0aac23"/>
-<text x="656.0" y="192.0" font-size="12" fill="#191919" text-anchor="start">144/144</text>
-<text x="168.0" y="226.0" font-size="12" fill="#191919" text-anchor="end">Harness Hub Pi-adapted Q8_0</text>
+<text x="656.0" y="192.0" font-size="12" text-anchor="start" fill="#191919">144/144</text>
+<text x="168.0" y="226.0" font-size="12" text-anchor="end" fill="#191919">Harness Hub Pi-adapted Q8_0</text>
 <rect x="180.0" y="210" width="228.8" height="22" fill="#0aac23"/>
 <path d="M410.8,210.0 H412.4 Q414.0,210.0 414.0,211.6 V230.4 Q414.0,232.0 412.4,232.0 H410.8 Z" fill="#fbb315"/>
-<text x="422.0" y="226.0" font-size="12" fill="#191919" text-anchor="start">71/72</text>
+<text x="422.0" y="226.0" font-size="12" text-anchor="start" fill="#191919">71/72</text>
 <line x1="180" y1="104" x2="180" y2="240" stroke="#c2c2c2"/>
 </svg>

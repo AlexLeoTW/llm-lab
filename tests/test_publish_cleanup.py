@@ -118,3 +118,23 @@ def test_cleanup_without_a_pick_keeps_models(repo, fake_ollama, capsys):
     assert cli.main(["cleanup", "inkling-2-mini", "--json"]) == 0
     plan = json.loads(capsys.readouterr().out)
     assert plan["tags"] == [] and "serves no tag yet" in plan["notes"][0]
+
+
+def test_publish_refuses_without_lfs(repo, capsys):
+    work, run = repo
+    sh("git", "config", "filter.lfs.clean", "cat", cwd=work)
+    assert cli.main(["publish", run.name]) == 1
+    assert "git lfs install" in capsys.readouterr().err
+
+
+def test_publish_refuses_plain_blob_archives(repo, capsys):
+    work, run = repo
+    # A clean filter that passes content through unchanged, as if git-lfs were missing.
+    sh("git", "config", "filter.lfs.clean", "cat #git-lfs", cwd=work)
+    sh("git", "config", "filter.lfs.process", "", cwd=work)
+    sh("git", "config", "filter.lfs.required", "false", cwd=work)
+    assert cli.main(["publish", run.name, "--yes"]) == 1
+    assert "plain Git object" in capsys.readouterr().err
+    staged = subprocess.run(["git", "diff", "--cached", "--name-only"], cwd=work, capture_output=True, text=True)
+    assert staged.stdout == ""
+    assert not publish.marker_path(run).exists()

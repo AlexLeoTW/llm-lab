@@ -57,10 +57,13 @@ class Svg:
     def add(self, fragment: str) -> None:
         self.parts.append(fragment)
 
-    def text(self, x, y, content, size=12, fill=INK_2, anchor="start", weight=None) -> None:
-        bold = f' font-weight="{weight}"' if weight else ""
-        self.add(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill}" text-anchor="{anchor}"{bold}>'
-                 f'{escape(str(content))}</text>')
+    def text(self, x, y, content, size=12, fill=INK_2, anchor="start", weight=None, halo=False) -> None:
+        attrs = f'x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}"'
+        attrs += f' font-weight="{weight}"' if weight else ""
+        if halo:  # a surface-colored copy underneath keeps a label legible where it crosses a gridline
+            self.add(f'<text {attrs} fill="{SURFACE}" stroke="{SURFACE}" stroke-width="4" '
+                     f'stroke-linejoin="round">{escape(str(content))}</text>')
+        self.add(f'<text {attrs} fill="{fill}">{escape(str(content))}</text>')
 
     def legend(self, items: list[tuple[str, str, str]], y: int, x: int = 24) -> int:
         """items: (label, color, kind 'line'|'swatch'|'dot'). Wraps; returns the y after the legend."""
@@ -97,11 +100,13 @@ def bar_path(x0, y, length, thickness, radius=4) -> str:
 
 
 def line_chart(title: str, subtitle: str, unit: str, contexts: list[int],
-               series: dict[str, dict[int, float]], labels: dict[str, str], order: list[str]) -> str:
-    """One line per candidate over context sizes (evenly spaced categories)."""
-    svg = Svg(380, title, subtitle)
+               series: dict[str, dict[int, float]], labels: dict[str, str], order: list[str],
+               notes: dict[int, str] | None = None) -> str:
+    """One line per candidate over context sizes (evenly spaced categories); notes go under the ticks."""
+    notes = notes or {}
+    svg = Svg(380 + (16 if notes else 0), title, subtitle)
     top = svg.legend([(labels[a], color_for(a, order), "line") for a in order if a in series], 80) + 12
-    left, right, bottom = 72, WIDTH - 40, svg.height - 44
+    left, right, bottom = 72, WIDTH - 40, svg.height - 44 - (16 if notes else 0)
     peak = max((v for points in series.values() for v in points.values()), default=1)
     y_max, step = nice_max(peak)
     plot_h = bottom - top
@@ -117,7 +122,11 @@ def line_chart(title: str, subtitle: str, unit: str, contexts: list[int],
     svg.text(16, top - 8, unit, size=11)
     for i, context in enumerate(contexts):
         svg.text(x(i), bottom + 20, ctx_label(context), anchor="middle")
-    svg.text((left + right) / 2, bottom + 38, "Allocated context (num_ctx)", size=11, anchor="middle")
+        if context in notes:
+            half = 3.2 * len(notes[context])  # keep the note inside the card
+            svg.text(min(max(x(i), 8 + half), WIDTH - 8 - half), bottom + 35, notes[context], size=11, anchor="middle")
+    axis_y = bottom + (54 if notes else 38)
+    svg.text((left + right) / 2, axis_y, "Allocated context (num_ctx)", size=11, anchor="middle")
     for alias in order:
         points = series.get(alias)
         if not points:
@@ -188,18 +197,31 @@ def tradeoff_chart(title: str, subtitle: str, points: dict[str, tuple[float, flo
         value += x_step
     svg.text((left + right) / 2, bottom + 38, "Decode speed (tokens/s)", size=11, anchor="middle")
     svg.text(16, top - 8, "Checks passed", size=11)
-    placed: list[tuple[float, float]] = []
-    for alias, (quality, decode) in sorted(points.items(), key=lambda kv: (kv[1][0], kv[1][1])):
-        px, py = x(decode), y(quality)
+    dots = {alias: (x(decode), y(quality)) for alias, (quality, decode) in points.items()}
+    for alias, (px, py) in dots.items():
         color = SERIES[0] if alias in front else MUTED
         svg.add(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="6" fill="{color}" stroke="{SURFACE}" stroke-width="2"/>')
-        ly = py + 4
-        while any(abs(ly - oy) < 14 and abs(px - ox) < 120 for ox, oy in placed):
-            ly -= 14  # stack labels that share a spot; a short leader keeps them attached
-        if abs(ly - (py + 4)) > 1:
-            svg.add(f'<line x1="{px + 6:.1f}" y1="{py:.1f}" x2="{px + 10:.1f}" y2="{ly - 4:.1f}" stroke="{AXIS}"/>')
-        placed.append((px, ly))
-        svg.text(px + 12, ly, labels[alias], fill=INK, weight="600" if alias in front else None)
+    # Label boxes (x0, y0, x1, y1) must clear every dot and every placed label. Try beside the dot,
+    # right then left, then step up or down; a short leader keeps a moved label attached.
+    boxes = [(px - 8, py - 8, px + 8, py + 8) for px, py in dots.values()]
+    clear = lambda b: all(b[2] <= o[0] or b[0] >= o[2] or b[3] <= o[1] or b[1] >= o[3] for o in boxes)  # noqa: E731
+    for alias in sorted(dots, key=lambda a: -dots[a][0]):
+        px, py = dots[alias]
+        width = 7 * len(labels[alias])
+        tries = [(dy, side) for step in range(8) for dy in ((0,) if step == 0 else (-16 * step, 16 * step))
+                 for side in (1, -1)]
+        for dy, side in tries:
+            x0 = px + 12 if side > 0 else px - 12 - width
+            box = (x0, py + dy - 9, x0 + width, py + dy + 7)
+            if box[0] >= left - 60 and box[2] <= WIDTH - 8 and clear(box):
+                break
+        boxes.append(box)
+        ly = py + dy + 4
+        if dy:
+            edge = px + 6 * side
+            svg.add(f'<line x1="{edge:.1f}" y1="{py:.1f}" x2="{edge + 4 * side:.1f}" y2="{ly - 4:.1f}" stroke="{AXIS}"/>')
+        svg.text(px + 12 * side, ly, labels[alias], fill=INK, anchor="start" if side > 0 else "end",
+                 weight="600" if alias in front else None, halo=True)
     return svg.render()
 
 
@@ -237,9 +259,15 @@ def build(facts: dict) -> dict[str, str]:
         for r in rows:
             if r[metric] is not None:
                 series.setdefault(r["alias"], {})[r["context"]] = r[metric]
+        notes = {}
+        if metric == "prefill_tps":
+            for context in contexts:
+                tokens = sorted(r["input_tokens"] for r in rows if r["context"] == context and r.get("input_tokens"))
+                if tokens:
+                    notes[context] = f"{round(tokens[len(tokens) // 2]):,} input tok"
         if series:
             charts[name] = line_chart(title, f"Median of {basis} per allocation. Higher is better.", unit,
-                                      contexts, series, labels, order)
+                                      contexts, series, labels, order, notes)
     totals = {}
     for q in facts["quality"]:
         if q["run_id"] not in summary["runs"]:
