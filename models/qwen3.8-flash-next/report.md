@@ -52,6 +52,7 @@ Summary runs: `qwen3.8-flash-next-quick-20261220T135059Z`, `qwen3.8-flash-next-f
 - This is a hybrid recurrent model. During preflight the Ollama log (not archived) reported that llama.cpp forces full prompt reprocessing for it, and placed about 27 GiB of weights in a CPU-mapped buffer. If an agent session reprocesses its whole context every turn, a turn near 228K tokens costs about 9.7 minutes of prompt processing at 391.92 t/s (derived). Multi-turn prompt caching is unmeasured.
 - Thinking ran at `xhigh` with drafting disabled, so speeds will not match a deployment that enables MTP drafting. The served tag cannot set the thinking level; clients must request it.
 - Running IQ3_XXS beside another served model is unmeasured; the headroom argument rests on free RAM sampled while it ran alone.
+- The two Unsloth builds come from different revisions of the GGUF repository: UD-IQ3_XXS from `f5d175de2cf7f720d45d6064019a81fcf056e986` (four shards, downloaded 2026-12-15) and UD-IQ4_XS from `f547710bbef973955bfaeaa89ad8e31ccae9e67c` (three shards). The shard SHA-256s published for each revision match the layers of the installed tags, so the archived runs used exactly those files.
 - The candidates differ in packaging: Q4_K_M is the Ollama library build, while the Unsloth builds are imported GGUF shards with the renderer and parser set in this repository's Modelfiles. Preflight checks reported Ollama 0.40.23 the day before; all three archived runs used 0.40.25 with `OLLAMA_LOAD_TIMEOUT=15m`.
 
 ## Gaps
