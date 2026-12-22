@@ -6,3 +6,4 @@ PARAMETER top_p 1.0
 PARAMETER top_k 0
 PARAMETER min_p 0.0
 PARAMETER repeat_penalty 1.0
+PARAMETER draft_num_predict 4
