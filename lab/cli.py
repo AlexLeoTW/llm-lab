@@ -8,8 +8,9 @@ The usual cycle, run on the Ollama host:
   lab bench FAMILY SUITE  preflight, then run a suite into runs/
   lab publish RUN         archive the run, commit it, and git push
   lab report FAMILY       regenerate facts, tables, and charts (agent: write verdict)
-  lab select FAMILY ALIAS install a tuned served tag such as *-agent
+  lab select FAMILY ALIAS install a tuned served tag such as *-agent (pins its weights)
   lab cleanup FAMILY      remove unpicked tags, imports, and published runs
+  lab updates [FAMILY]    check whether upstream weights changed since the benchmark (read-only)
 
 Every command accepts --json. Without a terminal, missing arguments are
 errors that list the valid choices instead of prompts.
@@ -24,7 +25,7 @@ import re
 import subprocess
 import sys
 
-from . import check, cleanup, model, preflight, publish, quants, registry, report, runner, scaffold
+from . import check, cleanup, model, pin, preflight, publish, quants, registry, report, runner, scaffold, updates
 from . import trials as trial_builder
 from .model import ConfigError
 from .ollama import Ollama, OllamaError
@@ -136,10 +137,11 @@ def setup_targets(family: model.Family, args):
         if unknown:
             raise Exit(f"unknown serve names: {', '.join(unknown)}. Choose from: {', '.join(family.serve) or 'none'}")
     candidates = family.pick(args.aliases) if args.aliases else ([] if args.serve else family.default_candidates)
-    targets = [(f"candidate {c.alias}", c.tag, c.expect, c.setup_script) for c in candidates]
+    targets = [(f"candidate {c.alias}", c.tag, c, c.setup_script) for c in candidates]
     for name in args.serve or []:
         s = family.serve[name]
-        targets.append((f"serve {name}", s.tag, family.candidates[s.candidate].expect, s.setup_script))
+        # A served tag is built FROM its candidate, so it must hold the same pinned weights.
+        targets.append((f"serve {name}", s.tag, family.candidates[s.candidate], s.setup_script))
     return targets
 
 
@@ -157,8 +159,8 @@ def cmd_setup(args) -> int:
     client = api(args)
     installed = client.tags()
     plan = []
-    for what, tag, expect, script in targets:
-        problems, _ = install_problems(client, tag, expect, installed)
+    for what, tag, base, script in targets:
+        problems, _ = install_problems(client, tag, base.expect, installed, base.weights)
         plan.append({"target": what, "tag": tag, "ready": not problems, "problems": problems,
                      "script": str(script.relative_to(ROOT)), "actions": script_body(script)})
     todo = [p for p in plan if args.force or not p["ready"]]
@@ -185,8 +187,8 @@ def cmd_setup(args) -> int:
         p["exit_code"] = result.returncode
     installed = client.tags()
     failed = False
-    for (what, tag, expect, _), p in zip(targets, plan):
-        p["problems"], _ = install_problems(client, tag, expect, installed)
+    for (what, tag, base, _), p in zip(targets, plan):
+        p["problems"], _ = install_problems(client, tag, base.expect, installed, base.weights)
         p["ready"] = not p["problems"]
         failed |= not p["ready"]
     lines = [f"{p['target']}: {'ready' if p['ready'] else 'FAILED'} ({p['tag']})"
@@ -397,16 +399,20 @@ def cmd_select(args) -> int:
     files = scaffold.serve_files(family, args.candidate, name, tag, params)
     root = family.path / "serve" / name
     toml_entry = scaffold.serve_toml(name, tag, args.candidate, args.use or "")
+    weights = pin.plan(family, [args.candidate])[0]
+    if weights.problem:
+        raise Exit(f"cannot pin {args.candidate}: {weights.problem}", 1)
     plan = show_files(root, files) + [f"--- append to models/{family.name}/model.toml", *[f"    {l}" for l in toml_entry.strip().splitlines()],
-                                      "--- regenerate docs/models.md"]
+                                      *pin_lines(family, [weights]), "--- regenerate docs/models.md"]
     if not args.yes:
-        emit(args, {"dry_run": True, "tag": tag, "files": files, "toml": toml_entry},
+        emit(args, {"dry_run": True, "tag": tag, "files": files, "toml": toml_entry, "pin": weights.as_dict()},
              "\n".join(plan + ["Dry run. Re-run with --yes to write these files and install the tag."]))
         return 0
     toml_path = family.path / "model.toml"
     text = toml_path.read_text()
     if name in family.serve:
         text = re.sub(rf"\n\[serve\.{re.escape(name)}\]\n(?:(?!\n\[).)*", "", text, flags=re.DOTALL)
+    text = pin.set_weights(text, args.candidate, weights.weights)
     toml_path.write_text(text.rstrip() + "\n" + toml_entry)
     scaffold.write_files(root, files)
     family = model.load(family.name)
@@ -419,6 +425,68 @@ def cmd_select(args) -> int:
         return 0
     args.aliases, args.serve, args.force = [], [name], args.replace
     return cmd_setup(args)
+
+
+def pin_lines(family: model.Family, pins: list[pin.Pin]) -> list[str]:
+    lines = []
+    for p in pins:
+        if p.problem:
+            lines.append(f"! {p.alias}: {p.problem}")
+        elif p.changes:
+            lines += [f"--- set weights of [candidates.{p.alias}] in models/{family.name}/model.toml "
+                      f"(measured in {', '.join(p.runs)})", *[f"    {w}" for w in p.weights]]
+        else:
+            lines.append(f"{p.alias}: already pinned to the weights measured in {', '.join(p.runs)}")
+    return lines
+
+
+def cmd_pin(args) -> int:
+    family = family_arg(args)
+    aliases = args.aliases or list(dict.fromkeys(s.candidate for s in family.serve.values()))
+    if not aliases:
+        raise Exit(f"{family.name} serves no tags; name the candidates to pin")
+    pins = pin.plan(family, aliases)
+    failed = any(p.problem for p in pins)
+    lines = pin_lines(family, pins)
+    todo = [p for p in pins if p.changes]
+    if not args.yes or failed or not todo:
+        if todo and not failed:
+            lines.append("Dry run. Re-run with --yes to write model.toml.")
+        emit(args, {"dry_run": True, "pins": [p.as_dict() for p in pins]}, "\n".join(lines))
+        return 1 if failed else 0
+    toml_path = family.path / "model.toml"
+    text = toml_path.read_text()
+    for p in todo:
+        text = pin.set_weights(text, p.alias, p.weights)
+    toml_path.write_text(text)
+    model.load(family.name)  # the result must still parse
+    emit(args, {"dry_run": False, "pins": [p.as_dict() for p in pins]},
+         f"Pinned {', '.join(p.alias for p in todo)} in models/{family.name}/model.toml. "
+         f"Next: lab setup {family.name} --serve NAME (dry run) to verify the installed tags.")
+    return 0
+
+
+def cmd_updates(args) -> int:
+    names = [args.family] if args.family else model.families()
+    if args.aliases and not args.family:
+        raise Exit("name a family to check specific candidates")
+    results, lines = [], []
+    for name in names:
+        family = model.load(name)
+        aliases = args.aliases or (list(family.candidates) if args.all else
+                                   list(dict.fromkeys(s.candidate for s in family.serve.values())))
+        if not aliases:
+            lines.append(f"{name}: serves no tags; pass --all or name candidates")
+            continue
+        for c in updates.run(family, aliases):
+            results.append({"family": name, **c.as_dict()})
+            lines.append(f"{name} {c.alias:<10} {c.status:<8} {c.tag}\n    {c.source}: {c.detail}")
+    found = [r for r in results if r["status"] != "current"]
+    if any(r["status"] == "updated" for r in found):
+        lines.append("Upstream changed. To adopt it, add the new build as its own candidate, benchmark it "
+                     "against the current one, and pick again (docs/runbook.md, Pinned weights).")
+    emit(args, {"ok": not found, "checks": results}, "\n".join(lines))
+    return 1 if found else 0
 
 
 def cmd_registry(args) -> int:
@@ -508,6 +576,18 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--no-install", action="store_true", help="write files only")
     p.add_argument("--yes", action="store_true", help="write and install")
     p.add_argument("--url")
+
+    p = command("pin", cmd_pin,
+                "Pin candidates to the weight digests their archived runs measured. Dry run unless --yes.")
+    p.add_argument("family", nargs="?")
+    p.add_argument("aliases", nargs="*", help="candidates (default: the base of every served tag)")
+    p.add_argument("--yes", action="store_true", help="write model.toml")
+
+    p = command("updates", cmd_updates,
+                "Check whether upstream weights changed since the benchmark. Read-only; exits 1 on any change or unknown.")
+    p.add_argument("family", nargs="?", help="default: every family")
+    p.add_argument("aliases", nargs="*", help="candidates (default: the base of every served tag)")
+    p.add_argument("--all", action="store_true", help="check every candidate, not only served bases")
 
     p = command("registry", cmd_registry, "Regenerate docs/models.md from every family's served tags.")
     p.add_argument("--check", action="store_true")

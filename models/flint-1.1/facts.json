@@ -36,7 +36,7 @@
     },
     "q8": {
       "label": "Unsloth Q8",
-      "tag": "hf.co/unsloth/flint-v1.1-GGUF:Q8_0",
+      "tag": "flint-1.1:unsloth-q8_0",
       "digests": [
         "da3201655b0746d720a5fb214b6bc7aa16c21b51a4cf760a6c951c10c2ab1286"
       ],

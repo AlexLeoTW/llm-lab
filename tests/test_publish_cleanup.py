@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 import subprocess
 
@@ -83,7 +84,7 @@ def test_unpushed_run_is_not_cleaned(repo):
 
 def test_cleanup_keeps_served_tags_and_removes_the_rest(repo, fake_ollama, capsys, monkeypatch):
     work, run = repo
-    for tag in ("hf.co/unsloth/flint-v1.1-GGUF:Q8_0", "flint-1.1:40b-a2b-q8-agent", "flint-1.1:40b-a2b-q4_K_M",
+    for tag in ("flint-1.1:unsloth-q8_0", "flint-1.1:40b-a2b-q8-agent", "flint-1.1:40b-a2b-q4_K_M",
                 "flint:40b-a2b-q4_1"):
         fake_ollama.add(tag)
     publish.execute(publish.plan(run.name), log=lambda m: None)
@@ -94,7 +95,7 @@ def test_cleanup_keeps_served_tags_and_removes_the_rest(repo, fake_ollama, capsy
     plan = json.loads(capsys.readouterr().out)
     assert plan["dry_run"]
     assert sorted(plan["tags"]) == ["flint-1.1:40b-a2b-q4_K_M", "flint:40b-a2b-q4_1"]
-    assert "hf.co/unsloth/flint-v1.1-GGUF:Q8_0" in plan["keep"]
+    assert "flint-1.1:unsloth-q8_0" in plan["keep"]
     assert plan["runs"] == [run.name]
     assert plan["skipped_runs"] == {unpublished.name: "not published"}
 
@@ -114,6 +115,11 @@ def test_cleanup_keeps_served_tags_and_removes_the_rest(repo, fake_ollama, capsy
 
 
 def test_cleanup_without_a_pick_keeps_models(repo, fake_ollama, capsys):
+    work, _ = repo
+    # Inkling now serves a tag; drop it from the scratch copy to get a family with no pick.
+    toml = work / "models" / "inkling-2-mini" / "model.toml"
+    toml.write_text(re.sub(r"\n\[serve\.[^\]]+\]\n(?:(?!\[).*\n?)*", "\n", toml.read_text()))
+    assert not model.load("inkling-2-mini").serve
     fake_ollama.add("inkling-bench:ud4")
     assert cli.main(["cleanup", "inkling-2-mini", "--json"]) == 0
     plan = json.loads(capsys.readouterr().out)

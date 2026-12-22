@@ -33,10 +33,15 @@ source = "https://huggingface.co/AtomicChat/Flint-v1.1-GGUF"
 default = true
 
 [candidates.q8]
-tag = "hf.co/unsloth/flint-v1.1-GGUF:Q8_0"
+# setup.sh downloads flint-v1.1-Q8_0.gguf from Hugging Face at revision 3a53d35c
+# into this folder when the tag is missing. lab cleanup removes the folder only
+# once q8 is no longer the base of a served tag.
+imports = ["imports/flint-1.1/3a53d35c54c9cc25c24d535df4d262e10ab04b33"]
+tag = "flint-1.1:unsloth-q8_0"
 label = "Unsloth Q8"
 source = "https://huggingface.co/unsloth/flint-v1.1-GGUF"
 default = true
+weights = ["sha256:32f914d5bc3c8762f4fa4b4c3565042350365db79d51e9e523b6fb509ae6684b"]
 
 [candidates.nvfp4-v1]
 tag = "flint:40b-a2b-gguf-nvfp4"

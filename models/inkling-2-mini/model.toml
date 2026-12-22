@@ -23,6 +23,7 @@ tag = "inkling-2-mini:26b-a5b-iq4_NL"
 label = "Ollama IQ4_NL (DFlash)"
 source = "https://ollama.com/library/inkling-2-mini:26b-a5b-iq4_NL"
 default = true
+weights = ["sha256:cbdf3fa9dc50a4124977980f37da4f1fa764b0cfe800d275cd43d26ce2a81af4", "sha256:e914997fe07fb2066bfdce855ec7275c15bc2b624e5423149f1027839593d9cb"]
 
 [candidates.ud4]
 tag = "inkling-bench:ud4"

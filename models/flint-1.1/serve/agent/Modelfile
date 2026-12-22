@@ -1,4 +1,4 @@
-FROM hf.co/unsloth/flint-v1.1-GGUF:Q8_0
+FROM flint-1.1:unsloth-q8_0
 PARAMETER num_ctx 262144
 PARAMETER num_predict -1
 PARAMETER temperature 1.0

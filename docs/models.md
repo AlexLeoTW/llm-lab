@@ -6,7 +6,7 @@ These tags stay installed side by side on the Ollama host. `lab cleanup` never r
 
 | Tag | Use | Family | Base candidate | Context (num_ctx) | Evidence |
 | --- | --- | --- | --- | ---: | --- |
-| `flint-1.1:40b-a2b-q8-agent` | Coding agents on Hercules (262,144-token context) | flint-1.1 | Unsloth Q8 (`hf.co/unsloth/flint-v1.1-GGUF:Q8_0`) | 262,144 | [report](../models/flint-1.1/report.md) |
+| `flint-1.1:40b-a2b-q8-agent` | Coding agents on Hercules (262,144-token context) | flint-1.1 | Unsloth Q8 (`flint-1.1:unsloth-q8_0`) | 262,144 | [report](../models/flint-1.1/report.md) |
 | `inkling-2-mini:26b-a5b-iq4_nl-agent` | General-purpose agents on Hercules (262,144-token context) | inkling-2-mini | Ollama IQ4_NL (DFlash) (`inkling-2-mini:26b-a5b-iq4_NL`) | 262,144 | [report](../models/inkling-2-mini/report.md) |
 | `qwen3.8-flash-next:ud-iq3-xxs-agent` | Coding agents on Hercules (262,144-token context) | qwen3.8-flash-next | Unsloth UD-IQ3_XXS (`qwen3.8-flash-next:ud-iq3-xxs`) | 262,144 | [report](../models/qwen3.8-flash-next/report.md) |
 

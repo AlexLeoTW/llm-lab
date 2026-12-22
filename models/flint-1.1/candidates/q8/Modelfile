@@ -1,0 +1,6 @@
+# setup.sh downloads this file from Hugging Face (unsloth/flint-v1.1-GGUF at the
+# pinned revision) before running ollama create.
+FROM /root/.ollama/imports/flint-1.1/3a53d35c54c9cc25c24d535df4d262e10ab04b33/flint-v1.1-Q8_0.gguf
+PARAMETER stop <|system|>
+PARAMETER stop <|user|>
+PARAMETER stop <|assistant|>

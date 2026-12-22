@@ -13,7 +13,7 @@ def run(capsys, *argv):
 
 
 def test_list_json_reports_install_state(fake_ollama, capsys):
-    fake_ollama.add("hf.co/unsloth/flint-v1.1-GGUF:Q8_0")
+    fake_ollama.add("flint-1.1:unsloth-q8_0")
     code, out, _ = run(capsys, "list", "flint-1.1", "--json")
     assert code == 0
     states = {c["alias"]: c["installed"] for c in json.loads(out)[0]["candidates"]}
@@ -33,7 +33,7 @@ def test_unknown_alias_fails_before_contacting_ollama(fake_ollama, capsys):
 
 def test_setup_is_a_dry_run_by_default(fake_ollama, capsys, monkeypatch):
     monkeypatch.setattr(subprocess, "run", lambda *a, **k: pytest.fail("ran a script"))
-    fake_ollama.add("hf.co/unsloth/flint-v1.1-GGUF:Q8_0")
+    fake_ollama.add("flint-1.1:unsloth-q8_0")
     code, out, _ = run(capsys, "setup", "flint-1.1", "q4", "q8", "--json")
     plan = {p["target"]: p for p in json.loads(out)["plan"]}
     assert code == 0
@@ -51,7 +51,7 @@ def test_setup_yes_runs_only_missing_and_verifies(fake_ollama, capsys, monkeypat
         return subprocess.CompletedProcess(command, 0)
 
     monkeypatch.setattr(subprocess, "run", fake_run)
-    fake_ollama.add("hf.co/unsloth/flint-v1.1-GGUF:Q8_0")
+    fake_ollama.add("flint-1.1:unsloth-q8_0")
     code, out, _ = run(capsys, "setup", "flint-1.1", "q4", "q8", "--yes")
     assert code == 0, out
     assert len(ran) == 1 and ran[0].endswith("candidates/q4/setup.sh")

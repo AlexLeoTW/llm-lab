@@ -1,12 +1,14 @@
 """The whole cycle in a scratch repository: new, setup, bench, publish, report, select, cleanup."""
 
 import json
+from pathlib import Path
 import shutil
 import subprocess
 
 import pytest
 
 from lab import cleanup, cli, model, paths, preflight, publish, registry, report, runner
+from lab.verify import weight_digests
 from lab.paths import ROOT
 from test_bench import smart_reply
 
@@ -61,8 +63,11 @@ def test_full_cycle(repo, capsys, fake_ollama, monkeypatch):
         if command[0] == "bash":  # a setup.sh: pretend it installed its tag
             text = open(command[1]).read()
             for line in text.splitlines():
-                if line.startswith(("pull ", "create ")):
+                if line.startswith("pull "):
                     fake_ollama.add(line.split()[1])
+                elif line.startswith("create "):  # a served tag: FROM its candidate, sharing its blobs
+                    modelfile = (Path(command[1]).parent / "Modelfile").read_text()
+                    fake_ollama.derive(line.split()[1], modelfile.split()[1])
             return subprocess.CompletedProcess(command, 0)
         if command[0] == "docker":
             if command[-2:-1] == ["rm"] or "rm" in command:
@@ -94,6 +99,9 @@ def test_full_cycle(repo, capsys, fake_ollama, monkeypatch):
 
     selected = lab(capsys, "select", "toy", "small", "--as", "agent", "--use", "Toy agent", "--yes")
     assert all(p["ready"] for p in selected["plan"])
+    # select pinned the weights the run measured.
+    pinned = model.load("toy").candidates["small"].weights
+    assert pinned and list(pinned) == weight_digests(fake_ollama.models["toy:1b-q4"]["show"])
     assert "toy:small-agent" in (work / "docs/models.md").read_text()
 
     plan = lab(capsys, "cleanup", "toy")

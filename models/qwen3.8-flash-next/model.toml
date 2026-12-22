@@ -36,6 +36,7 @@ tag = "qwen3.8-flash-next:ud-iq3-xxs"
 label = "Unsloth UD-IQ3_XXS"
 source = "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF"
 default = true
+weights = ["sha256:9d5644b371ffac921427c8021cc7242dab8e3ba37d7b48d1e79fe3770fbf9915"]
 
 [suites.quick]
 description = "Nine chat cases at 32K, one repeat."

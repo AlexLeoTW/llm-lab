@@ -5,7 +5,7 @@ import pytest
 from lab import cli, preflight
 from lab.paths import ROOT
 
-Q8 = "hf.co/unsloth/flint-v1.1-GGUF:Q8_0"
+Q8 = "flint-1.1:unsloth-q8_0"
 
 
 def smart_reply(endpoint, payload):

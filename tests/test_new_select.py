@@ -5,15 +5,16 @@ import subprocess
 
 import pytest
 
-from lab import check, cli, model, quants, registry, trials
+from lab import check, cli, model, pin, quants, registry, trials
 from lab.paths import ROOT
 
 
 @pytest.fixture
 def models(tmp_path, monkeypatch):
     root = tmp_path / "models"
+    # Archived runs stay: lab select pins the weights they measured.
     shutil.copytree(ROOT / "models" / "flint-1.1", root / "flint-1.1",
-                    ignore=shutil.ignore_patterns("runs", "charts", "report.md", "facts.json"))
+                    ignore=shutil.ignore_patterns("charts", "report.md", "facts.json"))
     # Scaffolded scripts source ../../../../scripts/lib.sh; mirror the repo layout.
     shutil.copytree(ROOT / "scripts", tmp_path / "scripts")
     for module in (model, cli):
@@ -69,8 +70,16 @@ def test_new_without_tools_skips_tool_cases(models, capsys):
     assert not any("tools" in t["payload"] for t in built)
 
 
+Q6 = "hf.co/unsloth/flint-v1.1-GGUF:UD-Q6_K_XL"
+
+
+def archived_q6() -> tuple[str, ...]:
+    return pin.archived_weights(model.load("flint-1.1")).get("q6", {}).popitem()[0]
+
+
 def test_select_writes_serve_files_and_registry(models, capsys, fake_ollama, monkeypatch):
-    fake_ollama.add("hf.co/unsloth/flint-v1.1-GGUF:UD-Q6_K_XL")
+    weights = archived_q6()
+    fake_ollama.add(Q6, weights=weights)
     (models / "flint-1.1" / "facts.json").write_text(json.dumps({"speed": [
         {"alias": "q6", "context": 131072, "responses": 2, "planned": 2},
         {"alias": "q6", "context": 262144, "responses": 2, "planned": 2}]}))
@@ -78,9 +87,10 @@ def test_select_writes_serve_files_and_registry(models, capsys, fake_ollama, mon
     plan = json.loads(out)
     assert code == 0 and plan["dry_run"] and plan["tag"] == "flint-1.1:q6-pi"
     assert "PARAMETER num_ctx 262144" in plan["files"]["Modelfile"]
+    assert plan["pin"]["weights"] == list(weights) and plan["pin"]["changes"]
 
     def fake_run(command, **kwargs):
-        fake_ollama.add("flint-1.1:q6-pi")
+        fake_ollama.derive("flint-1.1:q6-pi", Q6)
         return subprocess.CompletedProcess(command, 0)
 
     monkeypatch.setattr(subprocess, "run", fake_run)
@@ -89,6 +99,7 @@ def test_select_writes_serve_files_and_registry(models, capsys, fake_ollama, mon
     assert code == 0, out + err
     family = model.load("flint-1.1")
     assert set(family.serve) == {"agent", "pi"}
+    assert family.candidates["q6"].weights == weights
     assert check.problems(family) == []
     text = registry.PATH.read_text()
     assert "`flint-1.1:q6-pi` | Pi harness" in text and "flint-1.1:40b-a2b-q8-agent" in text

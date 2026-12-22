@@ -12,6 +12,7 @@ from .paths import MODELS
 
 NAME = re.compile(r"[a-z0-9][a-z0-9.-]*")
 ALIAS = re.compile(r"[a-z0-9][a-z0-9-]*")
+WEIGHT = re.compile(r"sha256:[0-9a-f]{64}")
 
 
 class ConfigError(ValueError):
@@ -49,6 +50,7 @@ class Candidate:
     source: str | None
     path: Path
     imports: tuple[str, ...] = ()  # dirs under ollama_data the setup creates
+    weights: tuple[str, ...] = ()  # pinned weight (and projector) blob digests, written by lab pin
 
     @property
     def setup_script(self) -> Path:
@@ -162,6 +164,10 @@ def _parse(name: str, path: Path, data: dict) -> Family:
         tag = item["tag"]
         if not tag or any(ch.isspace() for ch in tag) or tag.startswith("-"):
             raise ConfigError(f"invalid Ollama tag for {alias!r}")
+        weights = tuple(item.get("weights", ()))
+        bad = [w for w in weights if not isinstance(w, str) or not WEIGHT.fullmatch(w)]
+        if bad:
+            raise ConfigError(f"candidate {alias!r}: weights must be sha256:<64 hex> digests, got {bad[0]!r}")
         candidates[alias] = Candidate(
             alias=alias,
             tag=tag,
@@ -171,6 +177,7 @@ def _parse(name: str, path: Path, data: dict) -> Family:
             source=item.get("source"),
             path=path / "candidates" / alias,
             imports=tuple(item.get("imports", ())),
+            weights=weights,
         )
 
     suites = {}

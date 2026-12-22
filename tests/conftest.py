@@ -1,10 +1,22 @@
 """A fake Ollama HTTP server for CLI, preflight, and runner tests."""
 
+from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import threading
 
 import pytest
+
+from lab import model
+
+
+def pinned_weights() -> dict[str, tuple[str, ...]]:
+    """Tag -> weights pinned in the repository's model.toml files."""
+    return {c.tag: c.weights for name in model.families()
+            for c in model.load(name).candidates.values() if c.weights}
+
+
+PINNED = pinned_weights()
 
 
 class FakeOllama:
@@ -14,9 +26,17 @@ class FakeOllama:
         self.requests = []  # (endpoint, payload)
         self.reply = lambda endpoint, payload: None  # override per test
 
-    def add(self, tag, capabilities=("completion", "tools"), **show):
+    def add(self, tag, capabilities=("completion", "tools"), weights=None, **show):
+        """weights: blob digests behind the tag (default: its repository pin, else one per tag)."""
+        weights = weights or PINNED.get(tag) or (f"sha256:{sha256(tag.encode()).hexdigest()}",)
+        modelfile = "".join(f"FROM /root/.ollama/models/blobs/{w.replace(':', '-')}\n" for w in weights)
         self.models[tag] = {"digest": f"sha256-{abs(hash(tag)):x}",
-                            "show": {"capabilities": list(capabilities), "details": {}, **show}}
+                            "show": {"capabilities": list(capabilities), "details": {},
+                                     "modelfile": modelfile, **show}}
+
+    def derive(self, tag, base):
+        """Install tag as `ollama create` does FROM an installed base: same blobs, new manifest."""
+        self.models[tag] = {"digest": f"sha256-{abs(hash(tag)):x}", "show": dict(self.models[base]["show"])}
 
     def handle(self, endpoint, payload):
         self.requests.append((endpoint, payload))

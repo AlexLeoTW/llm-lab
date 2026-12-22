@@ -144,7 +144,7 @@ def run(api: Ollama, family: Family, suite: Suite, candidates: list[Candidate], 
         add("install", "ollama", "fail", str(error))
         return Report(results, info, models)
     for c in candidates:
-        problems, details = install_problems(api, c.tag, c.expect, installed)
+        problems, details = install_problems(api, c.tag, c.expect, installed, c.weights)
         show = details.get("show") or {}
         if show:
             if (problem := think_problem(show, think)) is not None:
@@ -155,6 +155,9 @@ def run(api: Ollama, family: Family, suite: Suite, candidates: list[Candidate], 
         if problems:
             hint = f"; run: lab setup {family.name} {c.alias} --yes" if c.tag.casefold() not in installed or \
                 any("renderer" in p or "parser" in p for p in problems) else ""
+            if any("not the pinned" in p for p in problems):
+                hint += ("; reinstall the pinned build, or add the new weights as a new candidate "
+                         "and benchmark them (docs/runbook.md, Pinned weights)")
             add("install", c.alias, "fail", "; ".join(problems) + hint)
         else:
             digest = details["manifest"]["digest"]

@@ -1,6 +1,6 @@
 # Benchmark runbook
 
-Run everything from the repository root on the Ollama host (Hercules), with `uv run lab …`. Every command prints `--help`, accepts `--json`, and, when a terminal is attached, asks for missing arguments. Commands that change the host (`setup`, `select`, `publish`, `cleanup`, `new`) show a dry run first and act only with `--yes`.
+Run everything from the repository root on the Ollama host (Hercules), with `uv run lab …`. Every command prints `--help`, accepts `--json`, and, when a terminal is attached, asks for missing arguments. Commands that change the host or the repository (`setup`, `select`, `pin`, `publish`, `cleanup`, `new`) show a dry run first and act only with `--yes`.
 
 To type `lab` instead of `uv run lab`, add `alias lab='uv run --project ~/docker/ollama-host lab'` to your shell profile; the commands below use the short form.
 
@@ -15,7 +15,7 @@ To type `lab` instead of `uv run lab`, add `alias lab='uv run --project ~/docker
 | 5. Benchmark | `lab bench model-x screen`, then `lab bench model-x long --models …` | Agent or person: which finalists go to the long suite |
 | 6. Publish each run | `lab publish RUN_ID --yes` | CLI archives, commits, and pushes |
 | 7. Report | `lab report model-x`, write the editorial sections, `lab report model-x --check` | Agent or person: the verdict and its reasons |
-| 8. Pick | `lab select model-x q8 --as agent --param temperature=1.0 --use "Coding agents" --yes` | Agent or person: the pick and its parameters |
+| 8. Pick | `lab select model-x q8 --as agent --param temperature=1.0 --use "Coding agents" --yes` | Agent or person: the pick and its parameters; the CLI pins its weights |
 | 9. Clean up | `lab cleanup model-x --yes` | CLI removes what no served tag needs |
 
 On the laptop, `git pull` brings back the published runs, reports, and registry.
@@ -24,7 +24,7 @@ On the laptop, `git pull` brings back the published runs, reports, and registry.
 
 ```
 models/<family>/
-  model.toml                 candidates, suites, sampling, what preflight expects
+  model.toml                 candidates, suites, sampling, what preflight expects, pinned weights
   candidates/<alias>/setup.sh   the exact install steps, on top of scripts/lib.sh
   candidates/<alias>/Modelfile  when a candidate is rebuilt (renderer, parser, shards)
   serve/<name>/Modelfile     a picked tag: FROM the candidate plus tuned parameters
@@ -42,7 +42,7 @@ Suites pick case sets from the shared library in [lab/cases](../lab/cases): `thr
 `lab bench` runs these checks first and starts nothing if any fails. `lab preflight` runs them alone; `--static` skips the inference checks.
 
 - **Host**: Ollama is reachable and idle, the git tree is clean for `lab/`, `scripts/`, and the model folder (`--allow-dirty` records the exception), there is disk space for `runs/`, and the container image and `OLLAMA_*` settings are recorded.
-- **Install**: every tag is present with a digest, and its renderer, parser, capabilities, thinking level, and tool support match `model.toml`. Failures print the `lab setup` command that fixes them.
+- **Install**: every tag is present with a digest, and its renderer, parser, capabilities, thinking level, and tool support match `model.toml`. A candidate with pinned `weights` must hold exactly those blobs. Failures print the `lab setup` command that fixes them.
 - **Load**: each model loads at the suite's largest context; the check fails if Ollama allocated less and warns on partial CPU offload.
 - **Smoke**: each model returns a trivial JSON answer and, if the suite uses tools, a native tool call.
 
@@ -62,6 +62,16 @@ For a remote Ollama, pass `--url http://HOST:11434 --ollama-hostname HOST`. Host
 `lab publish RUN_ID --yes` writes a reproducible archive to `models/<family>/runs/`, records its checksum, commits only those two files, pushes the current branch, and leaves a marker. `lab cleanup` deletes the raw run only after that marker, the archive checksum, and a remote branch containing the commit all agree.
 
 Never edit archived responses. When grading rules change, bump `VERSION` in [lab/grading.py](../lab/grading.py) and regenerate reports. Legacy runs keep the grades they were recorded with.
+
+## Pinned weights
+
+`lab select` writes `weights = ["sha256:…"]` into the picked candidate's section of `model.toml`: the weight and projector blob digests from the `/api/show` Modelfile that its archived runs recorded. It refuses to pick a candidate whose runs measured more than one build, or none. `lab pin FAMILY [ALIAS…]` writes the same pin for candidates that are already served or still under test.
+
+Preflight and `lab setup` then reject the tag, and any served tag built from it, if Ollama holds other blobs. The pin compares weights only, so it still holds when a Modelfile parameter or the Ollama version changes the manifest digest. `pull` skips an installed tag, but a host rebuilt from scratch gets whatever the registry serves that day; with a pin, setup fails instead of serving unmeasured weights.
+
+`lab updates [FAMILY]` checks upstream without changing anything. By default it checks the base of every served tag; `--all` checks every candidate. Each candidate is compared by the source its `setup.sh` names: an `hf_download` revision against Hugging Face `main`, file by file, so commits that leave the files alone do not count; an `hf.co/…` pull's quant file against the pinned weights; and an Ollama library tag's registry manifest against them. Candidates without a pin are compared with the single build their archived runs measured. It exits 1 when anything changed or could not be checked, so it can run on a schedule.
+
+When a pinned tag fails the check, or `lab updates` reports a change, either reinstall the pinned build (a candidate downloaded at a fixed Hugging Face revision can be rebuilt exactly) or treat the new weights as a new candidate: give it its own alias and tag, benchmark it against the old one in one fresh run, and pick again.
 
 ## Reports
 

@@ -25,8 +25,8 @@ class QuantsError(RuntimeError):
     pass
 
 
-def get_json(url: str):
-    query = Request(url, headers={"User-Agent": "lab-quants", "Accept": "application/json"})
+def get_json(url: str, accept: str = "application/json"):
+    query = Request(url, headers={"User-Agent": "lab", "Accept": accept})
     try:
         with urlopen(query, timeout=30) as response:
             return json.load(response)
