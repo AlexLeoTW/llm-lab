@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import json
 from pathlib import Path
+import re
 
 from .model import ALIAS, NAME, ConfigError, Family
 
@@ -136,10 +137,32 @@ blocks = [
     return files
 
 
-def serve_files(family: Family, candidate: str, name: str, tag: str, params: dict[str, str]) -> dict[str, str]:
+PARAM = re.compile(r"^PARAMETER\s+(\S+)\s+(.+?)\s*$", re.MULTILINE)
+
+
+def modelfile_params(text: str) -> list[tuple[str, str]]:
+    """PARAMETER lines in order; a key such as stop may repeat."""
+    return PARAM.findall(text)
+
+
+def serve_params(current: list[tuple[str, str]], overrides: dict[str, str]) -> list[tuple[str, str]]:
+    """The current parameters with each override in place of its key; new keys go last."""
+    result, done = [], set()
+    for key, value in current:
+        if key in overrides:
+            if key not in done:
+                result.append((key, overrides[key]))
+                done.add(key)
+        else:
+            result.append((key, value))
+    return result + [(k, v) for k, v in overrides.items() if k not in done]
+
+
+def serve_files(family: Family, candidate: str, name: str, tag: str,
+                params: list[tuple[str, str]]) -> dict[str, str]:
     base = family.candidates[candidate]
-    lines = [f"FROM {base.tag}"] + [f"PARAMETER {key} {value}" for key, value in params.items()]
-    summary = ", ".join(f"{k} {v}" for k, v in params.items())
+    lines = [f"FROM {base.tag}"] + [f"PARAMETER {key} {value}" for key, value in params]
+    summary = ", ".join(f"{k} {v}" for k, v in params)
     setup = HEADER.format(comment=f"{name} tag on top of the {candidate} candidate: {summary}.")
     setup += f'"$here/../../candidates/{candidate}/setup.sh"\ncreate {tag} "$here/Modelfile"\n'
     return {"Modelfile": "\n".join(lines) + "\n", "setup.sh": setup}

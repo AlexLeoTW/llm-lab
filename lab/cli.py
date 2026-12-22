@@ -11,6 +11,7 @@ The usual cycle, run on the Ollama host:
   lab select FAMILY ALIAS install a tuned served tag such as *-agent (pins its weights)
   lab cleanup FAMILY      remove unpicked tags, imports, and published runs
   lab updates [FAMILY]    check whether upstream weights changed since the benchmark (read-only)
+  lab adopt FAMILY ALIAS  add an upstream update as a new candidate, with a suite against the old one
 
 Every command accepts --json. Without a terminal, missing arguments are
 errors that list the valid choices instead of prompts.
@@ -25,7 +26,7 @@ import re
 import subprocess
 import sys
 
-from . import check, cleanup, model, pin, preflight, publish, quants, registry, report, runner, scaffold, updates
+from . import adopt, check, cleanup, model, pin, preflight, publish, quants, registry, report, runner, scaffold, updates
 from . import trials as trial_builder
 from .model import ConfigError
 from .ollama import Ollama, OllamaError
@@ -391,21 +392,37 @@ def cmd_select(args) -> int:
         raise Exit("--as must be a short lowercase name such as agent or pi")
     if name in family.serve and not args.replace:
         raise Exit(f"{family.name} already serves {name!r} ({family.serve[name].tag}); pass --replace to change it")
-    num_ctx = args.num_ctx or default_context(family, args.candidate)
+    # A replaced pick keeps its served tag, use, and parameters (num_ctx included), so clients
+    # see the new base under the old name with the old settings; --param and --num-ctx override.
+    current = family.serve.get(name)
+    modelfile = current.path / "Modelfile" if current else None
+    kept = scaffold.modelfile_params(modelfile.read_text()) if modelfile and modelfile.is_file() else []
+    measured = default_context(family, args.candidate)
+    num_ctx = args.num_ctx or dict(kept).get("num_ctx") or measured
     if not num_ctx:
         raise Exit(f"no archived run completed {args.candidate} at any context; pass --num-ctx")
-    params = {"num_ctx": str(num_ctx), **key_values(args.param, "--param")}
-    tag = args.tag or f"{family.name}:{args.candidate}-{name}"
+    base = kept if any(k == "num_ctx" for k, _ in kept) else [("num_ctx", ""), *kept]
+    params = scaffold.serve_params(base, {"num_ctx": str(num_ctx), **key_values(args.param, "--param")})
+    warnings = []
+    if not measured or int(num_ctx) > measured:
+        warnings.append(f"no archived run completed {args.candidate} at {int(num_ctx):,} tokens "
+                        f"(largest: {f'{measured:,}' if measured else 'none'}); benchmark it at that context first")
+    tag = args.tag or (current.tag if current else f"{family.name}:{args.candidate}-{name}")
+    use = args.use if args.use is not None else (current.use if current else "")
     files = scaffold.serve_files(family, args.candidate, name, tag, params)
     root = family.path / "serve" / name
-    toml_entry = scaffold.serve_toml(name, tag, args.candidate, args.use or "")
+    toml_entry = scaffold.serve_toml(name, tag, args.candidate, use)
     weights = pin.plan(family, [args.candidate])[0]
     if weights.problem:
         raise Exit(f"cannot pin {args.candidate}: {weights.problem}", 1)
     plan = show_files(root, files) + [f"--- append to models/{family.name}/model.toml", *[f"    {l}" for l in toml_entry.strip().splitlines()],
                                       *pin_lines(family, [weights]), "--- regenerate docs/models.md"]
+    plan += [f"! {w}" for w in warnings]
+    if kept:
+        plan.append(f"Kept the parameters of the current {name} tag; pass --param KEY=VALUE to change one.")
     if not args.yes:
-        emit(args, {"dry_run": True, "tag": tag, "files": files, "toml": toml_entry, "pin": weights.as_dict()},
+        emit(args, {"dry_run": True, "tag": tag, "files": files, "toml": toml_entry, "pin": weights.as_dict(),
+                    "warnings": warnings},
              "\n".join(plan + ["Dry run. Re-run with --yes to write these files and install the tag."]))
         return 0
     toml_path = family.path / "model.toml"
@@ -489,6 +506,35 @@ def cmd_updates(args) -> int:
     return 1 if found else 0
 
 
+def cmd_adopt(args) -> int:
+    family = family_arg(args)
+    try:
+        plan = adopt.plan(family, args.alias, args.new, args.suite)
+    except adopt.AdoptError as error:
+        raise Exit(str(error), 1)
+    lines = [f"{plan.old}: {plan.detail}"] + show_files(family.path, plan.files)
+    lines += [f"--- append to models/{family.name}/model.toml", *[f"    {l}" for l in plan.toml.strip().splitlines()]]
+    if not args.yes:
+        emit(args, {"dry_run": True, **plan.as_dict()},
+             "\n".join(lines + ["Dry run. Re-run with --yes to write these files."]))
+        return 0
+    scaffold.write_files(family.path, plan.files)
+    toml_path = family.path / "model.toml"
+    toml_path.write_text(toml_path.read_text().rstrip() + "\n" + plan.toml)
+    problems = check.problems(model.load(family.name))
+    if problems:
+        raise Exit("\n".join(problems), 1)
+    served = [s.name for s in family.serve.values() if s.candidate == plan.old]
+    pick = (f"lab select {family.name} {plan.new} --as {served[0]} --replace --yes" if served
+            else f"lab select {family.name} {plan.new} --as NAME --yes")
+    steps = [f"lab setup {family.name} {plan.old} {plan.new} --yes", f"lab bench {family.name} {plan.suite}",
+             "lab publish RUN_ID --yes", f"lab report {family.name}  (then say in the report whether the update holds up)",
+             f"if it does: {pick}"]
+    emit(args, {"dry_run": False, **plan.as_dict(), "next": steps},
+         "\n".join([f"Added candidate {plan.new} ({plan.tag}) and suite {plan.suite}. Next:"] + [f"  {s}" for s in steps]))
+    return 0
+
+
 def cmd_registry(args) -> int:
     if args.check:
         stale = registry.stale()
@@ -568,9 +614,11 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("family")
     p.add_argument("candidate")
     p.add_argument("--as", dest="name", default="agent", help="served tag suffix, e.g. agent or pi (default agent)")
-    p.add_argument("--tag", help="served Ollama tag (default FAMILY:CANDIDATE-NAME)")
-    p.add_argument("--num-ctx", type=int, help="default: the largest context the candidate completed in archived runs")
-    p.add_argument("--param", action="append", metavar="KEY=VALUE", help="extra Modelfile PARAMETER, e.g. temperature=1.0")
+    p.add_argument("--tag", help="served Ollama tag (default: the replaced tag, else FAMILY:CANDIDATE-NAME)")
+    p.add_argument("--num-ctx", type=int, help="default: the replaced tag's, else the largest context the candidate "
+                   "completed in archived runs")
+    p.add_argument("--param", action="append", metavar="KEY=VALUE",
+                   help="Modelfile PARAMETER, e.g. temperature=1.0; with --replace, overrides the kept one")
     p.add_argument("--use", help="what the tag is for, shown in docs/models.md")
     p.add_argument("--replace", action="store_true", help="change an existing served tag")
     p.add_argument("--no-install", action="store_true", help="write files only")
@@ -588,6 +636,15 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("family", nargs="?", help="default: every family")
     p.add_argument("aliases", nargs="*", help="candidates (default: the base of every served tag)")
     p.add_argument("--all", action="store_true", help="check every candidate, not only served bases")
+
+    p = command("adopt", cmd_adopt,
+                "Add an upstream update of an hf_download candidate as a new candidate, plus a suite that runs "
+                "it against the old one. Dry run unless --yes.")
+    p.add_argument("family")
+    p.add_argument("alias", help="the candidate lab updates reported as updated")
+    p.add_argument("--as", dest="new", help="alias for the new candidate (default ALIAS-<revision>)")
+    p.add_argument("--suite", help="copy the blocks of this suite (default: the family's default suite)")
+    p.add_argument("--yes", action="store_true", help="write the files")
 
     p = command("registry", cmd_registry, "Regenerate docs/models.md from every family's served tags.")
     p.add_argument("--check", action="store_true")

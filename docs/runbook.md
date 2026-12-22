@@ -71,7 +71,17 @@ Preflight and `lab setup` then reject the tag, and any served tag built from it,
 
 `lab updates [FAMILY]` checks upstream without changing anything. By default it checks the base of every served tag; `--all` checks every candidate. Each candidate is compared by the source its `setup.sh` names: an `hf_download` revision against Hugging Face `main`, file by file, so commits that leave the files alone do not count; an `hf.co/…` pull's quant file against the pinned weights; and an Ollama library tag's registry manifest against them. Candidates without a pin are compared with the single build their archived runs measured. It exits 1 when anything changed or could not be checked, so it can run on a schedule.
 
-When a pinned tag fails the check, or `lab updates` reports a change, either reinstall the pinned build (a candidate downloaded at a fixed Hugging Face revision can be rebuilt exactly) or treat the new weights as a new candidate: give it its own alias and tag, benchmark it against the old one in one fresh run, and pick again.
+When a pinned tag fails the check, or `lab updates` reports a change, either reinstall the pinned build (a candidate downloaded at a fixed Hugging Face revision can be rebuilt exactly) or adopt the update as a new candidate and benchmark it against the old one:
+
+| Step | Command | Who decides |
+| --- | --- | --- |
+| 1. Scaffold | `lab adopt model-x q8` (dry run), then `--yes` | CLI: `candidates/q8-<rev>/` at the new revision and shard count, its own tag and import folder, and `[suites.update-q8-<rev>]` with the blocks of the default suite. Pass `--suite` with one that reaches the served context, such as `long`, so the re-pick is backed by a run at that context |
+| 2. Install both | `lab setup model-x q8 q8-<rev> --yes` | CLI: the old build reinstalls from its pinned revision |
+| 3. Compare | `lab bench model-x update-q8-<rev>`, `lab publish RUN_ID --yes`, `lab report model-x` | Agent or person: whether the update holds up, said in the report |
+| 4. Re-pick | `lab select model-x q8-<rev> --as agent --replace --yes` | Agent or person. The served tag keeps its name, use, and Modelfile parameters, `num_ctx` included, so clients see the new build under the old tag with the old settings; `--param` and `--num-ctx` override. Select pins the new weights and warns if no archived run of the new candidate completed the served context |
+| 5. Clean up | `lab cleanup model-x --yes` | CLI removes the old candidate and its import folder |
+
+`lab adopt` only takes `hf_download` candidates, because their old revision stays installable beside the new one. Re-pulling an `hf.co/…` or Ollama library tag replaces the benchmarked weights under the same name: move an `hf.co/…` candidate to `hf_download` at its benchmarked revision first, and for a library tag, `ollama cp` the installed tag to another name and add that as a candidate before pulling the update.
 
 ## Reports
 

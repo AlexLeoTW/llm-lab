@@ -5,7 +5,7 @@ import subprocess
 
 import pytest
 
-from lab import check, cli, model, pin, quants, registry, trials
+from lab import check, cli, model, pin, quants, registry, scaffold, trials
 from lab.paths import ROOT
 
 
@@ -103,6 +103,39 @@ def test_select_writes_serve_files_and_registry(models, capsys, fake_ollama, mon
     assert check.problems(family) == []
     text = registry.PATH.read_text()
     assert "`flint-1.1:q6-pi` | Pi harness" in text and "flint-1.1:40b-a2b-q8-agent" in text
+
+
+def test_select_replace_keeps_the_served_tag_use_and_parameters(models, capsys, fake_ollama, monkeypatch):
+    weights = next(iter(pin.archived_weights(model.load("flint-1.1"))["q6"]))
+    fake_ollama.add("hf.co/unsloth/flint-v1.1-GGUF:UD-Q6_K_XL", weights=weights)
+    before = scaffold.modelfile_params((models / "flint-1.1/serve/agent/Modelfile").read_text())
+    argv = ["select", "flint-1.1", "q6", "--as", "agent", "--replace", "--param", "temperature=0.7"]
+
+    # No facts.json here, so no archived run vouches for the kept 262,144-token context.
+    code, out, _ = run(capsys, *argv, "--json")
+    plan = json.loads(out)
+    assert code == 0 and plan["warnings"] and "262,144 tokens" in plan["warnings"][0]
+
+    def fake_run(command, **kwargs):
+        fake_ollama.derive("flint-1.1:40b-a2b-q8-agent", "hf.co/unsloth/flint-v1.1-GGUF:UD-Q6_K_XL")
+        return subprocess.CompletedProcess(command, 0)
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    code, out, err = run(capsys, *argv, "--yes")
+    assert code == 0, out + err
+    serve = model.load("flint-1.1").serve["agent"]
+    assert serve.candidate == "q6" and serve.tag == "flint-1.1:40b-a2b-q8-agent"
+    assert serve.use == "Coding agents on Hercules (262,144-token context)"
+    after = scaffold.modelfile_params((serve.path / "Modelfile").read_text())
+    assert after == [(k, "0.7" if k == "temperature" else v) for k, v in before]
+    assert ("num_ctx", "262144") in after and ("repeat_penalty", "1.0") in after
+
+
+def test_serve_params_override_in_place():
+    current = [("num_ctx", "8192"), ("stop", "<a>"), ("stop", "<b>"), ("top_k", "20")]
+    assert scaffold.serve_params(current, {"top_k": "40", "seed": "1"}) == [
+        ("num_ctx", "8192"), ("stop", "<a>"), ("stop", "<b>"), ("top_k", "40"), ("seed", "1")]
+    assert scaffold.serve_params(current, {"stop": "<c>"}) == [("num_ctx", "8192"), ("stop", "<c>"), ("top_k", "20")]
 
 
 def test_select_needs_a_context(models, capsys):
