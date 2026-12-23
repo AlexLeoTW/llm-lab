@@ -82,6 +82,11 @@ description = "Direct-API check of the matched Q8_0 pair before harness tests."
 candidates = ["base8", "pi8"]
 blocks = [{ cases = "chat-quick", contexts = [32768], output = 4096 }]
 
+[suites.vision]
+description = "Six image cases at 32K, three repeats, 4 draft tokens as in the agent tag."
+candidates = ["iq4"]
+blocks = [{ cases = "vision", contexts = [32768], output = 4096, repeats = 3, options = { draft_num_predict = 4 } }]
+
 # The headline uses the repository-suite runs. The draft run is a variant of
 # full (IQ4 with draft tokens), and legacy runs used other prompts and sampling.
 [report]

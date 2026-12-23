@@ -623,6 +623,7 @@ Suites as defined in [model.toml](model.toml):
 - `long-draft`: The long retrieval case on IQ4 with 4 draft tokens, three repeats. retrieval at 256K, 8,192 output tokens, ×3.
 - `long-iq4`: The long retrieval case on IQ4 without drafting, three repeats (control for long-draft). retrieval at 256K, 8,192 output tokens, ×3.
 - `harness-pair`: Direct-API check of the matched Q8_0 pair before harness tests. chat-quick at 32K, 4,096 output tokens, ×1.
+- `vision`: Six image cases at 32K, three repeats, 4 draft tokens as in the agent tag. vision at 32K, 4,096 output tokens, ×3.
 
 Sampling: `temperature=1.0`, `top_p=1.0`, `top_k=0`, `min_p=0.0`, `presence_penalty=0.0`, `frequency_penalty=0.0`, `repeat_penalty=1.0`, `draft_num_predict=0`. Throughput trials unload the model, warm it up at the target context, then time a fresh request; prefill rates exclude cached prompt tokens. Graded trials check the final JSON value or the structured tool call (grader v3).
 <!-- /lab:generated environment -->
