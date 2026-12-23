@@ -35,16 +35,16 @@ models/<family>/
 
 Setup scripts call a handful of helpers from [scripts/lib.sh](../scripts/lib.sh): `pull`, `create`, `create_from`, and `hf_download`. `pull` skips installed tags, so re-running a script never swaps in newer weights than the ones benchmarked. Declare any `ollama_data/imports/…` folder a script creates in the candidate's `imports` list, so cleanup can remove it.
 
-Suites pick case sets from the shared library in [lab/cases](../lab/cases): `throughput`, `coding-answer`, `tool-call`, `chat-quick`, `chat-extra`, and `retrieval`. Families that use the same sets can be compared.
+Suites pick case sets from the shared library in [lab/cases](../lab/cases): `throughput`, `coding-answer`, `tool-call`, `chat-quick`, `chat-extra`, `retrieval`, and `vision`. Families that use the same sets can be compared.
 
 ## Preflight
 
 `lab bench` runs these checks first and starts nothing if any fails. `lab preflight` runs them alone; `--static` skips the inference checks.
 
 - **Host**: Ollama is reachable and idle, the git tree is clean for `lab/`, `scripts/`, and the model folder (`--allow-dirty` records the exception), there is disk space for `runs/`, and the container image and `OLLAMA_*` settings are recorded.
-- **Install**: every tag is present with a digest, and its renderer, parser, capabilities, thinking level, and tool support match `model.toml`. A candidate with pinned `weights` must hold exactly those blobs. Failures print the `lab setup` command that fixes them.
+- **Install**: every tag is present with a digest, and its renderer, parser, capabilities, thinking level, and tool and image support match `model.toml`. A candidate with pinned `weights` must hold exactly those blobs. Failures print the `lab setup` command that fixes them.
 - **Load**: each model loads at the suite's largest context; the check fails if Ollama allocated less and warns on partial CPU offload.
-- **Smoke**: each model returns a trivial JSON answer and, if the suite uses tools, a native tool call.
+- **Smoke**: each model returns a trivial JSON answer and, if the suite uses tools, a native tool call. Images are not smoke-tested, so a run can record that they fail.
 
 After unloading each model, preflight and the runner wait (up to 3 minutes) until the host's available RAM is back within 2 GiB of where it started, because Ollama reports a model unloaded before the memory is free and loading the next one too soon can time out. The waits are recorded in `preflight.json` and each `model.json`. A model that still times out starting is retried once and reported as a warning.
 
@@ -56,7 +56,7 @@ For a remote Ollama, pass `--url http://HOST:11434 --ollama-hostname HOST`. Host
 
 - `run.json`: hosts, Ollama version, container image and settings, source commit and file hashes, suite, status.
 - `preflight.json`: the checks that passed.
-- `trials.jsonl`: exact prompts, options, tools, and expected answers.
+- `trials.jsonl`: exact prompts, images (base64), options, tools, and expected answers.
 - `<alias>/model.json` and `<alias>/results.jsonl`: digest, `/api/show`, host memory samples, and one raw response per trial.
 
 `lab publish RUN_ID --yes` writes a reproducible archive to `models/<family>/runs/`, records its checksum, commits only those two files, pushes the current branch, and leaves a marker. `lab cleanup` deletes the raw run only after that marker, the archive checksum, and a remote branch containing the commit all agree.

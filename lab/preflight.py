@@ -131,6 +131,8 @@ def run(api: Ollama, family: Family, suite: Suite, candidates: list[Candidate], 
             + ("" if options.ollama_hostname else "; pass --ollama-hostname"))
 
     needs_tools = any("tools" in t["payload"] for t in trials)
+    # No image smoke test: a build whose image input is broken must still produce a run that shows it.
+    needs_vision = any(m.get("images") for t in trials for m in t["payload"].get("messages", []))
     think = think_value(suite.think)
     per_model = len(trials)
     models_word = "model" if len(candidates) == 1 else "models"
@@ -151,6 +153,8 @@ def run(api: Ollama, family: Family, suite: Suite, candidates: list[Candidate], 
                 problems.append(problem)
             if needs_tools and "tools" not in (show.get("capabilities") or []):
                 problems.append("the suite sends native tool calls but the model lacks the tools capability")
+            if needs_vision and "vision" not in (show.get("capabilities") or []):
+                problems.append("the suite sends images but the model lacks the vision capability")
         models[c.alias] = {"tag": c.tag, **details}
         if problems:
             hint = f"; run: lab setup {family.name} {c.alias} --yes" if c.tag.casefold() not in installed or \

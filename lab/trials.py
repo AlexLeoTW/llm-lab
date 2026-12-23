@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from base64 import b64encode
+
 from . import cases
 from .model import Family, Suite
 
@@ -23,10 +25,16 @@ def build(family: Family, suite: Suite) -> list[dict]:
 
 
 def _trial(case: cases.Case, set_name: str, context: int, repeat: int, options: dict) -> dict:
+    if case.images and case.endpoint != "chat":
+        raise ValueError(f"case {case.id!r}: images need the chat endpoint")
     if case.endpoint == "generate":
         payload = {"prompt": case.prompt, "options": options}
     else:
-        payload = {"messages": [{"role": "user", "content": case.prompt}], "options": options}
+        message = {"role": "user", "content": case.prompt}
+        if case.images:
+            # Base64 in the payload, so trials.jsonl archives the exact image sent.
+            message["images"] = [b64encode(image).decode("ascii") for image in case.images]
+        payload = {"messages": [message], "options": options}
         if case.tools:
             payload["tools"] = list(case.tools)
     trial = {
