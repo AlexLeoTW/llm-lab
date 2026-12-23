@@ -1,0 +1,79 @@
+family = "muse-glimmer-1.5"
+summary = "Muse Glimmer 1.5 30B (dense) for local coding agents"
+default_suite = "quick"
+think = "xhigh"
+
+[expect]
+renderer = "glimmer-1.5"
+parser = "glimmer"
+capabilities = ["completion", "tools", "thinking"]
+
+# temperature, top_p, and top_k are Meta's recommended values; the rest are neutral.
+# Suites turn drafting on explicitly, so every speed has a no-draft control.
+[sampling]
+temperature = 1.0
+top_p = 0.95
+top_k = 64
+min_p = 0.0
+repeat_penalty = 1.0
+draft_num_predict = 0
+
+# Trained with quantization-aware distillation, so it is a different model from
+# BF16: its token agreement with BF16 does not rank it against the others.
+[candidates.q4]
+tag = "muse-glimmer-1.5:30b-q4_K"
+label = "Ollama Q4_K (Meta QAD)"
+source = "https://ollama.com/library/muse-glimmer-1.5:30b-q4_K"
+default = true
+weights = ["sha256:ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91", "sha256:7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827"]
+
+[candidates.iq4]
+imports = ["imports/muse-glimmer-1.5/3fd47b689ebdc2e160b537717cae869a85e1811a/UD-IQ4_XS"]
+tag = "muse-glimmer-1.5:ud-iq4-xs"
+label = "Unsloth UD-IQ4_XS"
+source = "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF"
+default = true
+
+[candidates.q5]
+imports = ["imports/muse-glimmer-1.5/3fd47b689ebdc2e160b537717cae869a85e1811a/UD-Q5_K_M"]
+tag = "muse-glimmer-1.5:ud-q5-k-m"
+label = "Unsloth UD-Q5_K_M"
+source = "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF"
+default = true
+
+[candidates.q6]
+imports = ["imports/muse-glimmer-1.5/3fd47b689ebdc2e160b537717cae869a85e1811a/UD-Q6_K_XL"]
+tag = "muse-glimmer-1.5:ud-q6-k-xl"
+label = "Unsloth UD-Q6_K_XL"
+source = "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF"
+default = true
+
+[suites.quick]
+description = "Nine chat cases at 32K, one repeat, no drafting."
+candidates = ["q4", "iq4", "q5", "q6"]
+blocks = [{ cases = "chat-quick", contexts = [32768], output = 16384 }]
+
+[suites.draft]
+description = "The quick cases with 4 draft tokens."
+candidates = ["q4", "iq4", "q5", "q6"]
+blocks = [{ cases = "chat-quick", contexts = [32768], output = 16384, options = { draft_num_predict = 4 } }]
+
+[suites.full]
+description = "Finalists: fourteen chat cases at 32K, three repeats, 4 draft tokens."
+candidates = ["q4", "iq4", "q5", "q6"]
+blocks = [{ cases = ["chat-quick", "chat-extra"], contexts = [32768], output = 16384, repeats = 3, options = { draft_num_predict = 4 } }]
+
+[suites.long]
+description = "Finalists: one retrieval case filling a 256K allocation, three repeats, no drafting."
+candidates = ["q4", "iq4", "q5", "q6"]
+blocks = [{ cases = "retrieval", contexts = [262144], output = 8192, repeats = 3 }]
+
+[suites.long-draft]
+description = "The long retrieval case with 4 draft tokens, three repeats."
+candidates = ["q4", "iq4", "q5", "q6"]
+blocks = [{ cases = "retrieval", contexts = [262144], output = 8192, repeats = 3, options = { draft_num_predict = 4 } }]
+
+[serve.agent]
+tag = "muse-glimmer-1.5:30b-q4_k-agent"
+candidate = "q4"
+use = "Coding agents on Hercules (262,144-token context)"
