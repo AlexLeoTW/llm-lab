@@ -1,0 +1,62 @@
+# Oh My Pi (OMP) provider config for the served tags in docs/models.md.
+#
+# Merge the `ollama` block into ~/.omp/agent/models.yml, set baseUrl to the
+# Ollama host, and export OLLAMA_API_KEY if a proxy in front of it needs a key.
+# Keep real URLs and keys out of this file. Checked with OMP 19.7.0.
+#
+# Per model:
+#   api            repeated because OMP otherwise uses /v1/responses for models it
+#                  finds by itself, whatever the provider-level api says
+#   reasoning,     stated because OMP reads them from /api/show without the API
+#   input          key, so behind an authenticating proxy it would miss vision
+#   thinking       levels the build advertises in /api/show; defaultLevel is the
+#                  level it was benchmarked at (`think` in model.toml)
+#   contextWindow  num_ctx of the served tag
+#   maxTokens      sent with each request, so it bounds a looping answer even
+#                  where the tag sets num_predict -1; never above num_predict
+providers:
+  ollama:
+    baseUrl: http://localhost:11434/v1
+    api: openai-completions
+    apiKey: OLLAMA_API_KEY # name of an environment variable, not the key
+    compat:
+      # 10 min of silence once output has started. OMP sets no limit on the wait
+      # for the first event from Ollama, so a long prefill is not cut off.
+      streamIdleTimeoutMs: 600000
+    modelOverrides:
+      "flint-1.1:40b-a2b-q8-agent":
+        api: openai-completions
+        reasoning: true # no levels recorded; benchmarked at the model default
+        input: [text]
+        contextWindow: 262144
+        maxTokens: 32768
+      "inkling-2-mini:26b-a5b-iq4_nl-agent":
+        api: openai-completions
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [minimal, low, medium, high, xhigh, max]
+          defaultLevel: high
+        input: [text, image]
+        contextWindow: 262144
+        maxTokens: 32768
+      "muse-glimmer-1.5:30b-q4_k-agent":
+        api: openai-completions
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [low, medium, high, xhigh]
+          defaultLevel: xhigh
+        input: [text, image]
+        contextWindow: 262144
+        maxTokens: 32768
+      "qwen3.8-flash-next:ud-iq3-xxs-agent":
+        api: openai-completions
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [low, medium, xhigh]
+          defaultLevel: xhigh
+        input: [text]
+        contextWindow: 262144
+        maxTokens: 32768

@@ -20,6 +20,8 @@ To type `lab` instead of `uv run lab`, add `alias lab='uv run --project ~/docker
 
 On the laptop, `git pull` brings back the published runs, reports, and registry.
 
+After a pick changes, update [omp/models.yml](../omp/models.yml), the Oh My Pi config for the served tags, by hand. `uv run pytest tests/test_omp.py` fails when its tags, context, output cap, or default thinking level do not match the served tags.
+
 ## Model folders
 
 ```
