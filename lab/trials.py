@@ -50,4 +50,7 @@ def _trial(case: cases.Case, set_name: str, context: int, repeat: int, options: 
     if case.kind != "throughput":
         trial["expected"] = case.expected
         trial["answer_format"] = case.answer_format
+    if case.kind == "agent":
+        trial["workspace"] = case.workspace
+        trial["max_turns"] = case.max_turns
     return trial

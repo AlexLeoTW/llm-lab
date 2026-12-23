@@ -59,13 +59,13 @@ For a remote Ollama, pass `--url http://HOST:11434 --ollama-hostname HOST`. Host
 - `run.json`: hosts, Ollama version, container image and settings, source commit and file hashes, suite, status.
 - `preflight.json`: the checks that passed.
 - `trials.jsonl`: exact prompts, images (base64), options, tools, and expected answers.
-- `<alias>/model.json` and `<alias>/results.jsonl`: digest, `/api/show`, host memory samples, and one raw response per trial.
+- `<alias>/model.json` and `<alias>/results.jsonl`: digest, `/api/show`, host memory samples, and one raw response per trial. Agent trials also keep each earlier turn with the tool results the model was sent; grading replays those calls on the archived files, and their token counts and times are summed over all turns.
 
 `lab publish RUN_ID --yes` writes a reproducible archive to `models/<family>/runs/`, records its checksum, commits only those two files, pushes the current branch, and leaves a marker. `lab cleanup` deletes the raw run only after that marker, the archive checksum, and a remote branch containing the commit all agree.
 
 Never edit archived responses. When grading rules change, bump `VERSION` in [lab/grading.py](../lab/grading.py) and regenerate reports. Legacy runs keep the grades they were recorded with.
 
-Only `passed` counts as a pass. `misformatted` is the right value in the wrong format (quoted JSON, extra text or brackets), `incorrect` a wrong value, `malformed` no usable JSON, and `truncated` an answer that hit the output cap.
+Only `passed` counts as a pass. `misformatted` is the right value in the wrong format (quoted JSON, extra text or brackets), `incorrect` a wrong value, `malformed` no usable JSON, and `truncated` an answer that hit the output cap or an agent trial that ran out of turns.
 
 ## Pinned weights
 

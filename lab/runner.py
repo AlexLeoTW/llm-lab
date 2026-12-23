@@ -5,7 +5,7 @@ Layout of runs/<run-id>/ (schema 2):
   preflight.json   the checks that passed before inference
   trials.jsonl     exact prompts, options, tools, and expected answers
   <alias>/model.json     tag, digest, /api/show, host memory samples, status
-  <alias>/results.jsonl  one raw Ollama response per trial
+  <alias>/results.jsonl  one raw Ollama response per trial; agent trials also keep every earlier turn
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ import platform
 import sys
 from time import monotonic
 
-from . import grading, host
+from . import grading, host, workspace
 from .model import Candidate, Family, Suite
 from .ollama import Ollama, OllamaError, think_value
 from .paths import ROOT, RUNS
@@ -167,9 +167,34 @@ def run_trial(api: Ollama, tag: str, trial: dict, think, record: dict) -> None:
                                               think=think)
         record["warmup_wall_seconds"] = monotonic() - started
     started = monotonic()
-    record["response"] = api.infer(trial["endpoint"], tag, trial["payload"], think=think)
+    if trial["kind"] == "agent":
+        run_agent(api, tag, trial, think, record)
+    else:
+        record["response"] = api.infer(trial["endpoint"], tag, trial["payload"], think=think)
     record["wall_seconds"] = monotonic() - started
     try:
         record["running_model"] = next((m for m in api.running() if m.get("digest") == record["digest"]), None)
     except OllamaError as error:
         record["telemetry_error"] = str(error)
+
+
+def run_agent(api: Ollama, tag: str, trial: dict, think, record: dict) -> None:
+    """Let the model call workspace tools until it answers without one or runs out of turns.
+
+    Turns that called tools go to record["turns"], with the results the model was
+    sent. record["response"] is the reply that ended the trial.
+    """
+    files = workspace.load(trial)
+    messages = list(trial["payload"]["messages"])
+    record["turns"] = []
+    while True:
+        response = api.infer("chat", tag, {**trial["payload"], "messages": messages}, think=think)
+        functions = workspace.calls(response)
+        if not functions or response.get("done_reason") == "length" or len(record["turns"]) + 1 >= trial["max_turns"]:
+            record["response"] = response
+            return
+        results = [files.call(function) for function in functions]
+        record["turns"].append({"response": response, "tool_results": results})
+        messages.append(response["message"])
+        messages += [{"role": "tool", "tool_name": str(function.get("name")), "content": result}
+                     for function, result in zip(functions, results)]

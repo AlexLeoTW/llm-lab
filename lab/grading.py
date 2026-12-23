@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import re
 
+from . import workspace
+
 # v2: legacy benchmarks/grading.py. v3: same rules, answer_format "answer-key".
 # v4: a right value in the wrong format is "misformatted", not incorrect or malformed.
 VERSION = 4
@@ -96,6 +98,8 @@ def grade(trial: dict, record: dict) -> str | None:
     response = record["response"]
     if response.get("done_reason") == "length":
         return "truncated"
+    if trial["kind"] == "agent":
+        return grade_agent(trial, record)
     if trial["kind"] == "tool":
         try:
             actual = structured_calls(response["message"])
@@ -103,6 +107,24 @@ def grade(trial: dict, record: dict) -> str | None:
             return "malformed"
         return "passed" if same_value(actual, trial["expected"]) else "incorrect"
     content = response.get("response", response.get("message", {}).get("content", ""))
+    return grade_answer(trial, content)
+
+
+def grade_agent(trial: dict, record: dict) -> str:
+    """Replay the edits, then compare every file and the final answer."""
+    if workspace.calls(record["response"]):
+        return "truncated"  # still working when the turns ran out
+    expected = trial["expected"]
+    wanted = {**trial["workspace"]["files"], **expected.get("files", {})}
+    files = workspace.replay(trial, record)
+    if not all(workspace.same_file(files[path], text, path) for path, text in wanted.items()):
+        return "incorrect"
+    if "answer" not in expected:
+        return "passed"
+    return grade_answer({**trial, "expected": expected["answer"]}, record["response"]["message"].get("content", ""))
+
+
+def grade_answer(trial: dict, content: str) -> str:
     outcome = grade_text(trial, content)
     if outcome != "passed":
         try:
