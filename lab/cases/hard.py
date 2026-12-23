@@ -11,13 +11,14 @@ import sqlite3
 from . import Case, case_set
 from .chat import ask
 
-LEVELS = (1, 2, 3)
+LEVELS = (1, 2, 3, 4, 5, 6)
+DEFAULT_LEVELS = (1, 2, 3)  # levels 4 to 6 take long answers: allow at least 32K output tokens
 
 
 # trace: run a small stateful Python program.
 
 def trace(rng: Random, level: int):
-    size = (8, 14, 22)[level - 1]
+    size = (8, 14, 22, 40, 64, 100)[level - 1]
     items = [rng.randint(2, 40) for _ in range(size)]
     push, pop, buckets = rng.choice([3, 4]), rng.choice([3, 5]), rng.choice([3, 4, 5])
     lines = [
@@ -78,12 +79,14 @@ EDIT_TEXT = {
 
 
 def edits(rng: Random, level: int):
-    words = rng.sample(WORDS, len(WORDS))
-    start = [words.pop() for _ in range((10, 13, 16)[level - 1])]
+    pool = WORDS if level <= 3 else [word + noun for word in WORDS for noun in ("User", "File", "Task", "Page")]
+    words = rng.sample(pool, len(pool))
+    start = [words.pop() for _ in range((10, 13, 16, 24, 32, 40)[level - 1])]
+    shortest = 8 if level <= 3 else len(start) * 3 // 4
     lines, steps = start, []
-    for _ in range((5, 9, 14)[level - 1]):
+    for _ in range((5, 9, 14, 28, 50, 90)[level - 1]):
         op = rng.choice(["insert", "move", "move", "swap", "delete"])
-        if op == "delete" and len(lines) < 8 or op == "insert" and not words:
+        if op == "delete" and len(lines) < shortest or op == "insert" and not words:
             op = "move"
         if op == "delete":
             first = rng.randint(1, len(lines) - 1)
@@ -122,9 +125,9 @@ def run_schedule(tasks: dict[str, tuple[int, int, list[str]]], workers: int) -> 
 
 
 def schedule(rng: Random, level: int):
-    size, workers = ((6, 2), (9, 2), (13, 3))[level - 1]
-    names = [chr(ord("A") + i) for i in range(size)]
-    priorities = rng.sample(range(1, 50), size)
+    size, workers = ((6, 2), (9, 2), (13, 3), (24, 3), (40, 4), (64, 4))[level - 1]
+    names = [chr(ord("A") + i) if level <= 3 else f"T{i + 1:02d}" for i in range(size)]
+    priorities = rng.sample(range(1, 50 if level <= 3 else 200), size)
     order = rng.sample(names, size)  # dependencies need not follow the alphabet
     tasks = {}
     for i, name in enumerate(order):
@@ -144,10 +147,11 @@ def schedule(rng: Random, level: int):
 # sql: joins, NULL logic, and grouping. SQLite computes the answer.
 
 def sql(rng: Random, level: int):
-    customers = [(i, rng.choice(["east", "north", "west"])) for i in range(1, (5, 6, 8)[level - 1] + 1)]
+    regions = ["east", "north", "west"] + (["central", "south"] if level > 3 else [])
+    customers = [(i, rng.choice(regions)) for i in range(1, (5, 6, 8, 12, 18, 26)[level - 1] + 1)]
     orders = [(i, rng.choice([None, *(c[0] for c in customers), *(c[0] for c in customers)]),
                rng.choice([None, *range(5, 100, 5)]), rng.choice([None, "paid", "paid", "open", "void"]))
-              for i in range(1, (8, 13, 20)[level - 1] + 1)]
+              for i in range(1, (8, 13, 20, 45, 80, 130)[level - 1] + 1)]
     blocked = [(c,) for c in [None, *rng.sample([c[0] for c in customers], 2)]]
     tables = [("customers(id INTEGER, region TEXT)", customers),
               ("orders(id INTEGER, customer_id INTEGER, amount INTEGER, status TEXT)", orders)]
@@ -183,19 +187,26 @@ def resolve(modules: list[dict], module: int, name: str) -> int:
 
 def imports(rng: Random, level: int):
     names = ["limit", "offset", "size", "depth"]
-    count = (4, 7, 11)[level - 1]
+    count = (4, 7, 11, 20, 34, 55)[level - 1]
+    local_share = 0.2 if level <= 3 else 0.05  # fewer local exports make longer chains
     modules, files = [], []
     for i in range(count):
         exports, source = {}, []
         local = rng.sample(names, len(names))  # a local constant rarely matches its exported name
         values = rng.sample(range(10, 100), len(names))
         source += [f"const {n} = {v};" for n, v in zip(local, values)]
-        for n, v, exported in zip(local, values, names):
-            if i == 0 or rng.random() < 0.2:
+        if level > 3 and i:
+            # Long random chains merge into one value. Permuting one module's exports keeps them apart.
+            source_module, permuted = max(0, i - rng.choice([1, 1, 1, 2])), rng.sample(names, len(names))
+        for k, (n, v, exported) in enumerate(zip(local, values, names)):
+            if i == 0 or rng.random() < local_share:
                 exports[exported] = v
                 source.append(f"export {{ {n} as {exported} }};")
             else:
-                origin = (rng.randrange(max(0, i - 2), i), rng.choice(names))
+                if level > 3:
+                    origin = (source_module, permuted[k])
+                else:
+                    origin = (rng.randrange(max(0, i - 2), i), rng.choice(names))
                 exports[exported] = origin
                 source.append(f"export {{ {origin[1]} as {exported} }} from './m{origin[0]}';")
         modules.append(exports)
@@ -212,9 +223,9 @@ TEMPLATES = {"trace": trace, "edits": edits, "schedule": schedule, "sql": sql, "
 
 
 @case_set("coding-hard", "Generated program tracing, line edits, scheduling, SQL, and module resolution. "
-                         "Params: count (tasks per template and level, default 2), levels (default [1, 2, 3]), seed.")
+                         "Params: count (tasks per template and level, default 2), levels from 1 to 6 (default [1, 2, 3]), seed.")
 def coding_hard(context, output, repeat, params) -> list[Case]:
-    count, levels, seed = params.get("count", 2), params.get("levels", LEVELS), params.get("seed", 1)
+    count, levels, seed = params.get("count", 2), params.get("levels", DEFAULT_LEVELS), params.get("seed", 1)
     if count < 1 or not levels or any(level not in LEVELS for level in levels):
         raise ValueError(f"coding-hard needs count >= 1 and levels from {list(LEVELS)}")
     built = []

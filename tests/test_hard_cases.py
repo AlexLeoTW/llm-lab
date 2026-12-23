@@ -26,6 +26,11 @@ def test_tasks_are_pinned():
     assert sha256(text.encode()).hexdigest() == "fef3f0fd117b3bcc6fe6f9bd7ff5b6441bc6f490a9edbddecb72f51dac98ed53"
 
 
+def test_long_tasks_are_pinned():
+    text = json.dumps([[c.id, c.prompt, c.expected] for c in build(levels=[4, 5, 6])])
+    assert sha256(text.encode()).hexdigest() == "096cf2356a8f2946bf4445df7b7188c4258c994af31423e9c1974b2ce0d3060b"
+
+
 def test_growing_or_filtering_keeps_existing_tasks():
     small = {c.id: c for c in build()}
     large = {c.id: c for c in build(count=10)}
@@ -35,7 +40,7 @@ def test_growing_or_filtering_keeps_existing_tasks():
     assert build(seed=2)[0].prompt != build()[0].prompt
 
 
-@pytest.mark.parametrize("params", [{"count": 0}, {"levels": []}, {"levels": [4]}])
+@pytest.mark.parametrize("params", [{"count": 0}, {"levels": []}, {"levels": [7]}])
 def test_bad_params_are_rejected(params):
     with pytest.raises(ValueError, match="coding-hard"):
         build(**params)
@@ -55,7 +60,7 @@ def test_schedule_by_hand():
 
 @pytest.mark.skipif(not shutil.which("node"), reason="needs node")
 def test_imports_match_node(tmp_path):
-    for case in build(count=5):
+    for case in build(count=3, levels=[1, 2, 3, 4, 5, 6]):
         if not case.id.startswith("imports"):
             continue
         folder = tmp_path / case.id
