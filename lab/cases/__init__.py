@@ -53,4 +53,4 @@ def tool(name: str, description: str, properties: dict, strict: bool = True) -> 
 
 
 # Register the sets.
-from . import chat, coding, hard, throughput, vision  # noqa: E402,F401
+from . import agent, chat, coding, hard, throughput, vision  # noqa: E402,F401
