@@ -35,7 +35,9 @@ models/<family>/
 
 Setup scripts call a handful of helpers from [scripts/lib.sh](../scripts/lib.sh): `pull`, `create`, `create_from`, and `hf_download`. `pull` skips installed tags, so re-running a script never swaps in newer weights than the ones benchmarked. Declare any `ollama_data/imports/…` folder a script creates in the candidate's `imports` list, so cleanup can remove it.
 
-Suites pick case sets from the shared library in [lab/cases](../lab/cases): `throughput`, `coding-answer`, `tool-call`, `chat-quick`, `chat-extra`, `retrieval`, and `vision`. Families that use the same sets can be compared.
+Suites pick case sets from the shared library in [lab/cases](../lab/cases): `throughput`, `coding-answer`, `tool-call`, `chat-quick`, `chat-extra`, `coding-hard`, `retrieval`, and `vision`. Families that use the same sets can be compared.
+
+The chat sets saturate on current models, so use them to catch broken builds, not to rank quants. `coding-hard` generates tasks with computed answers: `params = { count = 2, levels = [1, 2, 3] }` gives 30, two per template and level. Raise `count` for more distinct tasks (earlier ones stay the same), and drop levels the best quant always passes or always fails. `repeats` asks the same tasks again.
 
 ## Preflight
 
