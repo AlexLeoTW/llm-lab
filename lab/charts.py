@@ -13,9 +13,9 @@ from html import escape
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 SURFACE, INK, INK_2 = "#ffffff", "#191919", "#666666"
 GRID, AXIS, MUTED = "#e7e7e7", "#c2c2c2", "#9c9c9c"
-STATUS = {"passed": "#0aac23", "incorrect": "#dc3c3d", "malformed": "#f18a59",
+STATUS = {"passed": "#0aac23", "misformatted": "#257de0", "incorrect": "#dc3c3d", "malformed": "#f18a59",
           "truncated": "#fbb315", "request_error": "#9c9c9c", "missing": "#d9d9d9"}
-OUTCOME_LABEL = {"passed": "Passed", "incorrect": "Wrong answer", "malformed": "Malformed",
+OUTCOME_LABEL = {"passed": "Passed", "misformatted": "Right value, wrong format", "incorrect": "Wrong answer", "malformed": "Malformed",
                  "truncated": "Hit output cap", "request_error": "Request error", "missing": "Missing"}
 FONT = 'font-family="system-ui, -apple-system, Segoe UI, sans-serif"'
 WIDTH = 720

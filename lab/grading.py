@@ -6,8 +6,9 @@ import json
 import re
 
 # v2: legacy benchmarks/grading.py. v3: same rules, answer_format "answer-key".
-VERSION = 3
-OUTCOMES = ("passed", "incorrect", "malformed", "truncated", "request_error")
+# v4: a right value in the wrong format is "misformatted", not incorrect or malformed.
+VERSION = 4
+OUTCOMES = ("passed", "misformatted", "incorrect", "malformed", "truncated", "request_error")
 
 
 def same_value(actual, expected) -> bool:
@@ -20,12 +21,7 @@ def same_value(actual, expected) -> bool:
     return actual == expected
 
 
-def final_json(content: str):
-    content = content.strip()
-    try:
-        return json.loads(content)
-    except ValueError:
-        pass
+def after_reasoning(content: str) -> str:
     # Some templates leave reasoning in the answer. Only accept JSON after an
     # explicit reasoning boundary, with or without the opening marker.
     block = re.match(r"<(think|analysis)>.*?</\1>\s*", content, re.DOTALL)
@@ -35,8 +31,45 @@ def final_json(content: str):
         boundary = re.search(r"^\s*</(?:think|analysis)>\s*", content, re.MULTILINE)
         if boundary:
             content = content[boundary.end():]
+    return content
+
+
+def final_json(content: str):
+    content = content.strip()
+    try:
+        return json.loads(content)
+    except ValueError:
+        pass
+    content = after_reasoning(content)
     fenced = re.fullmatch(r"```(?:json)?[ \t]*\n(.*?)\n```", content, re.IGNORECASE | re.DOTALL)
     return json.loads(fenced.group(1) if fenced else content)
+
+
+def last_value(content: str):
+    """The last complete JSON value in the answer, whatever surrounds it.
+
+    Unwraps {"answer": value} and JSON inside a string. Raises ValueError if there is none.
+    """
+    text = after_reasoning(content.strip())
+    decoder = json.JSONDecoder()
+    found, position = [], 0
+    while match := re.compile(r'(?<![\w.])(?:[\[{"]|-?\d|true\b|false\b|null\b)').search(text, position):
+        try:
+            value, position = decoder.raw_decode(text, match.start())
+            found.append(value)
+        except ValueError:
+            position = match.start() + 1
+    if not found:
+        raise ValueError("no JSON value")
+    value = found[-1]
+    if isinstance(value, dict) and value.keys() == {"answer"}:
+        value = value["answer"]
+    if isinstance(value, str):
+        try:
+            value = json.loads(value)
+        except ValueError:
+            pass
+    return value
 
 
 def structured_calls(message: dict) -> list[dict]:
@@ -63,15 +96,29 @@ def grade(trial: dict, record: dict) -> str | None:
     response = record["response"]
     if response.get("done_reason") == "length":
         return "truncated"
-    try:
-        if trial["kind"] == "tool":
+    if trial["kind"] == "tool":
+        try:
             actual = structured_calls(response["message"])
-        else:
-            content = response.get("response", response.get("message", {}).get("content", ""))
-            actual = final_json(content)
-            # Legacy Flint trials carry no answer_format and use the answer key.
-            if trial.get("answer_format") != "json":
-                actual = actual["answer"]
+        except (AttributeError, KeyError, TypeError, ValueError):
+            return "malformed"
+        return "passed" if same_value(actual, trial["expected"]) else "incorrect"
+    content = response.get("response", response.get("message", {}).get("content", ""))
+    outcome = grade_text(trial, content)
+    if outcome != "passed":
+        try:
+            if same_value(last_value(content), trial["expected"]):
+                return "misformatted"
+        except (AttributeError, TypeError, ValueError):
+            pass
+    return outcome
+
+
+def grade_text(trial: dict, content: str) -> str:
+    try:
+        actual = final_json(content)
+        # Legacy Flint trials carry no answer_format and use the answer key.
+        if trial.get("answer_format") != "json":
+            actual = actual["answer"]
     except (AttributeError, KeyError, TypeError, ValueError):
         return "malformed"
     return "passed" if same_value(actual, trial["expected"]) else "incorrect"

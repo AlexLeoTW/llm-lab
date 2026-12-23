@@ -4,10 +4,8 @@
 <text x="24" y="52" font-size="12" fill="#666666">All graded trials in the runs the summary uses.</text>
 <rect x="24" y="70" width="12" height="12" rx="3" fill="#0aac23"/>
 <text x="44.0" y="80.0" font-size="12" text-anchor="start" fill="#666666">Passed</text>
-<rect x="100.4" y="70" width="12" height="12" rx="3" fill="#dc3c3d"/>
-<text x="120.4" y="80.0" font-size="12" text-anchor="start" fill="#666666">Wrong answer</text>
-<rect x="215.20000000000002" y="70" width="12" height="12" rx="3" fill="#f18a59"/>
-<text x="235.2" y="80.0" font-size="12" text-anchor="start" fill="#666666">Malformed</text>
+<rect x="100.4" y="70" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="120.4" y="80.0" font-size="12" text-anchor="start" fill="#666666">Right value, wrong format</text>
 <text x="168.0" y="124.0" font-size="12" text-anchor="end" fill="#191919">Q4_K_M</text>
 <path d="M180.0,108.0 H644.0 Q648.0,108.0 648.0,112.0 V126.0 Q648.0,130.0 644.0,130.0 H180.0 Z" fill="#0aac23"/>
 <text x="656.0" y="124.0" font-size="12" text-anchor="start" fill="#191919">8/8</text>
@@ -19,15 +17,15 @@
 <text x="656.0" y="192.0" font-size="12" text-anchor="start" fill="#191919">8/8</text>
 <text x="168.0" y="226.0" font-size="12" text-anchor="end" fill="#191919">Unsloth Q8</text>
 <rect x="180.0" y="210" width="407.5" height="22" fill="#0aac23"/>
-<path d="M589.5,210.0 H644.0 Q648.0,210.0 648.0,214.0 V228.0 Q648.0,232.0 644.0,232.0 H589.5 Z" fill="#dc3c3d"/>
+<path d="M589.5,210.0 H644.0 Q648.0,210.0 648.0,214.0 V228.0 Q648.0,232.0 644.0,232.0 H589.5 Z" fill="#257de0"/>
 <text x="656.0" y="226.0" font-size="12" text-anchor="start" fill="#191919">7/8</text>
 <text x="168.0" y="260.0" font-size="12" text-anchor="end" fill="#191919">Flint 1.0 NVFP4</text>
 <rect x="180.0" y="244" width="407.5" height="22" fill="#0aac23"/>
-<path d="M589.5,244.0 H644.0 Q648.0,244.0 648.0,248.0 V262.0 Q648.0,266.0 644.0,266.0 H589.5 Z" fill="#dc3c3d"/>
+<path d="M589.5,244.0 H644.0 Q648.0,244.0 648.0,248.0 V262.0 Q648.0,266.0 644.0,266.0 H589.5 Z" fill="#257de0"/>
 <text x="656.0" y="260.0" font-size="12" text-anchor="start" fill="#191919">7/8</text>
 <text x="168.0" y="294.0" font-size="12" text-anchor="end" fill="#191919">Flint 1.0 Q4_1</text>
 <rect x="180.0" y="278" width="407.5" height="22" fill="#0aac23"/>
-<path d="M589.5,278.0 H644.0 Q648.0,278.0 648.0,282.0 V296.0 Q648.0,300.0 644.0,300.0 H589.5 Z" fill="#f18a59"/>
+<path d="M589.5,278.0 H644.0 Q648.0,278.0 648.0,282.0 V296.0 Q648.0,300.0 644.0,300.0 H589.5 Z" fill="#257de0"/>
 <text x="656.0" y="294.0" font-size="12" text-anchor="start" fill="#191919">7/8</text>
 <line x1="180" y1="104" x2="180" y2="308" stroke="#c2c2c2"/>
 </svg>

@@ -122,12 +122,12 @@ def block_results(f: dict) -> list[str]:
                      "Prefill t/s", "Decode t/s", "Load s", "Wall s", "VRAM GiB", "GPU"], rows) + [""]
         quality = [q for q in f["quality"] if q["run_id"] == run["run_id"]]
         if quality:
-            rows = [[labels.get(q["alias"], q["alias"]), q["kind"], f"{q['passed']}/{q['planned']}", q["incorrect"],
-                     q["malformed"], q["truncated"], q["request_error"], q["missing"], num(q["median_correct_wall_s"])]
+            rows = [[labels.get(q["alias"], q["alias"]), q["kind"], f"{q['passed']}/{q['planned']}", q["misformatted"],
+                     q["incorrect"], q["malformed"], q["truncated"], q["request_error"], q["missing"], num(q["median_correct_wall_s"])]
                     for q in quality]
             lines += ["**Graded checks**", ""] + table(
-                ["Candidate", "Kind", "Passed", "Wrong", "Malformed", "Truncated", "Errors", "Missing",
-                 "Median correct wall s"], rows, "llrrrrrrr") + [""]
+                ["Candidate", "Kind", "Passed", "Wrong format", "Wrong", "Malformed", "Truncated", "Errors", "Missing",
+                 "Median correct wall s"], rows, "llrrrrrrrr") + [""]
         failures = [x for x in f["failures"] if x["run_id"] == run["run_id"]]
         if failures:
             rows = [[labels.get(x["alias"], x["alias"]), f"`{x['trial']}`", x["outcome"],

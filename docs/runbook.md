@@ -65,6 +65,8 @@ For a remote Ollama, pass `--url http://HOST:11434 --ollama-hostname HOST`. Host
 
 Never edit archived responses. When grading rules change, bump `VERSION` in [lab/grading.py](../lab/grading.py) and regenerate reports. Legacy runs keep the grades they were recorded with.
 
+Only `passed` counts as a pass. `misformatted` is the right value in the wrong format (quoted JSON, extra text or brackets), `incorrect` a wrong value, `malformed` no usable JSON, and `truncated` an answer that hit the output cap.
+
 ## Pinned weights
 
 `lab select` writes `weights = ["sha256:…"]` into the picked candidate's section of `model.toml`: the weight and projector blob digests from the `/api/show` Modelfile that its archived runs recorded. It refuses to pick a candidate whose runs measured more than one build, or none. `lab pin FAMILY [ALIAS…]` writes the same pin for candidates that are already served or still under test.
