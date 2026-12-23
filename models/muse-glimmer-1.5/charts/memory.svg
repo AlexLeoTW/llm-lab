@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="228" viewBox="0 0 720 228" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img">
+<rect x="0.5" y="0.5" width="719" height="227" rx="8" fill="#ffffff" stroke="rgba(11,11,11,0.10)"/>
+<text x="24" y="32" font-size="15" font-weight="600" fill="#191919">Host memory headroom</text>
+<text x="24" y="52" font-size="12" fill="#666666">Lowest available RAM sampled while each model ran. Longer bars leave more room.</text>
+<text x="168.0" y="92.0" font-size="12" text-anchor="end" fill="#191919">Ollama Q4_K (Meta QAD)</text>
+<path d="M180.0,76.0 H530.0 Q534.0,76.0 534.0,80.0 V94.0 Q534.0,98.0 530.0,98.0 H180.0 Z" fill="#257de0"/>
+<text x="542.0" y="92.0" font-size="12" text-anchor="start" fill="#191919">98.3 GiB</text>
+<text x="168.0" y="126.0" font-size="12" text-anchor="end" fill="#191919">Unsloth UD-IQ4_XS</text>
+<path d="M180.0,110.0 H539.3 Q543.3,110.0 543.3,114.0 V128.0 Q543.3,132.0 539.3,132.0 H180.0 Z" fill="#257de0"/>
+<text x="551.3" y="126.0" font-size="12" text-anchor="start" fill="#191919">100.9 GiB</text>
+<text x="168.0" y="160.0" font-size="12" text-anchor="end" fill="#191919">Unsloth UD-Q5_K_M</text>
+<path d="M180.0,144.0 H528.9 Q532.9,144.0 532.9,148.0 V162.0 Q532.9,166.0 528.9,166.0 H180.0 Z" fill="#257de0"/>
+<text x="540.9" y="160.0" font-size="12" text-anchor="start" fill="#191919">98.0 GiB</text>
+<text x="168.0" y="194.0" font-size="12" text-anchor="end" fill="#191919">Unsloth UD-Q6_K_XL</text>
+<path d="M180.0,178.0 H506.6 Q510.6,178.0 510.6,182.0 V196.0 Q510.6,200.0 506.6,200.0 H180.0 Z" fill="#257de0"/>
+<text x="518.6" y="194.0" font-size="12" text-anchor="start" fill="#191919">91.8 GiB</text>
+<line x1="180" y1="72" x2="180" y2="204" stroke="#c2c2c2"/>
+</svg>

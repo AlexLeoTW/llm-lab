@@ -25,6 +25,7 @@ tag = "muse-glimmer-1.5:30b-q4_K"
 label = "Ollama Q4_K (Meta QAD)"
 source = "https://ollama.com/library/muse-glimmer-1.5:30b-q4_K"
 default = true
+weights = ["sha256:ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91", "sha256:7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827"]
 
 [candidates.iq4]
 imports = ["imports/muse-glimmer-1.5/3fd47b689ebdc2e160b537717cae869a85e1811a/UD-IQ4_XS"]
@@ -71,3 +72,8 @@ blocks = [{ cases = "retrieval", contexts = [262144], output = 8192, repeats = 3
 description = "The long retrieval case with 4 draft tokens, three repeats."
 candidates = ["q4", "iq4", "q5", "q6"]
 blocks = [{ cases = "retrieval", contexts = [262144], output = 8192, repeats = 3, options = { draft_num_predict = 4 } }]
+
+[serve.agent]
+tag = "muse-glimmer-1.5:30b-q4_k-agent"
+candidate = "q4"
+use = "Coding agents on Hercules (262,144-token context)"

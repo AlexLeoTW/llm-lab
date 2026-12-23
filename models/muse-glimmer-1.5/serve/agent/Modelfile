@@ -1,0 +1,9 @@
+FROM muse-glimmer-1.5:30b-q4_K
+PARAMETER num_ctx 262144
+PARAMETER num_predict 32768
+PARAMETER temperature 1.0
+PARAMETER top_p 0.95
+PARAMETER top_k 64
+PARAMETER min_p 0.0
+PARAMETER repeat_penalty 1.0
+PARAMETER draft_num_predict 4

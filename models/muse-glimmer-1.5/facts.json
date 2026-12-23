@@ -1,0 +1,1866 @@
+{
+  "family": "muse-glimmer-1.5",
+  "grader_version": 3,
+  "candidate_order": [
+    "q4",
+    "iq4",
+    "q5",
+    "q6"
+  ],
+  "candidates": {
+    "q4": {
+      "label": "Ollama Q4_K (Meta QAD)",
+      "tag": "muse-glimmer-1.5:30b-q4_K",
+      "digests": [
+        "3f2693b5ab12fd2daa553a1ea6f1866cde3c0e3687283c31a637ffdff82e2edf"
+      ],
+      "size_gb": 19.23
+    },
+    "iq4": {
+      "label": "Unsloth UD-IQ4_XS",
+      "tag": "muse-glimmer-1.5:ud-iq4-xs",
+      "digests": [
+        "51939dee52812e7373ad170e865d1e9f59dcfa43374d81931cbb019a56952a9e"
+      ],
+      "size_gb": 17.56
+    },
+    "q5": {
+      "label": "Unsloth UD-Q5_K_M",
+      "tag": "muse-glimmer-1.5:ud-q5-k-m",
+      "digests": [
+        "e39ccbde1088e4c014aa7ac4913337904a91c8db5e242b0d722e136ba5517db7"
+      ],
+      "size_gb": 21.08
+    },
+    "q6": {
+      "label": "Unsloth UD-Q6_K_XL",
+      "tag": "muse-glimmer-1.5:ud-q6-k-xl",
+      "digests": [
+        "e07be5f65b083e2bc9847c0dfea090b26a37447571b6e0d066172c6acd1d6db4"
+      ],
+      "size_gb": 28.13
+    }
+  },
+  "runs": [
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "suite": "quick",
+      "status": "complete",
+      "started_at": "2026-12-22T16:53:42.834904+00:00",
+      "finished_at": "2026-12-22T18:21:24.930687+00:00",
+      "schema": 2,
+      "grader_version_at_run": 3,
+      "commit": "b64902a70a7ccd42d45739a2d36834d957c11588",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.0.0-44-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128799604,
+          "ram_available_kib": 126145268,
+          "swap_total_kib": 8388604,
+          "swap_used_kib": 1161636
+        }
+      },
+      "think": "xhigh",
+      "models": [
+        "q4",
+        "iq4",
+        "q5",
+        "q6"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        32768
+      ],
+      "trials_per_model": 9,
+      "planned": 36,
+      "recorded": 36,
+      "archive": "muse-glimmer-1.5-quick-20261222T165342Z.tar.gz",
+      "sha256": "e5c28ce6cb3d6ac6bd0d263ca187e72552a9e936c522811a6ce0c361b3b81a2c",
+      "checksum_ok": true
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "suite": "draft",
+      "status": "complete",
+      "started_at": "2026-12-22T18:23:37.153347+00:00",
+      "finished_at": "2026-12-22T18:35:35.677217+00:00",
+      "schema": 2,
+      "grader_version_at_run": 3,
+      "commit": "98e12671cb133d0fbd82147948c582012b2075ac",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.0.0-44-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128799604,
+          "ram_available_kib": 126146976,
+          "swap_total_kib": 8388604,
+          "swap_used_kib": 1231988
+        }
+      },
+      "think": "xhigh",
+      "models": [
+        "q4",
+        "iq4",
+        "q5",
+        "q6"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        32768
+      ],
+      "trials_per_model": 9,
+      "planned": 36,
+      "recorded": 36,
+      "archive": "muse-glimmer-1.5-draft-20261222T182337Z.tar.gz",
+      "sha256": "606649a245771c60bfdd01172faef37777dec94a1eaccf417c44ef3045cc18a7",
+      "checksum_ok": true
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-draft-20261222T183713Z",
+      "suite": "long-draft",
+      "status": "complete",
+      "started_at": "2026-12-22T18:37:13.612243+00:00",
+      "finished_at": "2026-12-22T20:23:06.723107+00:00",
+      "schema": 2,
+      "grader_version_at_run": 3,
+      "commit": "a1a19b938ce3b3e1c0583413816796e9918093ee",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.0.0-44-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128799604,
+          "ram_available_kib": 126173924,
+          "swap_total_kib": 8388604,
+          "swap_used_kib": 1237068
+        }
+      },
+      "think": "xhigh",
+      "models": [
+        "q4",
+        "iq4",
+        "q5",
+        "q6"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        262144
+      ],
+      "trials_per_model": 3,
+      "planned": 12,
+      "recorded": 12,
+      "archive": "muse-glimmer-1.5-long-draft-20261222T183713Z.tar.gz",
+      "sha256": "1310a0f97181b489d9201056c14bc8be1f2a302a3976bb62b031d145291d76b1",
+      "checksum_ok": true
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "suite": "full",
+      "status": "complete",
+      "started_at": "2026-12-22T20:25:38.345969+00:00",
+      "finished_at": "2026-12-22T21:34:19.751234+00:00",
+      "schema": 2,
+      "grader_version_at_run": 3,
+      "commit": "8bb134dfc6110b5ea403fef481c884d22a90c500",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.0.0-44-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128799604,
+          "ram_available_kib": 126149160,
+          "swap_total_kib": 8388604,
+          "swap_used_kib": 1237540
+        }
+      },
+      "think": "xhigh",
+      "models": [
+        "q4",
+        "iq4",
+        "q5",
+        "q6"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        32768
+      ],
+      "trials_per_model": 42,
+      "planned": 168,
+      "recorded": 168,
+      "archive": "muse-glimmer-1.5-full-20261222T202538Z.tar.gz",
+      "sha256": "663da37dcfe7d9f4d263faa9198369acd85b6dd9405904b707871b08eb2cfb5b",
+      "checksum_ok": true
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-20261222T213554Z",
+      "suite": "long",
+      "status": "complete",
+      "started_at": "2026-12-22T21:35:54.433246+00:00",
+      "finished_at": "2026-12-22T23:56:22.199569+00:00",
+      "schema": 2,
+      "grader_version_at_run": 3,
+      "commit": "a5783e5681e293d8673c0a46ba4e4f440e058cac",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.0.0-44-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128799604,
+          "ram_available_kib": 126183108,
+          "swap_total_kib": 8388604,
+          "swap_used_kib": 1245936
+        }
+      },
+      "think": "xhigh",
+      "models": [
+        "q4",
+        "iq4",
+        "q5",
+        "q6"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        262144
+      ],
+      "trials_per_model": 3,
+      "planned": 12,
+      "recorded": 12,
+      "archive": "muse-glimmer-1.5-long-20261222T213554Z.tar.gz",
+      "sha256": "07107513db1fca5cf760780a20170bb210867347af0888ca92f51b9d71f26479",
+      "checksum_ok": true
+    }
+  ],
+  "summary": {
+    "speed_rows": [
+      [
+        "muse-glimmer-1.5-full-20261222T202538Z",
+        "scored",
+        "q4",
+        32768
+      ],
+      [
+        "muse-glimmer-1.5-full-20261222T202538Z",
+        "scored",
+        "iq4",
+        32768
+      ],
+      [
+        "muse-glimmer-1.5-full-20261222T202538Z",
+        "scored",
+        "q5",
+        32768
+      ],
+      [
+        "muse-glimmer-1.5-full-20261222T202538Z",
+        "scored",
+        "q6",
+        32768
+      ],
+      [
+        "muse-glimmer-1.5-long-20261222T213554Z",
+        "scored",
+        "q4",
+        262144
+      ],
+      [
+        "muse-glimmer-1.5-long-20261222T213554Z",
+        "scored",
+        "iq4",
+        262144
+      ],
+      [
+        "muse-glimmer-1.5-long-20261222T213554Z",
+        "scored",
+        "q5",
+        262144
+      ],
+      [
+        "muse-glimmer-1.5-long-20261222T213554Z",
+        "scored",
+        "q6",
+        262144
+      ]
+    ],
+    "contexts": [
+      32768,
+      262144
+    ],
+    "reference_context": 262144,
+    "by_context": {
+      "32768": {
+        "decode_tps": {
+          "best": "q4",
+          "values": {
+            "q4": 33.77,
+            "iq4": 33.42,
+            "q5": 28.92,
+            "q6": 21.95
+          },
+          "delta_pct_vs_best": {
+            "q4": 0.0,
+            "iq4": -1.0,
+            "q5": -14.4,
+            "q6": -35.0
+          }
+        },
+        "prefill_tps": {
+          "best": "q4",
+          "values": {
+            "q4": 249.16,
+            "iq4": 241.51,
+            "q5": 230.07,
+            "q6": 210.4
+          },
+          "delta_pct_vs_best": {
+            "q4": 0.0,
+            "iq4": -3.1,
+            "q5": -7.7,
+            "q6": -15.6
+          }
+        },
+        "wall_s": {
+          "best": "q4",
+          "values": {
+            "q4": 11.05,
+            "iq4": 12.63,
+            "q5": 13.09,
+            "q6": 18.94
+          },
+          "delta_pct_vs_best": {
+            "q4": 0.0,
+            "iq4": 14.3,
+            "q5": 18.5,
+            "q6": 71.4
+          }
+        }
+      },
+      "262144": {
+        "decode_tps": {
+          "best": "q4",
+          "values": {
+            "q4": 11.81,
+            "iq4": 11.65,
+            "q5": 10.03,
+            "q6": 7.4
+          },
+          "delta_pct_vs_best": {
+            "q4": 0.0,
+            "iq4": -1.4,
+            "q5": -15.1,
+            "q6": -37.3
+          }
+        },
+        "prefill_tps": {
+          "best": "iq4",
+          "values": {
+            "q4": 8.3,
+            "iq4": 20.44,
+            "q5": 19.01,
+            "q6": 14.58
+          },
+          "delta_pct_vs_best": {
+            "q4": -59.4,
+            "iq4": 0.0,
+            "q5": -7.0,
+            "q6": -28.7
+          }
+        },
+        "wall_s": {
+          "best": "q6",
+          "values": {
+            "q4": 701.68,
+            "iq4": 707.79,
+            "q5": 819.73,
+            "q6": 289.4
+          },
+          "delta_pct_vs_best": {
+            "q4": 142.5,
+            "iq4": 144.6,
+            "q5": 183.3,
+            "q6": 0.0
+          }
+        }
+      }
+    },
+    "quality_totals": {
+      "q4": {
+        "passed": 62,
+        "planned": 66,
+        "pass_pct": 93.9
+      },
+      "iq4": {
+        "passed": 61,
+        "planned": 66,
+        "pass_pct": 92.4
+      },
+      "q5": {
+        "passed": 62,
+        "planned": 66,
+        "pass_pct": 93.9
+      },
+      "q6": {
+        "passed": 62,
+        "planned": 66,
+        "pass_pct": 93.9
+      }
+    },
+    "min_ram_available_gib": {
+      "q4": 98.34,
+      "iq4": 100.91,
+      "q5": 98.04,
+      "q6": 91.83
+    },
+    "pareto_front": [
+      "q4"
+    ],
+    "speed_source": "scored",
+    "runs": [
+      "muse-glimmer-1.5-quick-20261222T165342Z",
+      "muse-glimmer-1.5-draft-20261222T182337Z",
+      "muse-glimmer-1.5-long-draft-20261222T183713Z",
+      "muse-glimmer-1.5-full-20261222T202538Z",
+      "muse-glimmer-1.5-long-20261222T213554Z"
+    ]
+  },
+  "speed": [
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q4",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 9,
+      "responses": 9,
+      "input_tokens": 216,
+      "output_tokens": 381,
+      "prefill_tps": 271.91,
+      "decode_tps": 13.93,
+      "load_s": 0.0,
+      "wall_s": 28.19,
+      "allocated_context": 32768,
+      "gpu_pct": 100.0,
+      "vram_gib": 14.59
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "iq4",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 9,
+      "responses": 9,
+      "input_tokens": 216,
+      "output_tokens": 443,
+      "prefill_tps": 263.81,
+      "decode_tps": 13.76,
+      "load_s": 0.0,
+      "wall_s": 32.99,
+      "allocated_context": 32768,
+      "gpu_pct": 100.0,
+      "vram_gib": 14.37
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q5",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 9,
+      "responses": 9,
+      "input_tokens": 216,
+      "output_tokens": 341,
+      "prefill_tps": 255.69,
+      "decode_tps": 11.61,
+      "load_s": 0.0,
+      "wall_s": 31.12,
+      "allocated_context": 32768,
+      "gpu_pct": 100.0,
+      "vram_gib": 17.28
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q6",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 9,
+      "responses": 9,
+      "input_tokens": 216,
+      "output_tokens": 489,
+      "prefill_tps": 232.26,
+      "decode_tps": 8.23,
+      "load_s": 0.0,
+      "wall_s": 60.38,
+      "allocated_context": 32768,
+      "gpu_pct": 100.0,
+      "vram_gib": 23.54
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q4",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 9,
+      "responses": 9,
+      "input_tokens": 216,
+      "output_tokens": 403,
+      "prefill_tps": 259.51,
+      "decode_tps": 30.94,
+      "load_s": 0.0,
+      "wall_s": 15.97,
+      "allocated_context": 32768,
+      "gpu_pct": 100.0,
+      "vram_gib": 3.01
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "iq4",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 9,
+      "responses": 9,
+      "input_tokens": 216,
+      "output_tokens": 519,
+      "prefill_tps": 250.91,
+      "decode_tps": 32.12,
+      "load_s": 0.0,
+      "wall_s": 15.57,
+      "allocated_context": 32768,
+      "gpu_pct": 100.0,
+      "vram_gib": 2.75
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q5",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 9,
+      "responses": 9,
+      "input_tokens": 216,
+      "output_tokens": 410,
+      "prefill_tps": 246.16,
+      "decode_tps": 28.91,
+      "load_s": 0.0,
+      "wall_s": 16.19,
+      "allocated_context": 32768,
+      "gpu_pct": 100.0,
+      "vram_gib": 2.75
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q6",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 9,
+      "responses": 9,
+      "input_tokens": 216,
+      "output_tokens": 440,
+      "prefill_tps": 222.69,
+      "decode_tps": 21.36,
+      "load_s": 0.0,
+      "wall_s": 21.57,
+      "allocated_context": 32768,
+      "gpu_pct": 100.0,
+      "vram_gib": 2.75
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-draft-20261222T183713Z",
+      "alias": "q4",
+      "kind": "scored",
+      "context": 262144,
+      "planned": 3,
+      "responses": 3,
+      "input_tokens": 228294,
+      "output_tokens": 626,
+      "prefill_tps": 13.06,
+      "decode_tps": 19.27,
+      "load_s": 0.02,
+      "wall_s": 279.99,
+      "allocated_context": 262144,
+      "gpu_pct": 100.0,
+      "vram_gib": 3.11
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-draft-20261222T183713Z",
+      "alias": "iq4",
+      "kind": "scored",
+      "context": 262144,
+      "planned": 3,
+      "responses": 3,
+      "input_tokens": 228294,
+      "output_tokens": 766,
+      "prefill_tps": 17.18,
+      "decode_tps": 17.8,
+      "load_s": 0.02,
+      "wall_s": 44.28,
+      "allocated_context": 262144,
+      "gpu_pct": 100.0,
+      "vram_gib": 2.32
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-draft-20261222T183713Z",
+      "alias": "q5",
+      "kind": "scored",
+      "context": 262144,
+      "planned": 3,
+      "responses": 3,
+      "input_tokens": 228294,
+      "output_tokens": 1035,
+      "prefill_tps": 15.94,
+      "decode_tps": 16.32,
+      "load_s": 0.02,
+      "wall_s": 69.4,
+      "allocated_context": 262144,
+      "gpu_pct": 100.0,
+      "vram_gib": 2.32
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-draft-20261222T183713Z",
+      "alias": "q6",
+      "kind": "scored",
+      "context": 262144,
+      "planned": 3,
+      "responses": 3,
+      "input_tokens": 228294,
+      "output_tokens": 8192,
+      "prefill_tps": 12.75,
+      "decode_tps": 21.41,
+      "load_s": 0.02,
+      "wall_s": 384.06,
+      "allocated_context": 262144,
+      "gpu_pct": 100.0,
+      "vram_gib": 2.32
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q4",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 42,
+      "responses": 42,
+      "input_tokens": 212.0,
+      "output_tokens": 353.0,
+      "prefill_tps": 249.16,
+      "decode_tps": 33.77,
+      "load_s": 0.0,
+      "wall_s": 11.05,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 3.01
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "iq4",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 42,
+      "responses": 42,
+      "input_tokens": 212.0,
+      "output_tokens": 390.0,
+      "prefill_tps": 241.51,
+      "decode_tps": 33.42,
+      "load_s": 0.0,
+      "wall_s": 12.63,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 2.75
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q5",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 42,
+      "responses": 42,
+      "input_tokens": 212.0,
+      "output_tokens": 358.0,
+      "prefill_tps": 230.07,
+      "decode_tps": 28.92,
+      "load_s": 0.0,
+      "wall_s": 13.09,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 2.75
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q6",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 42,
+      "responses": 42,
+      "input_tokens": 212.0,
+      "output_tokens": 392.0,
+      "prefill_tps": 210.4,
+      "decode_tps": 21.95,
+      "load_s": 0.0,
+      "wall_s": 18.94,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 2.75
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-20261222T213554Z",
+      "alias": "q4",
+      "kind": "scored",
+      "context": 262144,
+      "planned": 3,
+      "responses": 3,
+      "input_tokens": 228294,
+      "output_tokens": 297,
+      "prefill_tps": 8.3,
+      "decode_tps": 11.81,
+      "load_s": 0.01,
+      "wall_s": 701.68,
+      "allocated_context": 262144,
+      "gpu_pct": 100.0,
+      "vram_gib": 14.61
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-20261222T213554Z",
+      "alias": "iq4",
+      "kind": "scored",
+      "context": 262144,
+      "planned": 3,
+      "responses": 3,
+      "input_tokens": 228294,
+      "output_tokens": 560,
+      "prefill_tps": 20.44,
+      "decode_tps": 11.65,
+      "load_s": 0.02,
+      "wall_s": 707.79,
+      "allocated_context": 262144,
+      "gpu_pct": 100.0,
+      "vram_gib": 14.39
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-20261222T213554Z",
+      "alias": "q5",
+      "kind": "scored",
+      "context": 262144,
+      "planned": 3,
+      "responses": 3,
+      "input_tokens": 228294,
+      "output_tokens": 729,
+      "prefill_tps": 19.01,
+      "decode_tps": 10.03,
+      "load_s": 0.02,
+      "wall_s": 819.73,
+      "allocated_context": 262144,
+      "gpu_pct": 100.0,
+      "vram_gib": 17.3
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-20261222T213554Z",
+      "alias": "q6",
+      "kind": "scored",
+      "context": 262144,
+      "planned": 3,
+      "responses": 3,
+      "input_tokens": 228294,
+      "output_tokens": 2132,
+      "prefill_tps": 14.58,
+      "decode_tps": 7.4,
+      "load_s": 0.02,
+      "wall_s": 289.4,
+      "allocated_context": 262144,
+      "gpu_pct": 100.0,
+      "vram_gib": 23.56
+    }
+  ],
+  "quality": [
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q4",
+      "kind": "coding",
+      "planned": 5,
+      "passed": 5,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 26.36
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q4",
+      "kind": "reasoning",
+      "planned": 2,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 36.9
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q4",
+      "kind": "tool",
+      "planned": 1,
+      "passed": 1,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 12.04
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q4",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 1,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": null
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "iq4",
+      "kind": "coding",
+      "planned": 5,
+      "passed": 5,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 30.93
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "iq4",
+      "kind": "reasoning",
+      "planned": 2,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 48.02
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "iq4",
+      "kind": "tool",
+      "planned": 1,
+      "passed": 1,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 21.93
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "iq4",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 1,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": null
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q5",
+      "kind": "coding",
+      "planned": 5,
+      "passed": 5,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 29.39
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q5",
+      "kind": "reasoning",
+      "planned": 2,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 39.76
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q5",
+      "kind": "tool",
+      "planned": 1,
+      "passed": 1,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 31.12
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q5",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 1,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": null
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q6",
+      "kind": "coding",
+      "planned": 5,
+      "passed": 5,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 59.81
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q6",
+      "kind": "reasoning",
+      "planned": 2,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 73.38
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q6",
+      "kind": "tool",
+      "planned": 1,
+      "passed": 1,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 26.85
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q6",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 109.4
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q4",
+      "kind": "coding",
+      "planned": 5,
+      "passed": 5,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 15.97
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q4",
+      "kind": "reasoning",
+      "planned": 2,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 15.81
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q4",
+      "kind": "tool",
+      "planned": 1,
+      "passed": 1,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 10.07
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q4",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 39.4
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "iq4",
+      "kind": "coding",
+      "planned": 5,
+      "passed": 5,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 13.45
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "iq4",
+      "kind": "reasoning",
+      "planned": 2,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 22.39
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "iq4",
+      "kind": "tool",
+      "planned": 1,
+      "passed": 1,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 15.57
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "iq4",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 30.9
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q5",
+      "kind": "coding",
+      "planned": 5,
+      "passed": 5,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 16.19
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q5",
+      "kind": "reasoning",
+      "planned": 2,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 13.32
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q5",
+      "kind": "tool",
+      "planned": 1,
+      "passed": 1,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 5.61
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q5",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 32.06
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q6",
+      "kind": "coding",
+      "planned": 5,
+      "passed": 4,
+      "incorrect": 1,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 21.81
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q6",
+      "kind": "reasoning",
+      "planned": 2,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 26.17
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q6",
+      "kind": "tool",
+      "planned": 1,
+      "passed": 1,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 12.23
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q6",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 47.34
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-draft-20261222T183713Z",
+      "alias": "q4",
+      "kind": "retrieval",
+      "planned": 3,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 1,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 563.47
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-draft-20261222T183713Z",
+      "alias": "iq4",
+      "kind": "retrieval",
+      "planned": 3,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 1,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 40.59
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-draft-20261222T183713Z",
+      "alias": "q5",
+      "kind": "retrieval",
+      "planned": 3,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 1,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 56.9
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-draft-20261222T183713Z",
+      "alias": "q6",
+      "kind": "retrieval",
+      "planned": 3,
+      "passed": 1,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 2,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 29.8
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q4",
+      "kind": "coding",
+      "planned": 27,
+      "passed": 27,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 11.23
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q4",
+      "kind": "reasoning",
+      "planned": 9,
+      "passed": 9,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 10.02
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q4",
+      "kind": "tool",
+      "planned": 3,
+      "passed": 3,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 7.17
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q4",
+      "kind": "retrieval",
+      "planned": 3,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 1,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 37.38
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "iq4",
+      "kind": "coding",
+      "planned": 27,
+      "passed": 27,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 12.51
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "iq4",
+      "kind": "reasoning",
+      "planned": 9,
+      "passed": 9,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 12.74
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "iq4",
+      "kind": "tool",
+      "planned": 3,
+      "passed": 3,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 8.63
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "iq4",
+      "kind": "retrieval",
+      "planned": 3,
+      "passed": 1,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 2,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 39.02
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q5",
+      "kind": "coding",
+      "planned": 27,
+      "passed": 27,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 12.67
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q5",
+      "kind": "reasoning",
+      "planned": 9,
+      "passed": 9,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 13.44
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q5",
+      "kind": "tool",
+      "planned": 3,
+      "passed": 3,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 4.66
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q5",
+      "kind": "retrieval",
+      "planned": 3,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 1,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 32.04
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q6",
+      "kind": "coding",
+      "planned": 27,
+      "passed": 27,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 19.51
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q6",
+      "kind": "reasoning",
+      "planned": 9,
+      "passed": 9,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 15.07
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q6",
+      "kind": "tool",
+      "planned": 3,
+      "passed": 3,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 10.36
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q6",
+      "kind": "retrieval",
+      "planned": 3,
+      "passed": 3,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 41.93
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-20261222T213554Z",
+      "alias": "q4",
+      "kind": "retrieval",
+      "planned": 3,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 1,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 560.04
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-20261222T213554Z",
+      "alias": "iq4",
+      "kind": "retrieval",
+      "planned": 3,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 1,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 592.73
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-20261222T213554Z",
+      "alias": "q5",
+      "kind": "retrieval",
+      "planned": 3,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 1,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 605.82
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-20261222T213554Z",
+      "alias": "q6",
+      "kind": "retrieval",
+      "planned": 3,
+      "passed": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 1,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 228.29
+    }
+  ],
+  "failures": [
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q4",
+      "trial": "record-retrieval-32768-r1",
+      "kind": "retrieval",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "iq4",
+      "trial": "record-retrieval-32768-r1",
+      "kind": "retrieval",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q5",
+      "trial": "record-retrieval-32768-r1",
+      "kind": "retrieval",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q6",
+      "trial": "javascript-sort-32768-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[3,1,2]"
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-draft-20261222T183713Z",
+      "alias": "q4",
+      "trial": "record-retrieval-262144-r2",
+      "kind": "retrieval",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-draft-20261222T183713Z",
+      "alias": "iq4",
+      "trial": "record-retrieval-262144-r1",
+      "kind": "retrieval",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-draft-20261222T183713Z",
+      "alias": "q5",
+      "trial": "record-retrieval-262144-r1",
+      "kind": "retrieval",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-draft-20261222T183713Z",
+      "alias": "q6",
+      "trial": "record-retrieval-262144-r1",
+      "kind": "retrieval",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-draft-20261222T183713Z",
+      "alias": "q6",
+      "trial": "record-retrieval-262144-r2",
+      "kind": "retrieval",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q4",
+      "trial": "record-retrieval-32768-r2",
+      "kind": "retrieval",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "iq4",
+      "trial": "record-retrieval-32768-r1",
+      "kind": "retrieval",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "iq4",
+      "trial": "record-retrieval-32768-r2",
+      "kind": "retrieval",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q5",
+      "trial": "record-retrieval-32768-r3",
+      "kind": "retrieval",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-20261222T213554Z",
+      "alias": "q4",
+      "trial": "record-retrieval-262144-r3",
+      "kind": "retrieval",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-20261222T213554Z",
+      "alias": "iq4",
+      "trial": "record-retrieval-262144-r2",
+      "kind": "retrieval",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-20261222T213554Z",
+      "alias": "q5",
+      "trial": "record-retrieval-262144-r2",
+      "kind": "retrieval",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-20261222T213554Z",
+      "alias": "q6",
+      "trial": "record-retrieval-262144-r1",
+      "kind": "retrieval",
+      "outcome": "truncated",
+      "excerpt": ""
+    }
+  ],
+  "memory": [
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q4",
+      "min_ram_available_gib": 103.38,
+      "peak_swap_used_gib": 1.2,
+      "baseline_ram_available_gib": 120.38
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "iq4",
+      "min_ram_available_gib": 105.21,
+      "peak_swap_used_gib": 1.19,
+      "baseline_ram_available_gib": 120.34
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q5",
+      "min_ram_available_gib": 102.31,
+      "peak_swap_used_gib": 1.19,
+      "baseline_ram_available_gib": 120.33
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q6",
+      "min_ram_available_gib": 95.92,
+      "peak_swap_used_gib": 1.19,
+      "baseline_ram_available_gib": 120.33
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q4",
+      "min_ram_available_gib": 100.63,
+      "peak_swap_used_gib": 1.17,
+      "baseline_ram_available_gib": 120.35
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "iq4",
+      "min_ram_available_gib": 102.38,
+      "peak_swap_used_gib": 1.17,
+      "baseline_ram_available_gib": 120.33
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q5",
+      "min_ram_available_gib": 99.52,
+      "peak_swap_used_gib": 1.18,
+      "baseline_ram_available_gib": 120.3
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q6",
+      "min_ram_available_gib": 93.22,
+      "peak_swap_used_gib": 1.18,
+      "baseline_ram_available_gib": 120.33
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-draft-20261222T183713Z",
+      "alias": "q4",
+      "min_ram_available_gib": 98.34,
+      "peak_swap_used_gib": 1.18,
+      "baseline_ram_available_gib": 120.38
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-draft-20261222T183713Z",
+      "alias": "iq4",
+      "min_ram_available_gib": 101.08,
+      "peak_swap_used_gib": 1.18,
+      "baseline_ram_available_gib": 120.29
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-draft-20261222T183713Z",
+      "alias": "q5",
+      "min_ram_available_gib": 98.04,
+      "peak_swap_used_gib": 1.18,
+      "baseline_ram_available_gib": 120.29
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-draft-20261222T183713Z",
+      "alias": "q6",
+      "min_ram_available_gib": 91.83,
+      "peak_swap_used_gib": 1.18,
+      "baseline_ram_available_gib": 120.31
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q4",
+      "min_ram_available_gib": 99.46,
+      "peak_swap_used_gib": 1.18,
+      "baseline_ram_available_gib": 120.34
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "iq4",
+      "min_ram_available_gib": 100.91,
+      "peak_swap_used_gib": 1.18,
+      "baseline_ram_available_gib": 120.32
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q5",
+      "min_ram_available_gib": 98.55,
+      "peak_swap_used_gib": 1.18,
+      "baseline_ram_available_gib": 120.31
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q6",
+      "min_ram_available_gib": 92.51,
+      "peak_swap_used_gib": 1.19,
+      "baseline_ram_available_gib": 120.3
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-20261222T213554Z",
+      "alias": "q4",
+      "min_ram_available_gib": 101.6,
+      "peak_swap_used_gib": 1.19,
+      "baseline_ram_available_gib": 120.32
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-20261222T213554Z",
+      "alias": "iq4",
+      "min_ram_available_gib": 103.28,
+      "peak_swap_used_gib": 1.19,
+      "baseline_ram_available_gib": 120.33
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-20261222T213554Z",
+      "alias": "q5",
+      "min_ram_available_gib": 100.14,
+      "peak_swap_used_gib": 1.19,
+      "baseline_ram_available_gib": 120.32
+    },
+    {
+      "run_id": "muse-glimmer-1.5-long-20261222T213554Z",
+      "alias": "q6",
+      "min_ram_available_gib": 93.98,
+      "peak_swap_used_gib": 1.19,
+      "baseline_ram_available_gib": 120.3
+    }
+  ],
+  "gaps": []
+}
