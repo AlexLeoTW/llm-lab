@@ -421,6 +421,58 @@
       "archive": "muse-glimmer-1.5-hard-calibration-20261223T055750Z.tar.gz",
       "sha256": "6b479365b4b98c1c83aa8f19549a0fb4f1b41aef04f08f6c74a5f70efda0fd11",
       "checksum_ok": true
+    },
+    {
+      "run_id": "muse-glimmer-1.5-hard-long-20261223T090721Z",
+      "suite": "hard-long",
+      "status": "complete",
+      "started_at": "2026-12-23T09:07:21.730746+00:00",
+      "finished_at": "2026-12-23T11:50:45.790442+00:00",
+      "schema": 2,
+      "grader_version_at_run": 4,
+      "commit": "647d841bff2e344d8b8801b014bfb34bc512b9fe",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.0.0-44-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128799604,
+          "ram_available_kib": 125675344,
+          "swap_total_kib": 8388604,
+          "swap_used_kib": 1235432
+        }
+      },
+      "think": "xhigh",
+      "models": [
+        "iq4"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        65536
+      ],
+      "trials_per_model": 30,
+      "planned": 30,
+      "recorded": 30,
+      "archive": "muse-glimmer-1.5-hard-long-20261223T090721Z.tar.gz",
+      "sha256": "b3286578ca2e83fa9bb0f958e343586f4cded6b5c12ebc94c3081ea1ccc74792",
+      "checksum_ok": true
     }
   ],
   "summary": {
@@ -1006,6 +1058,23 @@
       "allocated_context": 32768.0,
       "gpu_pct": 100.0,
       "vram_gib": 2.75
+    },
+    {
+      "run_id": "muse-glimmer-1.5-hard-long-20261223T090721Z",
+      "alias": "iq4",
+      "kind": "scored",
+      "context": 65536,
+      "planned": 30,
+      "responses": 30,
+      "input_tokens": 1056.0,
+      "output_tokens": 9852.0,
+      "prefill_tps": 321.93,
+      "decode_tps": 38.08,
+      "load_s": 0.0,
+      "wall_s": 262.31,
+      "allocated_context": 65536.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 4.61
     }
   ],
   "quality": [
@@ -1834,6 +1903,20 @@
       "request_error": 0,
       "missing": 0,
       "median_correct_wall_s": 54.86
+    },
+    {
+      "run_id": "muse-glimmer-1.5-hard-long-20261223T090721Z",
+      "alias": "iq4",
+      "kind": "coding",
+      "planned": 30,
+      "passed": 28,
+      "misformatted": 0,
+      "incorrect": 1,
+      "malformed": 0,
+      "truncated": 1,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 254.27
     }
   ],
   "comparisons": [
@@ -2144,6 +2227,22 @@
       "kind": "retrieval",
       "outcome": "truncated",
       "excerpt": ""
+    },
+    {
+      "run_id": "muse-glimmer-1.5-hard-long-20261223T090721Z",
+      "alias": "iq4",
+      "trial": "schedule-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[17,66,68,35,29,91,59,9,8,72,50,78,19,30,29,13,58,10,75,39,77,82,63,45,87,32,39,76,39,23,61,46,68,70,54,65,60,86,7,53,39,33,90,15,17,68,24,65,47,12,54,37,79,81,"
+    },
+    {
+      "run_id": "muse-glimmer-1.5-hard-long-20261223T090721Z",
+      "alias": "iq4",
+      "trial": "edits-l6-02-65536-r1",
+      "kind": "coding",
+      "outcome": "truncated",
+      "excerpt": ""
     }
   ],
   "memory": [
@@ -2307,6 +2406,13 @@
       "min_ram_available_gib": 99.54,
       "peak_swap_used_gib": 1.18,
       "baseline_ram_available_gib": 120.27
+    },
+    {
+      "run_id": "muse-glimmer-1.5-hard-long-20261223T090721Z",
+      "alias": "iq4",
+      "min_ram_available_gib": 92.4,
+      "peak_swap_used_gib": 1.18,
+      "baseline_ram_available_gib": 119.86
     }
   ],
   "gaps": []
