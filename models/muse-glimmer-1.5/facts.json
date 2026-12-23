@@ -316,6 +316,58 @@
       "archive": "muse-glimmer-1.5-long-20261222T213554Z.tar.gz",
       "sha256": "07107513db1fca5cf760780a20170bb210867347af0888ca92f51b9d71f26479",
       "checksum_ok": true
+    },
+    {
+      "run_id": "muse-glimmer-1.5-vision-20261223T025622Z",
+      "suite": "vision",
+      "status": "complete",
+      "started_at": "2026-12-23T02:56:22.030714+00:00",
+      "finished_at": "2026-12-23T03:00:10.888639+00:00",
+      "schema": 2,
+      "grader_version_at_run": 3,
+      "commit": "73ecb83cb23a90945f1cad688322340c3106e215",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.0.0-44-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128799604,
+          "ram_available_kib": 126219004,
+          "swap_total_kib": 8388604,
+          "swap_used_kib": 1238940
+        }
+      },
+      "think": "xhigh",
+      "models": [
+        "q4"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        32768
+      ],
+      "trials_per_model": 18,
+      "planned": 18,
+      "recorded": 18,
+      "archive": "muse-glimmer-1.5-vision-20261223T025622Z.tar.gz",
+      "sha256": "eb7dcb68ff44abb03ee33c78a02c5ea8b60927b1d9324283bb7bf9d63ad1efec",
+      "checksum_ok": true
     }
   ],
   "summary": {
@@ -850,6 +902,23 @@
       "allocated_context": 262144,
       "gpu_pct": 100.0,
       "vram_gib": 23.56
+    },
+    {
+      "run_id": "muse-glimmer-1.5-vision-20261223T025622Z",
+      "alias": "q4",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 18,
+      "responses": 18,
+      "input_tokens": 948.0,
+      "output_tokens": 350.0,
+      "prefill_tps": 30.69,
+      "decode_tps": 34.65,
+      "load_s": 0.0,
+      "wall_s": 11.6,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 3.01
     }
   ],
   "quality": [
@@ -1580,6 +1649,19 @@
       "request_error": 0,
       "missing": 0,
       "median_correct_wall_s": 228.29
+    },
+    {
+      "run_id": "muse-glimmer-1.5-vision-20261223T025622Z",
+      "alias": "q4",
+      "kind": "vision",
+      "planned": 18,
+      "passed": 18,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 11.6
     }
   ],
   "failures": [
@@ -1860,6 +1942,13 @@
       "min_ram_available_gib": 93.98,
       "peak_swap_used_gib": 1.19,
       "baseline_ram_available_gib": 120.3
+    },
+    {
+      "run_id": "muse-glimmer-1.5-vision-20261223T025622Z",
+      "alias": "q4",
+      "min_ram_available_gib": 99.97,
+      "peak_swap_used_gib": 1.18,
+      "baseline_ram_available_gib": 120.34
     }
   ],
   "gaps": []
