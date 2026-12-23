@@ -380,6 +380,7 @@ Suites as defined in [model.toml](model.toml):
 - `long`: Finalists: one retrieval case filling a 256K allocation, three repeats, no drafting. retrieval at 256K, 8,192 output tokens, ×3.
 - `long-draft`: The long retrieval case with 4 draft tokens, three repeats. retrieval at 256K, 8,192 output tokens, ×3.
 - `vision`: Six image cases at 32K, three repeats, 4 draft tokens as in the agent tag. vision at 32K, 16,384 output tokens, ×3.
+- `hard-calibration`: Difficulty check before ranking quants: 30 generated coding tasks on the largest and smallest builds, 4 draft tokens. coding-hard at 32K, 16,384 output tokens, ×1.
 
 Sampling: `temperature=1.0`, `top_p=0.95`, `top_k=64`, `min_p=0.0`, `repeat_penalty=1.0`, `draft_num_predict=0`. Throughput trials unload the model, warm it up at the target context, then time a fresh request; prefill rates exclude cached prompt tokens. Graded trials check the final JSON value or the structured tool call (grader v4).
 <!-- /lab:generated environment -->

@@ -78,7 +78,13 @@ description = "Six image cases at 32K, three repeats, 4 draft tokens as in the a
 candidates = ["q4"]
 blocks = [{ cases = "vision", contexts = [32768], output = 16384, repeats = 3, options = { draft_num_predict = 4 } }]
 
+[suites.hard-calibration]
+description = "Difficulty check before ranking quants: 30 generated coding tasks on the largest and smallest builds, 4 draft tokens."
+candidates = ["q6", "iq4"]
+blocks = [{ cases = "coding-hard", contexts = [32768], output = 16384, options = { draft_num_predict = 4 }, params = { count = 2, levels = [1, 2, 3] } }]
+
 # The vision run is left out: only Q4 takes images, and its 32K speeds would replace the full run's.
+# Leave hard-calibration runs out too: they cover two builds.
 [report]
 summary_runs = ["muse-glimmer-1.5-quick-20261222T165342Z", "muse-glimmer-1.5-draft-20261222T182337Z", "muse-glimmer-1.5-long-draft-20261222T183713Z", "muse-glimmer-1.5-full-20261222T202538Z", "muse-glimmer-1.5-long-20261222T213554Z"]
 
