@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from lab import cli, preflight
+from lab import cli, facts, model, preflight, runs
 from lab.paths import ROOT
 
 Q8 = "flint-1.1:unsloth-q8_0"
@@ -107,3 +107,32 @@ def test_bench_writes_a_complete_run(ready, capsys, tmp_path):
 def test_bench_does_not_start_when_preflight_fails(ready, capsys, tmp_path):
     code, _, _ = run(capsys, "bench", "flint-1.1", "screen", "--allow-dirty", "--out", str(tmp_path / "x"))
     assert code == 1 and not (tmp_path / "x").exists()
+
+
+def test_bench_runs_agent_trials_end_to_end(ready, capsys, tmp_path):
+    """One search, then an answer: every trial should hold two turns and be graded from the saved run."""
+    tag = "muse-glimmer-1.5:ud-iq4-xs"
+    ready.add(tag, capabilities=("completion", "tools", "thinking"), renderer="glimmer-1.5", parser="glimmer",
+              thinking={"values": ["xhigh"]})
+
+    def agent(endpoint, payload):
+        if (payload.get("tools") or [{}])[0].get("function", {}).get("name") != "list_files":
+            return smart_reply(endpoint, payload)
+        if payload["messages"][-1]["role"] == "tool":
+            return {"message": {"role": "assistant", "content": "DONE"}}
+        return {"message": {"role": "assistant", "content": "", "thinking": "look first",
+                            "tool_calls": [{"function": {"name": "search", "arguments": {"text": "a"}}}]}}
+
+    ready.reply = agent
+    out_dir = tmp_path / "run"
+    code, out, err = run(capsys, "bench", "muse-glimmer-1.5", "agent-calibration", "--allow-dirty", "--json", "--out", str(out_dir))
+    assert code == 0, out + err
+    saved = runs.read_directory(out_dir)
+    records = saved.models["iq4"].records
+    assert len(records) == 18 and all(len(r["turns"]) == 1 for r in records.values())
+    second = [p for e, p in ready.requests if e == "chat" and p["messages"][-1]["role"] == "tool"][0]
+    assert second["messages"][1]["thinking"] == "look first" and "matches not shown" in second["messages"][2]["content"]
+    facts_ = facts.compute(model.load("muse-glimmer-1.5"), [saved])
+    row = next(q for q in facts_["quality"] if q["kind"] == "agent")
+    assert row["planned"] == 18 and row["passed"] == 0 and row["incorrect"] + row["malformed"] == 18
+    assert facts_["speed"][0]["output_tokens"] == 100  # two turns of 50
