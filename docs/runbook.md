@@ -39,7 +39,7 @@ Suites pick case sets from the shared library in [lab/cases](../lab/cases): `thr
 
 The chat sets saturate on current models, so use them to catch broken builds, not to rank quants. `coding-hard` generates tasks with computed answers: `params = { count = 2, levels = [1, 2, 3] }` gives 30, two per template and level. All six levels are close to saturated on Muse Glimmer 1.5; levels 4 to 6 are the same tasks at greater length, and need at least 32K output tokens in a 64K context. Raise `count` for more distinct tasks (earlier ones stay the same), and drop levels the best quant always passes or always fails. `repeats` asks the same tasks again.
 
-`agent-tasks` generates multi-turn work on a small in-memory project, with tools to list, read, search, and edit files: rename a function among lookalikes, propagate a configuration change, and trace a failed request through logs. It takes the same `count` and `levels` (1 to 3) and gives 18 tasks by default. A trial ends when the model replies without a tool call, or after 40, 80, or 120 replies by level. The whole conversation has to fit the context: use at least 128K.
+`agent-tasks` generates multi-turn work on a small in-memory project, with tools to list, read, search, and edit files: rename a function among lookalikes, propagate a configuration change, and trace a failed request through logs. It takes the same `count` and `levels` (1 to 3) and gives 18 tasks by default. A trial ends when the model replies without a tool call, or after 40, 80, or 120 replies by level. The whole conversation has to fit the context: use at least 128K. Muse Glimmer 1.5 passes all 18 on its smallest build, and no build has yet failed enough of them to show that the set can separate quants.
 
 ## Preflight
 
