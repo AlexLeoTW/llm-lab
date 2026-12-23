@@ -891,6 +891,76 @@
       "median_correct_wall_s": 707.73
     }
   ],
+  "comparisons": [
+    {
+      "run_id": "qwen3.8-flash-next-quick-20261220T135059Z",
+      "alias": "iq4",
+      "reference": "q4",
+      "tasks": 9,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 0,
+      "difference_points": 0.0,
+      "ci95_points": [
+        -25.2,
+        25.2
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "qwen3.8-flash-next-quick-20261220T135059Z",
+      "alias": "iq3",
+      "reference": "q4",
+      "tasks": 9,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 0,
+      "difference_points": 0.0,
+      "ci95_points": [
+        -25.2,
+        25.2
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "qwen3.8-flash-next-full-20261220T142414Z",
+      "alias": "iq4",
+      "reference": "q4",
+      "tasks": 14,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 0,
+      "difference_points": 0.0,
+      "ci95_points": [
+        -17.3,
+        17.3
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "qwen3.8-flash-next-full-20261220T142414Z",
+      "alias": "iq3",
+      "reference": "q4",
+      "tasks": 14,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 0,
+      "difference_points": 0.0,
+      "ci95_points": [
+        -17.3,
+        17.3
+      ],
+      "verdict": "no measurable difference"
+    }
+  ],
   "failures": [],
   "memory": [
     {

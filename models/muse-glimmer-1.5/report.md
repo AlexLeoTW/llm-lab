@@ -104,6 +104,14 @@ Suite `quick`, status **complete**, 36/36 trial results recorded.
 | Unsloth UD-Q6_K_XL | tool | 1/1 | 0 | 0 | 0 | 0 | 0 | 0 | 26.85 |
 | Unsloth UD-Q6_K_XL | retrieval | 1/1 | 0 | 0 | 0 | 0 | 0 | 0 | 109.40 |
 
+**Paired comparison with Unsloth UD-Q6_K_XL**, the largest build in the run (repeats averaged per task; differences in percentage points)
+
+| Candidate | Tasks | Passed | Reference passed | Tasks better | Tasks worse | Difference | 95% interval | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Ollama Q4_K (Meta QAD) | 9 | 88.9% | 100.0% | 0 | 1 | -11.1 | -39.5 to +21.3 | no measurable difference |
+| Unsloth UD-IQ4_XS | 9 | 88.9% | 100.0% | 0 | 1 | -11.1 | -39.5 to +21.3 | no measurable difference |
+| Unsloth UD-Q5_K_M | 9 | 88.9% | 100.0% | 0 | 1 | -11.1 | -39.5 to +21.3 | no measurable difference |
+
 **Checks that did not pass**
 
 | Candidate | Trial | Outcome | Response excerpt |
@@ -154,6 +162,14 @@ Suite `draft`, status **complete**, 36/36 trial results recorded.
 | Unsloth UD-Q6_K_XL | reasoning | 2/2 | 0 | 0 | 0 | 0 | 0 | 0 | 26.17 |
 | Unsloth UD-Q6_K_XL | tool | 1/1 | 0 | 0 | 0 | 0 | 0 | 0 | 12.23 |
 | Unsloth UD-Q6_K_XL | retrieval | 1/1 | 0 | 0 | 0 | 0 | 0 | 0 | 47.34 |
+
+**Paired comparison with Unsloth UD-Q6_K_XL**, the largest build in the run (repeats averaged per task; differences in percentage points)
+
+| Candidate | Tasks | Passed | Reference passed | Tasks better | Tasks worse | Difference | 95% interval | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Ollama Q4_K (Meta QAD) | 9 | 100.0% | 88.9% | 1 | 0 | +11.1 | -21.3 to +39.5 | no measurable difference |
+| Unsloth UD-IQ4_XS | 9 | 100.0% | 88.9% | 1 | 0 | +11.1 | -21.3 to +39.5 | no measurable difference |
+| Unsloth UD-Q5_K_M | 9 | 100.0% | 88.9% | 1 | 0 | +11.1 | -21.3 to +39.5 | no measurable difference |
 
 **Checks that did not pass**
 
@@ -244,6 +260,14 @@ Suite `full`, status **complete**, 168/168 trial results recorded.
 | Unsloth UD-Q6_K_XL | reasoning | 9/9 | 0 | 0 | 0 | 0 | 0 | 0 | 15.07 |
 | Unsloth UD-Q6_K_XL | tool | 3/3 | 0 | 0 | 0 | 0 | 0 | 0 | 10.36 |
 | Unsloth UD-Q6_K_XL | retrieval | 3/3 | 0 | 0 | 0 | 0 | 0 | 0 | 41.93 |
+
+**Paired comparison with Unsloth UD-Q6_K_XL**, the largest build in the run (repeats averaged per task; differences in percentage points)
+
+| Candidate | Tasks | Passed | Reference passed | Tasks better | Tasks worse | Difference | 95% interval | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Ollama Q4_K (Meta QAD) | 14 | 97.6% | 100.0% | 0 | 1 | -2.4 | -20.8 to +16.6 | no measurable difference |
+| Unsloth UD-IQ4_XS | 14 | 95.2% | 100.0% | 0 | 1 | -4.8 | -24.1 to +15.7 | no measurable difference |
+| Unsloth UD-Q5_K_M | 14 | 97.6% | 100.0% | 0 | 1 | -2.4 | -20.8 to +16.6 | no measurable difference |
 
 **Checks that did not pass**
 

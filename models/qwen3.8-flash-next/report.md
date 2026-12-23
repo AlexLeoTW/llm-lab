@@ -93,6 +93,13 @@ Suite `quick`, status **complete**, 27/27 trial results recorded.
 | Unsloth UD-IQ3_XXS | tool | 1/1 | 0 | 0 | 0 | 0 | 0 | 0 | 6.29 |
 | Unsloth UD-IQ3_XXS | retrieval | 1/1 | 0 | 0 | 0 | 0 | 0 | 0 | 14.71 |
 
+**Paired comparison with Ollama Q4_K_M**, the largest build in the run (repeats averaged per task; differences in percentage points)
+
+| Candidate | Tasks | Passed | Reference passed | Tasks better | Tasks worse | Difference | 95% interval | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Unsloth UD-IQ4_XS | 9 | 100.0% | 100.0% | 0 | 0 | +0.0 | -25.2 to +25.2 | no measurable difference |
+| Unsloth UD-IQ3_XXS | 9 | 100.0% | 100.0% | 0 | 0 | +0.0 | -25.2 to +25.2 | no measurable difference |
+
 **Host memory** (sampled every 0.5 s on the Ollama host)
 
 | Candidate | Free RAM before (GiB) | Min. free RAM (GiB) | Peak swap used (GiB) |
@@ -129,6 +136,13 @@ Suite `full`, status **complete**, 126/126 trial results recorded.
 | Unsloth UD-IQ3_XXS | reasoning | 9/9 | 0 | 0 | 0 | 0 | 0 | 0 | 8.88 |
 | Unsloth UD-IQ3_XXS | tool | 3/3 | 0 | 0 | 0 | 0 | 0 | 0 | 4.20 |
 | Unsloth UD-IQ3_XXS | retrieval | 3/3 | 0 | 0 | 0 | 0 | 0 | 0 | 6.33 |
+
+**Paired comparison with Ollama Q4_K_M**, the largest build in the run (repeats averaged per task; differences in percentage points)
+
+| Candidate | Tasks | Passed | Reference passed | Tasks better | Tasks worse | Difference | 95% interval | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Unsloth UD-IQ4_XS | 14 | 100.0% | 100.0% | 0 | 0 | +0.0 | -17.3 to +17.3 | no measurable difference |
+| Unsloth UD-IQ3_XXS | 14 | 100.0% | 100.0% | 0 | 0 | +0.0 | -17.3 to +17.3 | no measurable difference |
 
 **Host memory** (sampled every 0.5 s on the Ollama host)
 

@@ -128,6 +128,17 @@ def block_results(f: dict) -> list[str]:
             lines += ["**Graded checks**", ""] + table(
                 ["Candidate", "Kind", "Passed", "Wrong format", "Wrong", "Malformed", "Truncated", "Errors", "Missing",
                  "Median correct wall s"], rows, "llrrrrrrrr") + [""]
+        pairs = [p for p in f["comparisons"] if p["run_id"] == run["run_id"]]
+        if pairs:
+            reference = pairs[0]["reference"]
+            rows = [[labels.get(p["alias"], p["alias"]), p["tasks"], f"{p['pass_pct']:.1f}%",
+                     f"{p['reference_pass_pct']:.1f}%", p["tasks_better"], p["tasks_worse"],
+                     f"{p['difference_points']:+.1f}", f"{p['ci95_points'][0]:+.1f} to {p['ci95_points'][1]:+.1f}",
+                     p["verdict"]] for p in pairs]
+            lines += [f"**Paired comparison with {labels.get(reference, reference)}**, the largest build in the run "
+                      "(repeats averaged per task; differences in percentage points)", ""] + table(
+                ["Candidate", "Tasks", "Passed", "Reference passed", "Tasks better", "Tasks worse", "Difference",
+                 "95% interval", "Verdict"], rows, "lrrrrrrrl") + [""]
         failures = [x for x in f["failures"] if x["run_id"] == run["run_id"]]
         if failures:
             rows = [[labels.get(x["alias"], x["alias"]), f"`{x['trial']}`", x["outcome"],

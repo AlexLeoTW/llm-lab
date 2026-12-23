@@ -1721,6 +1721,161 @@
       "median_correct_wall_s": 11.6
     }
   ],
+  "comparisons": [
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q4",
+      "reference": "q6",
+      "tasks": 9,
+      "skipped_trials": 0,
+      "pass_pct": 88.9,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 1,
+      "difference_points": -11.1,
+      "ci95_points": [
+        -39.5,
+        21.3
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "iq4",
+      "reference": "q6",
+      "tasks": 9,
+      "skipped_trials": 0,
+      "pass_pct": 88.9,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 1,
+      "difference_points": -11.1,
+      "ci95_points": [
+        -39.5,
+        21.3
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",
+      "alias": "q5",
+      "reference": "q6",
+      "tasks": 9,
+      "skipped_trials": 0,
+      "pass_pct": 88.9,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 1,
+      "difference_points": -11.1,
+      "ci95_points": [
+        -39.5,
+        21.3
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q4",
+      "reference": "q6",
+      "tasks": 9,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 88.9,
+      "tasks_better": 1,
+      "tasks_worse": 0,
+      "difference_points": 11.1,
+      "ci95_points": [
+        -21.3,
+        39.5
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "iq4",
+      "reference": "q6",
+      "tasks": 9,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 88.9,
+      "tasks_better": 1,
+      "tasks_worse": 0,
+      "difference_points": 11.1,
+      "ci95_points": [
+        -21.3,
+        39.5
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "muse-glimmer-1.5-draft-20261222T182337Z",
+      "alias": "q5",
+      "reference": "q6",
+      "tasks": 9,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 88.9,
+      "tasks_better": 1,
+      "tasks_worse": 0,
+      "difference_points": 11.1,
+      "ci95_points": [
+        -21.3,
+        39.5
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q4",
+      "reference": "q6",
+      "tasks": 14,
+      "skipped_trials": 0,
+      "pass_pct": 97.6,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 1,
+      "difference_points": -2.4,
+      "ci95_points": [
+        -20.8,
+        16.6
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "iq4",
+      "reference": "q6",
+      "tasks": 14,
+      "skipped_trials": 0,
+      "pass_pct": 95.2,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 1,
+      "difference_points": -4.8,
+      "ci95_points": [
+        -24.1,
+        15.7
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "muse-glimmer-1.5-full-20261222T202538Z",
+      "alias": "q5",
+      "reference": "q6",
+      "tasks": 14,
+      "skipped_trials": 0,
+      "pass_pct": 97.6,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 1,
+      "difference_points": -2.4,
+      "ci95_points": [
+        -20.8,
+        16.6
+      ],
+      "verdict": "no measurable difference"
+    }
+  ],
   "failures": [
     {
       "run_id": "muse-glimmer-1.5-quick-20261222T165342Z",

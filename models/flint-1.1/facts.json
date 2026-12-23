@@ -1103,6 +1103,93 @@
       "median_correct_wall_s": 0.96
     }
   ],
+  "comparisons": [
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q4",
+      "reference": "q8",
+      "tasks": 8,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 87.5,
+      "tasks_better": 1,
+      "tasks_worse": 0,
+      "difference_points": 12.5,
+      "ci95_points": [
+        -23.4,
+        43.4
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q6",
+      "reference": "q8",
+      "tasks": 8,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 87.5,
+      "tasks_better": 1,
+      "tasks_worse": 0,
+      "difference_points": 12.5,
+      "ci95_points": [
+        -23.4,
+        43.4
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q6-mixed",
+      "reference": "q8",
+      "tasks": 8,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 87.5,
+      "tasks_better": 1,
+      "tasks_worse": 0,
+      "difference_points": 12.5,
+      "ci95_points": [
+        -23.4,
+        43.4
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "nvfp4-v1",
+      "reference": "q8",
+      "tasks": 8,
+      "skipped_trials": 0,
+      "pass_pct": 87.5,
+      "reference_pass_pct": 87.5,
+      "tasks_better": 0,
+      "tasks_worse": 0,
+      "difference_points": 0.0,
+      "ci95_points": [
+        -27.7,
+        27.7
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q4-v1",
+      "reference": "q8",
+      "tasks": 8,
+      "skipped_trials": 0,
+      "pass_pct": 87.5,
+      "reference_pass_pct": 87.5,
+      "tasks_better": 0,
+      "tasks_worse": 0,
+      "difference_points": 0.0,
+      "ci95_points": [
+        -27.7,
+        27.7
+      ],
+      "verdict": "no measurable difference"
+    }
+  ],
   "failures": [
     {
       "run_id": "flint-screen-20261219T012405Z",

@@ -134,6 +134,14 @@ Suite `legacy-quick`, status **complete**, 36/36 trial results recorded.
 | Harness Hub Pi-adapted Q8_0 | instruction | 1/1 | 0 | 0 | 0 | 0 | 0 | 0 | 7.71 |
 | Harness Hub Pi-adapted Q8_0 | tool | 1/1 | 0 | 0 | 0 | 0 | 0 | 0 | 6.74 |
 
+**Paired comparison with Harness Hub Pi-adapted Q8_0**, the largest build in the run (repeats averaged per task; differences in percentage points)
+
+| Candidate | Tasks | Passed | Reference passed | Tasks better | Tasks worse | Difference | 95% interval | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Ollama IQ4_NL (DFlash) | 9 | 100.0% | 100.0% | 0 | 0 | +0.0 | -25.2 to +25.2 | no measurable difference |
+| Unsloth UD-Q4_K_XL | 9 | 100.0% | 100.0% | 0 | 0 | +0.0 | -25.2 to +25.2 | no measurable difference |
+| Unsloth UD-Q8_K_XL | 9 | 100.0% | 100.0% | 0 | 0 | +0.0 | -25.2 to +25.2 | no measurable difference |
+
 ### `inkling-32k-no-draft`
 
 Suite `legacy-full`, status **complete**, 216/216 trial results recorded.
@@ -165,6 +173,13 @@ Suite `legacy-full`, status **complete**, 216/216 trial results recorded.
 | Ollama IQ4_NL (DFlash) | debugging | 16/18 | 0 | 0 | 0 | 2 | 0 | 0 | 12.70 |
 | Ollama IQ4_NL (DFlash) | instruction | 9/9 | 0 | 0 | 0 | 0 | 0 | 0 | 7.41 |
 | Ollama IQ4_NL (DFlash) | tool | 6/6 | 0 | 0 | 0 | 0 | 0 | 0 | 7.48 |
+
+**Paired comparison with Unsloth UD-Q8_K_XL**, the largest build in the run (repeats averaged per task; differences in percentage points)
+
+| Candidate | Tasks | Passed | Reference passed | Tasks better | Tasks worse | Difference | 95% interval | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Ollama IQ4_NL (DFlash) | 24 | 95.8% | 100.0% | 0 | 2 | -4.2 | -16.8 to +9.1 | no measurable difference |
+| Unsloth UD-Q4_K_XL | 24 | 95.8% | 100.0% | 0 | 1 | -4.2 | -16.8 to +9.1 | no measurable difference |
 
 **Checks that did not pass**
 
@@ -209,6 +224,13 @@ Suite `legacy-full`, status **complete**, 216/216 trial results recorded.
 | Ollama IQ4_NL (DFlash) | instruction | 9/9 | 0 | 0 | 0 | 0 | 0 | 0 | 7.42 |
 | Ollama IQ4_NL (DFlash) | tool | 6/6 | 0 | 0 | 0 | 0 | 0 | 0 | 7.47 |
 
+**Paired comparison with Unsloth UD-Q8_K_XL**, the largest build in the run (repeats averaged per task; differences in percentage points)
+
+| Candidate | Tasks | Passed | Reference passed | Tasks better | Tasks worse | Difference | 95% interval | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Ollama IQ4_NL (DFlash) | 24 | 95.8% | 100.0% | 0 | 2 | -4.2 | -16.8 to +9.1 | no measurable difference |
+| Unsloth UD-Q4_K_XL | 24 | 95.8% | 100.0% | 0 | 1 | -4.2 | -16.8 to +9.1 | no measurable difference |
+
 **Checks that did not pass**
 
 | Candidate | Trial | Outcome | Response excerpt |
@@ -251,6 +273,13 @@ Suite `legacy-full`, status **complete**, 216/216 trial results recorded.
 | Ollama IQ4_NL (DFlash) | debugging | 16/18 | 0 | 0 | 0 | 2 | 0 | 0 | 12.71 |
 | Ollama IQ4_NL (DFlash) | instruction | 9/9 | 0 | 0 | 0 | 0 | 0 | 0 | 7.44 |
 | Ollama IQ4_NL (DFlash) | tool | 6/6 | 0 | 0 | 0 | 0 | 0 | 0 | 6.42 |
+
+**Paired comparison with Unsloth UD-Q8_K_XL**, the largest build in the run (repeats averaged per task; differences in percentage points)
+
+| Candidate | Tasks | Passed | Reference passed | Tasks better | Tasks worse | Difference | 95% interval | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Ollama IQ4_NL (DFlash) | 24 | 95.8% | 100.0% | 0 | 2 | -4.2 | -16.8 to +9.1 | no measurable difference |
+| Unsloth UD-Q4_K_XL | 24 | 98.6% | 100.0% | 0 | 1 | -1.4 | -12.8 to +10.2 | no measurable difference |
 
 **Checks that did not pass**
 
@@ -341,6 +370,12 @@ Suite `legacy-full`, status **complete**, 144/144 trial results recorded.
 | Ollama IQ4_NL (DFlash) | instruction | 9/9 | 0 | 0 | 0 | 0 | 0 | 0 | 7.40 |
 | Ollama IQ4_NL (DFlash) | tool | 6/6 | 0 | 0 | 0 | 0 | 0 | 0 | 5.20 |
 
+**Paired comparison with Ollama IQ4_NL (DFlash)**, the largest build in the run (repeats averaged per task; differences in percentage points)
+
+| Candidate | Tasks | Passed | Reference passed | Tasks better | Tasks worse | Difference | 95% interval | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Unsloth UD-Q4_K_XL | 24 | 98.6% | 95.8% | 2 | 0 | +2.8 | -9.7 to +14.8 | no measurable difference |
+
 **Checks that did not pass**
 
 | Candidate | Trial | Outcome | Response excerpt |
@@ -378,6 +413,13 @@ Suite `full`, status **complete**, 126/126 trial results recorded.
 | Unsloth UD-Q8_K_XL | reasoning | 9/9 | 0 | 0 | 0 | 0 | 0 | 0 | 14.57 |
 | Unsloth UD-Q8_K_XL | tool | 3/3 | 0 | 0 | 0 | 0 | 0 | 0 | 4.51 |
 | Unsloth UD-Q8_K_XL | retrieval | 3/3 | 0 | 0 | 0 | 0 | 0 | 0 | 10.20 |
+
+**Paired comparison with Unsloth UD-Q8_K_XL**, the largest build in the run (repeats averaged per task; differences in percentage points)
+
+| Candidate | Tasks | Passed | Reference passed | Tasks better | Tasks worse | Difference | 95% interval | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Ollama IQ4_NL (DFlash) | 14 | 95.2% | 95.2% | 0 | 0 | +0.0 | -17.3 to +17.3 | no measurable difference |
+| Unsloth UD-Q4_K_XL | 14 | 100.0% | 95.2% | 1 | 0 | +4.8 | -15.7 to +24.1 | no measurable difference |
 
 **Checks that did not pass**
 
@@ -450,6 +492,12 @@ Suite `harness-pair`, status **complete**, 18/18 trial results recorded.
 | Harness Hub Pi-adapted Q8_0 | reasoning | 2/2 | 0 | 0 | 0 | 0 | 0 | 0 | 11.03 |
 | Harness Hub Pi-adapted Q8_0 | tool | 1/1 | 0 | 0 | 0 | 0 | 0 | 0 | 3.77 |
 | Harness Hub Pi-adapted Q8_0 | retrieval | 1/1 | 0 | 0 | 0 | 0 | 0 | 0 | 11.86 |
+
+**Paired comparison with ggml-org Q8_0 (unadapted)**, the largest build in the run (repeats averaged per task; differences in percentage points)
+
+| Candidate | Tasks | Passed | Reference passed | Tasks better | Tasks worse | Difference | 95% interval | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Harness Hub Pi-adapted Q8_0 | 9 | 100.0% | 100.0% | 0 | 0 | +0.0 | -25.2 to +25.2 | no measurable difference |
 
 **Host memory** (sampled every 0.5 s on the Ollama host)
 

@@ -93,6 +93,8 @@ When a pinned tag fails the check, or `lab updates` reports a change, either rei
 
 `lab report FAMILY --check` fails when generated output is stale, an editorial section is empty or still holds a `lab:todo` marker, a decimal or fraction in the prose matches no measured value, or a backticked run ID has no archive. Mark a figure you computed from measured values with "(derived)" on its line.
 
+Each run with two or more candidates and at least five shared tasks gets a paired comparison against its largest build. The unit is a distinct task, with repeats averaged, so more repeats do not narrow the interval as more tasks do. "No measurable difference" means the 95% interval includes zero: it does not show the builds are equal, so read the interval's width too. The intervals are not corrected for comparing several candidates.
+
 ## Cleanup
 
 `lab cleanup FAMILY` keeps every served tag of every family and each served tag's base candidate. It removes the family's other installed candidates, their declared import folders, and raw runs whose push is verified. A family with no served tag keeps its models unless you pass `--keep`.

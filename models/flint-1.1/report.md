@@ -115,6 +115,16 @@ Suite `screen`, status **complete**, 72/72 trial results recorded.
 | Flint 1.0 Q4_1 | coding | 5/6 | 1 | 0 | 0 | 0 | 0 | 0 | 5.58 |
 | Flint 1.0 Q4_1 | tool | 2/2 | 0 | 0 | 0 | 0 | 0 | 0 | 0.96 |
 
+**Paired comparison with Unsloth Q8**, the largest build in the run (repeats averaged per task; differences in percentage points)
+
+| Candidate | Tasks | Passed | Reference passed | Tasks better | Tasks worse | Difference | 95% interval | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Q4_K_M | 8 | 100.0% | 87.5% | 1 | 0 | +12.5 | -23.4 to +43.4 | no measurable difference |
+| Unsloth Q6 | 8 | 100.0% | 87.5% | 1 | 0 | +12.5 | -23.4 to +43.4 | no measurable difference |
+| AtomicChat Q6-Mixed | 8 | 100.0% | 87.5% | 1 | 0 | +12.5 | -23.4 to +43.4 | no measurable difference |
+| Flint 1.0 NVFP4 | 8 | 87.5% | 87.5% | 0 | 0 | +0.0 | -27.7 to +27.7 | no measurable difference |
+| Flint 1.0 Q4_1 | 8 | 87.5% | 87.5% | 0 | 0 | +0.0 | -27.7 to +27.7 | no measurable difference |
+
 **Checks that did not pass**
 
 | Candidate | Trial | Outcome | Response excerpt |

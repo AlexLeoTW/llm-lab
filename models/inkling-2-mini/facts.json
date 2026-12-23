@@ -3182,6 +3182,229 @@
       "median_correct_wall_s": 3.57
     }
   ],
+  "comparisons": [
+    {
+      "run_id": "inkling-quick-v3",
+      "alias": "iq4",
+      "reference": "pi8",
+      "tasks": 9,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 0,
+      "difference_points": 0.0,
+      "ci95_points": [
+        -25.2,
+        25.2
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "inkling-quick-v3",
+      "alias": "ud4",
+      "reference": "pi8",
+      "tasks": 9,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 0,
+      "difference_points": 0.0,
+      "ci95_points": [
+        -25.2,
+        25.2
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "inkling-quick-v3",
+      "alias": "ud8",
+      "reference": "pi8",
+      "tasks": 9,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 0,
+      "difference_points": 0.0,
+      "ci95_points": [
+        -25.2,
+        25.2
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "inkling-32k-no-draft",
+      "alias": "iq4",
+      "reference": "ud8",
+      "tasks": 24,
+      "skipped_trials": 0,
+      "pass_pct": 95.8,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 2,
+      "difference_points": -4.2,
+      "ci95_points": [
+        -16.8,
+        9.1
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "inkling-32k-no-draft",
+      "alias": "ud4",
+      "reference": "ud8",
+      "tasks": 24,
+      "skipped_trials": 0,
+      "pass_pct": 95.8,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 1,
+      "difference_points": -4.2,
+      "ci95_points": [
+        -16.8,
+        9.1
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "inkling-32k-with-draft",
+      "alias": "iq4",
+      "reference": "ud8",
+      "tasks": 24,
+      "skipped_trials": 0,
+      "pass_pct": 95.8,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 2,
+      "difference_points": -4.2,
+      "ci95_points": [
+        -16.8,
+        9.1
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "inkling-32k-with-draft",
+      "alias": "ud4",
+      "reference": "ud8",
+      "tasks": 24,
+      "skipped_trials": 0,
+      "pass_pct": 95.8,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 1,
+      "difference_points": -4.2,
+      "ci95_points": [
+        -16.8,
+        9.1
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "inkling-256k-no-draft",
+      "alias": "iq4",
+      "reference": "ud8",
+      "tasks": 24,
+      "skipped_trials": 0,
+      "pass_pct": 95.8,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 2,
+      "difference_points": -4.2,
+      "ci95_points": [
+        -16.8,
+        9.1
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "inkling-256k-no-draft",
+      "alias": "ud4",
+      "reference": "ud8",
+      "tasks": 24,
+      "skipped_trials": 0,
+      "pass_pct": 98.6,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 1,
+      "difference_points": -1.4,
+      "ci95_points": [
+        -12.8,
+        10.2
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "inkling-32k-8k-output",
+      "alias": "ud4",
+      "reference": "iq4",
+      "tasks": 24,
+      "skipped_trials": 0,
+      "pass_pct": 98.6,
+      "reference_pass_pct": 95.8,
+      "tasks_better": 2,
+      "tasks_worse": 0,
+      "difference_points": 2.8,
+      "ci95_points": [
+        -9.7,
+        14.8
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "inkling-2-mini-full-20261221T101520Z",
+      "alias": "iq4",
+      "reference": "ud8",
+      "tasks": 14,
+      "skipped_trials": 0,
+      "pass_pct": 95.2,
+      "reference_pass_pct": 95.2,
+      "tasks_better": 0,
+      "tasks_worse": 0,
+      "difference_points": 0.0,
+      "ci95_points": [
+        -17.3,
+        17.3
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "inkling-2-mini-full-20261221T101520Z",
+      "alias": "ud4",
+      "reference": "ud8",
+      "tasks": 14,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 95.2,
+      "tasks_better": 1,
+      "tasks_worse": 0,
+      "difference_points": 4.8,
+      "ci95_points": [
+        -15.7,
+        24.1
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "inkling-2-mini-harness-pair-20261221T111132Z",
+      "alias": "pi8",
+      "reference": "base8",
+      "tasks": 9,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 0,
+      "difference_points": 0.0,
+      "ci95_points": [
+        -25.2,
+        25.2
+      ],
+      "verdict": "no measurable difference"
+    }
+  ],
   "failures": [
     {
       "run_id": "inkling-32k-no-draft",

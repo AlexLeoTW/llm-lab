@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections import Counter
 from statistics import median
 
-from . import grading
+from . import compare, grading
 from .model import Family
 from .runs import Run, trial_context
 
@@ -176,10 +176,12 @@ def compute(family: Family, runs: list[Run]) -> dict:
     pick = lambda rows: [r for r in rows if r["run_id"] in chosen]  # noqa: E731
     summary = summarize(measured, labels, latest(pick(speed), chosen), pick(quality), pick(memory))
     summary["runs"] = chosen
+    comparisons = [row for run in runs for row in compare.compare_run(run, order)]
     return {
         "family": family.name, "grader_version": grading.VERSION,
         "candidate_order": measured, "candidates": candidates, "runs": run_entries,
-        "summary": summary, "speed": speed, "quality": quality, "failures": failures,
+        "summary": summary, "speed": speed, "quality": quality,
+        "comparisons": comparisons, "failures": failures,
         "memory": memory, "gaps": gaps,
     }
 
