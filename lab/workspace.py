@@ -1,4 +1,7 @@
-"""An in-memory project that a model explores and edits through tool calls.
+"""An in-memory project that a model explored and edited through tool calls.
+
+The agent-tasks case set that used it is gone, because it did not separate the
+selected models. This stays so its archived runs can still be graded.
 
 Everything is deterministic: replaying the archived tool calls on the archived
 files gives the same results, so agent trials are graded offline like any

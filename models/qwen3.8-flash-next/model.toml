@@ -55,12 +55,9 @@ blocks = [{ cases = "retrieval", contexts = [262144], output = 8192 }]
 
 # Run iq3, the served build, first. If it fails a fair share, run both in one run so they are compared task by task.
 [suites.hard]
-description = "Quality check on harder work: 18 multi-turn tool tasks, then 15 long generated coding tasks."
+description = "Quality check on harder work: 15 long generated coding tasks. The archived run also had 18 multi-turn tool tasks, since removed."
 candidates = ["iq3", "q4"]
-blocks = [
-  { cases = "agent-tasks", contexts = [131072], output = 16384, params = { count = 2, levels = [1, 2, 3] } },
-  { cases = "coding-hard", contexts = [65536], output = 40960, params = { count = 1, levels = [4, 5, 6] } },
-]
+blocks = [{ cases = "coding-hard", contexts = [65536], output = 40960, params = { count = 1, levels = [4, 5, 6] } }]
 
 # Leave hard runs out of the headline: they do not cover every build.
 [report]

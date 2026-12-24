@@ -35,11 +35,13 @@ models/<family>/
 
 Setup scripts call a handful of helpers from [scripts/lib.sh](../scripts/lib.sh): `pull`, `create`, `create_from`, and `hf_download`. `pull` skips installed tags, so re-running a script never swaps in newer weights than the ones benchmarked. Declare any `ollama_data/imports/…` folder a script creates in the candidate's `imports` list, so cleanup can remove it.
 
-Suites pick case sets from the shared library in [lab/cases](../lab/cases): `throughput`, `coding-answer`, `tool-call`, `chat-quick`, `chat-extra`, `coding-hard`, `agent-tasks`, `retrieval`, and `vision`. Families that use the same sets can be compared.
+Suites pick case sets from the shared library in [lab/cases](../lab/cases): `throughput`, `coding-answer`, `tool-call`, `chat-quick`, `chat-extra`, `coding-hard`, `retrieval`, and `vision`. Families that use the same sets can be compared.
 
-The chat sets saturate on current models, so use them to catch broken builds, not to rank quants. `coding-hard` generates tasks with computed answers: `params = { count = 2, levels = [1, 2, 3] }` gives 30, two per template and level. All six levels are close to saturated on Muse Glimmer 1.5; levels 4 to 6 are the same tasks at greater length, and need at least 32K output tokens in a 64K context. Raise `count` for more distinct tasks (earlier ones stay the same), and drop levels the best quant always passes or always fails. `repeats` asks the same tasks again.
+The chat sets saturate on current models, so use them to catch broken builds, not to rank quants. `coding-hard` generates tasks with computed answers: `params = { count = 2, levels = [1, 2, 3] }` gives 30, two per template and level. Levels 1 to 3 saturate on Muse Glimmer 1.5; levels 4 to 6 are the same tasks at greater length, and need at least 32K output tokens in a 64K context. Raise `count` for more distinct tasks (earlier ones stay the same), and drop levels the best quant always passes or always fails. `repeats` asks the same tasks again.
 
-`agent-tasks` generates multi-turn work on a small in-memory project, with tools to list, read, search, and edit files: rename a function among lookalikes, propagate a configuration change, and trace a failed request through logs. It takes the same `count` and `levels` (1 to 3) and gives 18 tasks by default. A trial ends when the model replies without a tool call, or after 40, 80, or 120 replies by level. The whole conversation has to fit the context: use at least 128K. Muse Glimmer 1.5 passes all 18 on its smallest build, and no build has yet failed enough of them to show that the set can separate quants.
+The `hard` suites run 15 of these tasks at levels 4 to 6 on each served build. They are kept because they separate two of the four models: Muse Glimmer 1.5 Q4_K passed 14 and Flint 1.1 Q8 passed 8. They have not been shown to separate quants of one model.
+
+Four archived `hard` runs and the Muse `agent-calibration` run also used an `agent-tasks` set of multi-turn tool work. It was removed because no model missed more than one of its 18 tasks; `lab/workspace.py` stays to grade those runs.
 
 ## Preflight
 
@@ -67,7 +69,7 @@ For a remote Ollama, pass `--url http://HOST:11434 --ollama-hostname HOST`. Host
 
 Never edit archived responses. When grading rules change, bump `VERSION` in [lab/grading.py](../lab/grading.py) and regenerate reports. Legacy runs keep the grades they were recorded with.
 
-Only `passed` counts as a pass. `misformatted` is the right value in the wrong format (quoted JSON, extra text or brackets), `incorrect` a wrong value, `malformed` no usable JSON, and `truncated` an answer that hit the output cap or an agent trial that ran out of turns.
+Only `passed` counts as a pass. `misformatted` is the right value in the wrong format (quoted JSON, extra text or brackets), `incorrect` a wrong value, `malformed` no usable JSON, and `truncated` an answer that hit the output cap or an archived agent trial that ran out of turns.
 
 ## Pinned weights
 

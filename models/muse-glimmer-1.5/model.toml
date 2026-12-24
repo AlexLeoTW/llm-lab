@@ -88,19 +88,11 @@ description = "Difficulty check at levels 4 to 6: 30 longer generated coding tas
 candidates = ["iq4"]
 blocks = [{ cases = "coding-hard", contexts = [65536], output = 40960, options = { draft_num_predict = 4 }, params = { count = 2, levels = [4, 5, 6] } }]
 
-[suites.agent-calibration]
-description = "Difficulty check: 18 multi-turn tool tasks on the smallest build, 4 draft tokens."
-candidates = ["iq4"]
-blocks = [{ cases = "agent-tasks", contexts = [131072], output = 16384, options = { draft_num_predict = 4 }, params = { count = 2, levels = [1, 2, 3] } }]
-
-# The same 33 tasks as the hard suites of the other families, on the served build with its sampling.
+# The same tasks as the hard suites of the other families, on the served build with its sampling.
 [suites.hard]
-description = "Model comparison on harder work, 4 draft tokens as in the agent tag: 18 multi-turn tool tasks, then 15 long generated coding tasks."
+description = "Model comparison on harder work, 4 draft tokens as in the agent tag: 15 long generated coding tasks. The archived run also had 18 multi-turn tool tasks, since removed."
 candidates = ["q4"]
-blocks = [
-  { cases = "agent-tasks", contexts = [131072], output = 16384, options = { draft_num_predict = 4 }, params = { count = 2, levels = [1, 2, 3] } },
-  { cases = "coding-hard", contexts = [65536], output = 40960, options = { draft_num_predict = 4 }, params = { count = 1, levels = [4, 5, 6] } },
-]
+blocks = [{ cases = "coding-hard", contexts = [65536], output = 40960, options = { draft_num_predict = 4 }, params = { count = 1, levels = [4, 5, 6] } }]
 
 # The vision run is left out: only Q4 takes images, and its 32K speeds would replace the full run's.
 # Leave the hard, hard-*, and agent-calibration runs out too: they cover one or two builds.

@@ -78,14 +78,11 @@ blocks = [
   { cases = "throughput", contexts = [131072, 262144], repeats = 2, output = 1024 },
 ]
 
-# The same 33 tasks as the hard suites of the other families, on the served build with its sampling.
+# The same tasks as the hard suites of the other families, on the served build with its sampling.
 [suites.hard]
-description = "Model comparison on harder work, at the agent tag's temperature: 18 multi-turn tool tasks, then 15 long generated coding tasks."
+description = "Model comparison on harder work, at the agent tag's temperature: 15 long generated coding tasks. The archived run also had 18 multi-turn tool tasks, since removed."
 candidates = ["q8"]
-blocks = [
-  { cases = "agent-tasks", contexts = [131072], output = 16384, options = { temperature = 1.0 }, params = { count = 2, levels = [1, 2, 3] } },
-  { cases = "coding-hard", contexts = [65536], output = 40960, options = { temperature = 1.0 }, params = { count = 1, levels = [4, 5, 6] } },
-]
+blocks = [{ cases = "coding-hard", contexts = [65536], output = 40960, options = { temperature = 1.0 }, params = { count = 1, levels = [4, 5, 6] } }]
 
 # Leave hard runs out of the headline: they cover one build.
 [report]

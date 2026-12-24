@@ -14,7 +14,7 @@ from typing import Callable
 @dataclass(frozen=True)
 class Case:
     id: str
-    kind: str  # throughput | coding | reasoning | retrieval | tool | vision | agent
+    kind: str  # throughput | coding | reasoning | retrieval | tool | vision
     prompt: str
     expected: object = None
     endpoint: str = "chat"  # chat | generate
@@ -23,10 +23,6 @@ class Case:
     # json: the reply is the JSON value. answer-key: {"answer": value}.
     answer_format: str | None = "json"
     meta: dict = field(default_factory=dict)
-    # agent: {"files": {path: text}, "flaky": [path]}. The model works in turns until it replies
-    # without a tool call; expected is {"files": {path: text}, "answer": value}, both optional.
-    workspace: dict | None = None
-    max_turns: int = 1
 
 
 Builder = Callable[[int, int, int, dict], list[Case]]
@@ -53,4 +49,4 @@ def tool(name: str, description: str, properties: dict, strict: bool = True) -> 
 
 
 # Register the sets.
-from . import agent, chat, coding, hard, throughput, vision  # noqa: E402,F401
+from . import chat, coding, hard, throughput, vision  # noqa: E402,F401

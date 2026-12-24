@@ -236,7 +236,7 @@ Suites as defined in [model.toml](model.toml):
 - `quick`: Nine chat cases at 32K, one repeat. chat-quick at 32K, 8,192 output tokens, ×1.
 - `full`: Fourteen chat cases at 32K, three repeats. chat-quick+chat-extra at 32K, 8,192 output tokens, ×3.
 - `long`: One synthetic retrieval case filling a 256K allocation. retrieval at 256K, 8,192 output tokens, ×1.
-- `hard`: Quality check on harder work: 18 multi-turn tool tasks, then 15 long generated coding tasks. agent-tasks at 128K, 16,384 output tokens, ×1; coding-hard at 64K, 40,960 output tokens, ×1.
+- `hard`: Quality check on harder work: 15 long generated coding tasks. The archived run also had 18 multi-turn tool tasks, since removed. coding-hard at 64K, 40,960 output tokens, ×1.
 
 Sampling: `temperature=1.0`, `top_p=0.95`, `top_k=20`, `min_p=0.0`, `presence_penalty=0.0`, `repeat_penalty=1.0`, `draft_num_predict=0`. Throughput trials unload the model, warm it up at the target context, then time a fresh request; prefill rates exclude cached prompt tokens. Graded trials check the final JSON value or the structured tool call (grader v4).
 <!-- /lab:generated environment -->

@@ -226,7 +226,7 @@ Suites as defined in [model.toml](model.toml):
 - `smoke`: Capture and grading sanity check on Q8. throughput at 8K, 128 output tokens, ×1; coding-answer+tool-call at 8K, 4,096 output tokens, ×1.
 - `screen`: All six variants at 8K and 32K, plus coding and tool-call checks. throughput at 8K, 32K, 512 output tokens, ×2; coding-answer+tool-call at 8K, 4,096 output tokens, ×1.
 - `long`: Finalists at 128K and 256K allocations. throughput at 128K, 256K, 1,024 output tokens, ×2.
-- `hard`: Model comparison on harder work, at the agent tag's temperature: 18 multi-turn tool tasks, then 15 long generated coding tasks. agent-tasks at 128K, 16,384 output tokens, ×1; coding-hard at 64K, 40,960 output tokens, ×1.
+- `hard`: Model comparison on harder work, at the agent tag's temperature: 15 long generated coding tasks. The archived run also had 18 multi-turn tool tasks, since removed. coding-hard at 64K, 40,960 output tokens, ×1.
 
 Sampling: `temperature=0`, `seed=42`, `top_k=20`, `top_p=0.95`, `min_p=0.0`, `repeat_penalty=1.0`. Throughput trials unload the model, warm it up at the target context, then time a fresh request; prefill rates exclude cached prompt tokens. Graded trials check the final JSON value or the structured tool call (grader v4).
 <!-- /lab:generated environment -->
