@@ -54,6 +54,14 @@ def test_report_regenerates_numbers_from_archives(family):
     assert "| Unsloth Q8 |" in (family.path / "report.md").read_text()
 
 
+def test_reproduce_steps_skip_removed_suites(family):
+    toml = family.path / "model.toml"
+    toml.write_text(toml.read_text().replace("[suites.long]", "[suites.longer]"))
+    report.write(report.build(model.load("flint-1.1", root=family.path.parent)))
+    text = (family.path / "report.md").read_text()
+    assert "lab bench flint-1.1 screen" in text and "lab bench flint-1.1 long" not in text
+
+
 def test_regeneration_keeps_editorial_text(family):
     report.write(report.build(family))
     fill(family.path / "report.md", "Keep Q8 (`flint-long-20261219T012405Z`, 290.96 s).")

@@ -1,6 +1,6 @@
 {
   "family": "flint-1.1",
-  "grader_version": 3,
+  "grader_version": 4,
   "candidate_order": [
     "q4",
     "q6",
@@ -38,6 +38,7 @@
       "label": "Unsloth Q8",
       "tag": "flint-1.1:unsloth-q8_0",
       "digests": [
+        "cd7557cc1d920117585c12f0d73a4d278ebb3eb974ccbd074006df11e0d2a386",
         "da3201655b0746d720a5fb214b6bc7aa16c21b51a4cf760a6c951c10c2ab1286"
       ],
       "size_gb": 42.35
@@ -151,6 +152,59 @@
       "recorded": 12,
       "archive": "flint-long-20261219T012405Z.tar.gz",
       "sha256": "227223ab4b7a9cd2797229d9a18bad6a26460e8fc3ef33ec6272f7f938d51ceb",
+      "checksum_ok": true
+    },
+    {
+      "run_id": "flint-1.1-hard-20261224T022349Z",
+      "suite": "hard",
+      "status": "complete",
+      "started_at": "2026-12-24T02:23:49.296397+00:00",
+      "finished_at": "2026-12-24T05:43:54.345056+00:00",
+      "schema": 2,
+      "grader_version_at_run": 4,
+      "commit": "500684a29716bf5911fbfe8af748cc54ee874004",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.0.0-44-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128799604,
+          "ram_available_kib": 126154856,
+          "swap_total_kib": 8388604,
+          "swap_used_kib": 1253896
+        }
+      },
+      "think": "auto",
+      "models": [
+        "q8"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        65536,
+        131072
+      ],
+      "trials_per_model": 33,
+      "planned": 33,
+      "recorded": 33,
+      "archive": "flint-1.1-hard-20261224T022349Z.tar.gz",
+      "sha256": "70e3cf63fc82ba08c9495546d01feb3089547535fe032f8647eaf20c7bd549af",
       "checksum_ok": true
     }
   ],
@@ -931,6 +985,40 @@
       "allocated_context": 262144.0,
       "gpu_pct": 100.0,
       "vram_gib": 39.82
+    },
+    {
+      "run_id": "flint-1.1-hard-20261224T022349Z",
+      "alias": "q8",
+      "kind": "scored",
+      "context": 65536,
+      "planned": 15,
+      "responses": 15,
+      "input_tokens": 935,
+      "output_tokens": 20564,
+      "prefill_tps": 1314.18,
+      "decode_tps": 52.94,
+      "load_s": 0.0,
+      "wall_s": 392.88,
+      "allocated_context": 65536,
+      "gpu_pct": 100.0,
+      "vram_gib": 39.43
+    },
+    {
+      "run_id": "flint-1.1-hard-20261224T022349Z",
+      "alias": "q8",
+      "kind": "scored",
+      "context": 131072,
+      "planned": 18,
+      "responses": 18,
+      "input_tokens": 82136.0,
+      "output_tokens": 13166.0,
+      "prefill_tps": 775.75,
+      "decode_tps": 53.65,
+      "load_s": 0.0,
+      "wall_s": 260.46,
+      "allocated_context": 131072.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 39.36
     }
   ],
   "quality": [
@@ -940,6 +1028,7 @@
       "kind": "coding",
       "planned": 6,
       "passed": 6,
+      "misformatted": 0,
       "incorrect": 0,
       "malformed": 0,
       "truncated": 0,
@@ -953,6 +1042,7 @@
       "kind": "tool",
       "planned": 2,
       "passed": 2,
+      "misformatted": 0,
       "incorrect": 0,
       "malformed": 0,
       "truncated": 0,
@@ -966,6 +1056,7 @@
       "kind": "coding",
       "planned": 6,
       "passed": 6,
+      "misformatted": 0,
       "incorrect": 0,
       "malformed": 0,
       "truncated": 0,
@@ -979,6 +1070,7 @@
       "kind": "tool",
       "planned": 2,
       "passed": 2,
+      "misformatted": 0,
       "incorrect": 0,
       "malformed": 0,
       "truncated": 0,
@@ -992,6 +1084,7 @@
       "kind": "coding",
       "planned": 6,
       "passed": 6,
+      "misformatted": 0,
       "incorrect": 0,
       "malformed": 0,
       "truncated": 0,
@@ -1005,6 +1098,7 @@
       "kind": "tool",
       "planned": 2,
       "passed": 2,
+      "misformatted": 0,
       "incorrect": 0,
       "malformed": 0,
       "truncated": 0,
@@ -1018,7 +1112,8 @@
       "kind": "coding",
       "planned": 6,
       "passed": 5,
-      "incorrect": 1,
+      "misformatted": 1,
+      "incorrect": 0,
       "malformed": 0,
       "truncated": 0,
       "request_error": 0,
@@ -1031,6 +1126,7 @@
       "kind": "tool",
       "planned": 2,
       "passed": 2,
+      "misformatted": 0,
       "incorrect": 0,
       "malformed": 0,
       "truncated": 0,
@@ -1044,7 +1140,8 @@
       "kind": "coding",
       "planned": 6,
       "passed": 5,
-      "incorrect": 1,
+      "misformatted": 1,
+      "incorrect": 0,
       "malformed": 0,
       "truncated": 0,
       "request_error": 0,
@@ -1057,6 +1154,7 @@
       "kind": "tool",
       "planned": 2,
       "passed": 2,
+      "misformatted": 0,
       "incorrect": 0,
       "malformed": 0,
       "truncated": 0,
@@ -1070,8 +1168,9 @@
       "kind": "coding",
       "planned": 6,
       "passed": 5,
+      "misformatted": 1,
       "incorrect": 0,
-      "malformed": 1,
+      "malformed": 0,
       "truncated": 0,
       "request_error": 0,
       "missing": 0,
@@ -1083,12 +1182,128 @@
       "kind": "tool",
       "planned": 2,
       "passed": 2,
+      "misformatted": 0,
       "incorrect": 0,
       "malformed": 0,
       "truncated": 0,
       "request_error": 0,
       "missing": 0,
       "median_correct_wall_s": 0.96
+    },
+    {
+      "run_id": "flint-1.1-hard-20261224T022349Z",
+      "alias": "q8",
+      "kind": "agent",
+      "planned": 18,
+      "passed": 17,
+      "misformatted": 0,
+      "incorrect": 1,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 275.35
+    },
+    {
+      "run_id": "flint-1.1-hard-20261224T022349Z",
+      "alias": "q8",
+      "kind": "coding",
+      "planned": 15,
+      "passed": 8,
+      "misformatted": 0,
+      "incorrect": 5,
+      "malformed": 0,
+      "truncated": 2,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 291.74
+    }
+  ],
+  "comparisons": [
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q4",
+      "reference": "q8",
+      "tasks": 8,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 87.5,
+      "tasks_better": 1,
+      "tasks_worse": 0,
+      "difference_points": 12.5,
+      "ci95_points": [
+        -23.4,
+        43.4
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q6",
+      "reference": "q8",
+      "tasks": 8,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 87.5,
+      "tasks_better": 1,
+      "tasks_worse": 0,
+      "difference_points": 12.5,
+      "ci95_points": [
+        -23.4,
+        43.4
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q6-mixed",
+      "reference": "q8",
+      "tasks": 8,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 87.5,
+      "tasks_better": 1,
+      "tasks_worse": 0,
+      "difference_points": 12.5,
+      "ci95_points": [
+        -23.4,
+        43.4
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "nvfp4-v1",
+      "reference": "q8",
+      "tasks": 8,
+      "skipped_trials": 0,
+      "pass_pct": 87.5,
+      "reference_pass_pct": 87.5,
+      "tasks_better": 0,
+      "tasks_worse": 0,
+      "difference_points": 0.0,
+      "ci95_points": [
+        -27.7,
+        27.7
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "flint-screen-20261219T012405Z",
+      "alias": "q4-v1",
+      "reference": "q8",
+      "tasks": 8,
+      "skipped_trials": 0,
+      "pass_pct": 87.5,
+      "reference_pass_pct": 87.5,
+      "tasks_better": 0,
+      "tasks_worse": 0,
+      "difference_points": 0.0,
+      "ci95_points": [
+        -27.7,
+        27.7
+      ],
+      "verdict": "no measurable difference"
     }
   ],
   "failures": [
@@ -1097,7 +1312,7 @@
       "alias": "q8",
       "trial": "python-aliasing",
       "kind": "coding",
-      "outcome": "incorrect",
+      "outcome": "misformatted",
       "excerpt": "<think>We need answer only JSON object with key answer. Need determine result value in Python 3. Let's parse. a = [[0]] * 3 creates list with three references t"
     },
     {
@@ -1105,7 +1320,7 @@
       "alias": "nvfp4-v1",
       "trial": "python-aliasing",
       "kind": "coding",
-      "outcome": "incorrect",
+      "outcome": "misformatted",
       "excerpt": "{\"answer\": \"[[[0, 1], [2], [0, 1]], [[0, 1], [0, 1], [0, 1]]]\"}"
     },
     {
@@ -1113,8 +1328,72 @@
       "alias": "q4-v1",
       "trial": "python-aliasing",
       "kind": "coding",
-      "outcome": "malformed",
+      "outcome": "misformatted",
       "excerpt": "{\"answer\": [[[0, 1], [2], [0, 1]], [[0, 1], [0, 1], [0, 1]]]]}"
+    },
+    {
+      "run_id": "flint-1.1-hard-20261224T022349Z",
+      "alias": "q8",
+      "trial": "config-l2-01-131072-r1",
+      "kind": "agent",
+      "outcome": "incorrect",
+      "excerpt": "All files now follow docs/rules.md: - privacy: work_s set to 24 (timeout_s 29 = 24 + max(timeout of support=5), memory 320, alert 87 = 3×29). - metrics: tier se"
+    },
+    {
+      "run_id": "flint-1.1-hard-20261224T022349Z",
+      "alias": "q8",
+      "trial": "trace-l4-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[254, [45], [[0, 28], [1, 34], [2, 10], [3, 76], [4, 91]]]"
+    },
+    {
+      "run_id": "flint-1.1-hard-20261224T022349Z",
+      "alias": "q8",
+      "trial": "schedule-l5-01-65536-r1",
+      "kind": "coding",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "flint-1.1-hard-20261224T022349Z",
+      "alias": "q8",
+      "trial": "imports-l5-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[88,53,44,88]"
+    },
+    {
+      "run_id": "flint-1.1-hard-20261224T022349Z",
+      "alias": "q8",
+      "trial": "trace-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[114, [], [[0, 244], [1, 465], [2, 945], [3, 579], [4, 514]]]"
+    },
+    {
+      "run_id": "flint-1.1-hard-20261224T022349Z",
+      "alias": "q8",
+      "trial": "edits-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[\"buildPage\",\"routePage\",\"storePage\",\"packPage\",\"scanUser\",\"indexUser\",\"joinFile\",\"routeFile\",\"indexPage\",\"joinTask\",\"openTask\",\"packUser\",\"resetTask\",\"sendTask"
+    },
+    {
+      "run_id": "flint-1.1-hard-20261224T022349Z",
+      "alias": "q8",
+      "trial": "schedule-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "flint-1.1-hard-20261224T022349Z",
+      "alias": "q8",
+      "trial": "imports-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[92,55,18,18]"
     }
   ],
   "memory": [
@@ -1180,10 +1459,18 @@
       "min_ram_available_gib": 75.77,
       "peak_swap_used_gib": 1.27,
       "baseline_ram_available_gib": 120.38
+    },
+    {
+      "run_id": "flint-1.1-hard-20261224T022349Z",
+      "alias": "q8",
+      "min_ram_available_gib": 70.76,
+      "peak_swap_used_gib": 1.25,
+      "baseline_ram_available_gib": 120.55
     }
   ],
   "gaps": [
     "flint-screen-20261219T012405Z: server settings (OLLAMA_* such as KV cache type) unrecorded",
-    "flint-long-20261219T012405Z: server settings (OLLAMA_* such as KV cache type) unrecorded"
+    "flint-long-20261219T012405Z: server settings (OLLAMA_* such as KV cache type) unrecorded",
+    "q8: digest changed between runs (2 digests); results may mix weights"
   ]
 }

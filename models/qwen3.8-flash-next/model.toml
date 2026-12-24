@@ -53,6 +53,16 @@ description = "One synthetic retrieval case filling a 256K allocation."
 candidates = ["q4", "iq4", "iq3"]
 blocks = [{ cases = "retrieval", contexts = [262144], output = 8192 }]
 
+# Run iq3, the served build, first. If it fails a fair share, run both in one run so they are compared task by task.
+[suites.hard]
+description = "Quality check on harder work: 15 long generated coding tasks. The archived run also had 18 multi-turn tool tasks, since removed."
+candidates = ["iq3", "q4"]
+blocks = [{ cases = "coding-hard", contexts = [65536], output = 40960, params = { count = 1, levels = [4, 5, 6] } }]
+
+# Leave hard runs out of the headline: they do not cover every build.
+[report]
+summary_runs = ["qwen3.8-flash-next-quick-20261220T135059Z", "qwen3.8-flash-next-full-20261220T142414Z", "qwen3.8-flash-next-long-20261220T150259Z"]
+
 [serve.agent]
 tag = "qwen3.8-flash-next:ud-iq3-xxs-agent"
 candidate = "iq3"

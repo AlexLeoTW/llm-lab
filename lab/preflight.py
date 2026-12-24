@@ -272,5 +272,5 @@ def smoke(api, c, sampling, think, output, needs_tools, add):
             add("smoke", c.alias, "pass", f"{name}: passed")
         else:
             add("smoke", c.alias, "fail", f"{name}: {outcome}; got {sample!r}"
-                + ("; check the chat template, renderer, and parser" if outcome in ("malformed", "incorrect") else ""),
+                + ("; check the chat template, renderer, and parser" if outcome in ("misformatted", "malformed", "incorrect") else ""),
                 {"record": record})

@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections import Counter
 from statistics import median
 
-from . import grading
+from . import compare, grading
 from .model import Family
 from .runs import Run, trial_context
 
@@ -42,11 +42,21 @@ def ok_records(records):
     return [r for r in records if "response" in r and "error" not in r]
 
 
+def totals(record: dict) -> dict:
+    """Token counts and durations of a trial, summed over the turns of an agent trial."""
+    responses = [turn["response"] for turn in record.get("turns", [])] + [record["response"]]
+    if len(responses) == 1:
+        return record["response"]
+    fields = ("prompt_eval_count", "prompt_eval_cached_count", "prompt_eval_duration", "eval_count", "eval_duration",
+              "load_duration")
+    return {f: sum(r[f] for r in responses) for f in fields if all(r.get(f) is not None for r in responses)}
+
+
 def speed_row(run: Run, alias: str, kind: str, context: int, trials: list[dict]) -> dict:
     model = run.models[alias]
     present = [model.records[t["id"]] for t in trials if t["id"] in model.records]
     good = ok_records(present)
-    responses = [r["response"] for r in good]
+    responses = [totals(r) for r in good]
     allocations = [r.get("running_model") or {} for r in good]
     gpu = [100 * a["size_vram"] / a["size"] for a in allocations if a.get("size") and a.get("size_vram") is not None]
     load_field = "warmup_response" if kind == "throughput" else "response"
@@ -176,10 +186,12 @@ def compute(family: Family, runs: list[Run]) -> dict:
     pick = lambda rows: [r for r in rows if r["run_id"] in chosen]  # noqa: E731
     summary = summarize(measured, labels, latest(pick(speed), chosen), pick(quality), pick(memory))
     summary["runs"] = chosen
+    comparisons = [row for run in runs for row in compare.compare_run(run, order)]
     return {
         "family": family.name, "grader_version": grading.VERSION,
         "candidate_order": measured, "candidates": candidates, "runs": run_entries,
-        "summary": summary, "speed": speed, "quality": quality, "failures": failures,
+        "summary": summary, "speed": speed, "quality": quality,
+        "comparisons": comparisons, "failures": failures,
         "memory": memory, "gaps": gaps,
     }
 

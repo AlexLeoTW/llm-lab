@@ -37,7 +37,13 @@ models/<family>/
 
 Setup scripts call a handful of helpers from [scripts/lib.sh](../scripts/lib.sh): `pull`, `create`, `create_from`, and `hf_download`. `pull` skips installed tags, so re-running a script never swaps in newer weights than the ones benchmarked. Declare any `ollama_data/imports/…` folder a script creates in the candidate's `imports` list, so cleanup can remove it.
 
-Suites pick case sets from the shared library in [lab/cases](../lab/cases): `throughput`, `coding-answer`, `tool-call`, `chat-quick`, `chat-extra`, `retrieval`, and `vision`. Families that use the same sets can be compared.
+Suites pick case sets from the shared library in [lab/cases](../lab/cases): `throughput`, `coding-answer`, `tool-call`, `chat-quick`, `chat-extra`, `coding-hard`, `retrieval`, and `vision`. Families that use the same sets can be compared.
+
+The chat sets saturate on current models, so use them to catch broken builds, not to rank quants. `coding-hard` generates tasks with computed answers: `params = { count = 2, levels = [1, 2, 3] }` gives 30, two per template and level. Levels 1 to 3 proved too easy in trial runs; levels 4 to 6 are the same tasks at greater length, and need at least 32K output tokens in a 64K context. Raise `count` for more distinct tasks (earlier ones stay the same), and drop levels the best quant always passes or always fails. `repeats` asks the same tasks again.
+
+The archived `hard` runs also used an `agent-tasks` set of multi-turn tool work. It was dropped because no model missed more than one of its 18 tasks; `lab/workspace.py` is there to grade those runs. The set and its earlier trial runs are at the git tag `archive/coding-hard`.
+
+The `hard` suites run 15 of these tasks at levels 4 to 6 on each served build. They are kept because they separate two of the four models: Muse Glimmer 1.5 Q4_K passed 14 and Flint 1.1 Q8 passed 8. They have not been shown to separate quants of one model.
 
 ## Preflight
 
@@ -59,11 +65,13 @@ For a remote Ollama, pass `--url http://HOST:11434 --ollama-hostname HOST`. Host
 - `run.json`: hosts, Ollama version, container image and settings, source commit and file hashes, suite, status.
 - `preflight.json`: the checks that passed.
 - `trials.jsonl`: exact prompts, images (base64), options, tools, and expected answers.
-- `<alias>/model.json` and `<alias>/results.jsonl`: digest, `/api/show`, host memory samples, and one raw response per trial.
+- `<alias>/model.json` and `<alias>/results.jsonl`: digest, `/api/show`, host memory samples, and one raw response per trial. Archived agent trials also hold each earlier turn with the tool results the model was sent; grading replays those calls on the archived files, and their token counts and times are summed over all turns.
 
 `lab publish RUN_ID --yes` writes a reproducible archive to `models/<family>/runs/`, records its checksum, commits only those two files, pushes the current branch, and leaves a marker. `lab cleanup` deletes the raw run only after that marker, the archive checksum, and a remote branch containing the commit all agree.
 
 Never edit archived responses. When grading rules change, bump `VERSION` in [lab/grading.py](../lab/grading.py) and regenerate reports. Legacy runs keep the grades they were recorded with.
+
+Only `passed` counts as a pass. `misformatted` is the right value in the wrong format (quoted JSON, extra text or brackets), `incorrect` a wrong value, `malformed` no usable JSON, and `truncated` an answer that hit the output cap or an agent trial that ran out of turns.
 
 ## Pinned weights
 
@@ -90,6 +98,8 @@ When a pinned tag fails the check, or `lab updates` reports a change, either rei
 `lab report FAMILY` regenerates `facts.json`, the charts, and the text between `<!-- lab:generated … -->` markers in `report.md`. It never touches the editorial sections: **Decision**, **Highlights**, and **Interpretation and limits**. `[report] summary_runs` in `model.toml` chooses which runs feed the headline table and charts when runs overlap; the Results section always lists every run.
 
 `lab report FAMILY --check` fails when generated output is stale, an editorial section is empty or still holds a `lab:todo` marker, a decimal or fraction in the prose matches no measured value, or a backticked run ID has no archive. Mark a figure you computed from measured values with "(derived)" on its line.
+
+Each run with two or more candidates and at least five shared tasks gets a paired comparison against its largest build. The unit is a distinct task, with repeats averaged, so more repeats do not narrow the interval as more tasks do. "No measurable difference" means the 95% interval includes zero: it does not show the builds are equal, so read the interval's width too. The intervals are not corrected for comparing several candidates.
 
 ## Cleanup
 
