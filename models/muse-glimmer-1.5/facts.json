@@ -525,6 +525,59 @@
       "archive": "muse-glimmer-1.5-agent-calibration-20261223T143519Z.tar.gz",
       "sha256": "99b37a1611d5298d579dcef8f32b604b8b0c1bbf76e7f067d532199cb4f29968",
       "checksum_ok": true
+    },
+    {
+      "run_id": "muse-glimmer-1.5-hard-20261224T082627Z",
+      "suite": "hard",
+      "status": "complete",
+      "started_at": "2026-12-24T08:26:27.908122+00:00",
+      "finished_at": "2026-12-24T10:20:51.790461+00:00",
+      "schema": 2,
+      "grader_version_at_run": 4,
+      "commit": "500684a29716bf5911fbfe8af748cc54ee874004",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.0.0-44-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128799604,
+          "ram_available_kib": 125769820,
+          "swap_total_kib": 8388604,
+          "swap_used_kib": 1268828
+        }
+      },
+      "think": "xhigh",
+      "models": [
+        "q4"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        65536,
+        131072
+      ],
+      "trials_per_model": 33,
+      "planned": 33,
+      "recorded": 33,
+      "archive": "muse-glimmer-1.5-hard-20261224T082627Z.tar.gz",
+      "sha256": "f6b69d30ceed610a9624b7524061403138ec03a1d8739636d0ab994f16c76344",
+      "checksum_ok": true
     }
   ],
   "summary": {
@@ -1144,6 +1197,40 @@
       "allocated_context": 131072.0,
       "gpu_pct": 100.0,
       "vram_gib": 4.6
+    },
+    {
+      "run_id": "muse-glimmer-1.5-hard-20261224T082627Z",
+      "alias": "q4",
+      "kind": "scored",
+      "context": 65536,
+      "planned": 15,
+      "responses": 15,
+      "input_tokens": 1086,
+      "output_tokens": 9219,
+      "prefill_tps": 338.06,
+      "decode_tps": 39.81,
+      "load_s": 0.0,
+      "wall_s": 235.08,
+      "allocated_context": 65536,
+      "gpu_pct": 100.0,
+      "vram_gib": 4.86
+    },
+    {
+      "run_id": "muse-glimmer-1.5-hard-20261224T082627Z",
+      "alias": "q4",
+      "kind": "scored",
+      "context": 131072,
+      "planned": 18,
+      "responses": 18,
+      "input_tokens": 45219.0,
+      "output_tokens": 4653.0,
+      "prefill_tps": 298.28,
+      "decode_tps": 37.77,
+      "load_s": 0.0,
+      "wall_s": 139.77,
+      "allocated_context": 131072.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 4.86
     }
   ],
   "quality": [
@@ -2000,6 +2087,34 @@
       "request_error": 0,
       "missing": 0,
       "median_correct_wall_s": 141.77
+    },
+    {
+      "run_id": "muse-glimmer-1.5-hard-20261224T082627Z",
+      "alias": "q4",
+      "kind": "agent",
+      "planned": 18,
+      "passed": 18,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 139.77
+    },
+    {
+      "run_id": "muse-glimmer-1.5-hard-20261224T082627Z",
+      "alias": "q4",
+      "kind": "coding",
+      "planned": 15,
+      "passed": 14,
+      "misformatted": 0,
+      "incorrect": 1,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 217.27
     }
   ],
   "comparisons": [
@@ -2326,6 +2441,14 @@
       "kind": "coding",
       "outcome": "truncated",
       "excerpt": ""
+    },
+    {
+      "run_id": "muse-glimmer-1.5-hard-20261224T082627Z",
+      "alias": "q4",
+      "trial": "trace-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[-84, [], [[0, 331], [1, 364], [2, 889], [3, 802], [4, 306]]]"
     }
   ],
   "memory": [
@@ -2503,6 +2626,13 @@
       "min_ram_available_gib": 89.29,
       "peak_swap_used_gib": 1.18,
       "baseline_ram_available_gib": 119.85
+    },
+    {
+      "run_id": "muse-glimmer-1.5-hard-20261224T082627Z",
+      "alias": "q4",
+      "min_ram_available_gib": 87.27,
+      "peak_swap_used_gib": 1.21,
+      "baseline_ram_available_gib": 119.98
     }
   ],
   "gaps": []

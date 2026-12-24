@@ -845,6 +845,59 @@
       "archive": "inkling-2-mini-vision-20261223T030045Z.tar.gz",
       "sha256": "f0363fe6f097b5275dcce3ceb00f6a734044bde5e1e352896c4943d91eec20c5",
       "checksum_ok": true
+    },
+    {
+      "run_id": "inkling-2-mini-hard-20261224T054431Z",
+      "suite": "hard",
+      "status": "complete",
+      "started_at": "2026-12-24T05:44:31.469966+00:00",
+      "finished_at": "2026-12-24T08:25:25.253162+00:00",
+      "schema": 2,
+      "grader_version_at_run": 4,
+      "commit": "500684a29716bf5911fbfe8af748cc54ee874004",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.0.0-44-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128799604,
+          "ram_available_kib": 126208704,
+          "swap_total_kib": 8388604,
+          "swap_used_kib": 1269656
+        }
+      },
+      "think": "high",
+      "models": [
+        "iq4"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        65536,
+        131072
+      ],
+      "trials_per_model": 33,
+      "planned": 33,
+      "recorded": 33,
+      "archive": "inkling-2-mini-hard-20261224T054431Z.tar.gz",
+      "sha256": "0b646912083862398918e9009ffa44379b56bd5a581aaea457fab55538654a1f",
+      "checksum_ok": true
     }
   ],
   "summary": {
@@ -1554,6 +1607,40 @@
       "allocated_context": 32768.0,
       "gpu_pct": 100.0,
       "vram_gib": 2.42
+    },
+    {
+      "run_id": "inkling-2-mini-hard-20261224T054431Z",
+      "alias": "iq4",
+      "kind": "scored",
+      "context": 65536,
+      "planned": 15,
+      "responses": 15,
+      "input_tokens": 1082,
+      "output_tokens": 16842,
+      "prefill_tps": 617.17,
+      "decode_tps": 42.93,
+      "load_s": 0.0,
+      "wall_s": 401.9,
+      "allocated_context": 65536,
+      "gpu_pct": 100.0,
+      "vram_gib": 4.97
+    },
+    {
+      "run_id": "inkling-2-mini-hard-20261224T054431Z",
+      "alias": "iq4",
+      "kind": "scored",
+      "context": 131072,
+      "planned": 18,
+      "responses": 18,
+      "input_tokens": 51904.0,
+      "output_tokens": 4754.0,
+      "prefill_tps": 441.03,
+      "decode_tps": 45.85,
+      "load_s": 0.0,
+      "wall_s": 112.51,
+      "allocated_context": 131072.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 4.97
     }
   ],
   "quality": [
@@ -3180,6 +3267,34 @@
       "request_error": 0,
       "missing": 0,
       "median_correct_wall_s": 3.57
+    },
+    {
+      "run_id": "inkling-2-mini-hard-20261224T054431Z",
+      "alias": "iq4",
+      "kind": "agent",
+      "planned": 18,
+      "passed": 17,
+      "misformatted": 0,
+      "incorrect": 1,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 114.73
+    },
+    {
+      "run_id": "inkling-2-mini-hard-20261224T054431Z",
+      "alias": "iq4",
+      "kind": "coding",
+      "planned": 15,
+      "passed": 12,
+      "misformatted": 0,
+      "incorrect": 1,
+      "malformed": 0,
+      "truncated": 2,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 362.3
     }
   ],
   "comparisons": [
@@ -3677,6 +3792,38 @@
       "kind": "retrieval",
       "outcome": "truncated",
       "excerpt": ""
+    },
+    {
+      "run_id": "inkling-2-mini-hard-20261224T054431Z",
+      "alias": "iq4",
+      "trial": "rename-l1-01-131072-r1",
+      "kind": "agent",
+      "outcome": "incorrect",
+      "excerpt": "DONE"
+    },
+    {
+      "run_id": "inkling-2-mini-hard-20261224T054431Z",
+      "alias": "iq4",
+      "trial": "trace-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[123, [], [[0, 89], [1, 240], [2, 650], [3, 292], [4, 511]]]"
+    },
+    {
+      "run_id": "inkling-2-mini-hard-20261224T054431Z",
+      "alias": "iq4",
+      "trial": "edits-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "inkling-2-mini-hard-20261224T054431Z",
+      "alias": "iq4",
+      "trial": "schedule-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "truncated",
+      "excerpt": ""
     }
   ],
   "memory": [
@@ -3770,6 +3917,13 @@
       "min_ram_available_gib": 99.03,
       "peak_swap_used_gib": 1.18,
       "baseline_ram_available_gib": 120.36
+    },
+    {
+      "run_id": "inkling-2-mini-hard-20261224T054431Z",
+      "alias": "iq4",
+      "min_ram_available_gib": 83.6,
+      "peak_swap_used_gib": 1.21,
+      "baseline_ram_available_gib": 120.22
     }
   ],
   "gaps": [
