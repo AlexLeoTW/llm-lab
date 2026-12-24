@@ -475,6 +475,7 @@ Suites as defined in [model.toml](model.toml):
 - `hard-calibration`: Difficulty check before ranking quants: 30 generated coding tasks on the largest and smallest builds, 4 draft tokens. coding-hard at 32K, 16,384 output tokens, ×1.
 - `hard-long`: Difficulty check at levels 4 to 6: 30 longer generated coding tasks on the smallest build, 4 draft tokens. coding-hard at 64K, 40,960 output tokens, ×1.
 - `agent-calibration`: Difficulty check: 18 multi-turn tool tasks on the smallest build, 4 draft tokens. agent-tasks at 128K, 16,384 output tokens, ×1.
+- `hard`: Model comparison on harder work, 4 draft tokens as in the agent tag: 18 multi-turn tool tasks, then 15 long generated coding tasks. agent-tasks at 128K, 16,384 output tokens, ×1; coding-hard at 64K, 40,960 output tokens, ×1.
 
 Sampling: `temperature=1.0`, `top_p=0.95`, `top_k=64`, `min_p=0.0`, `repeat_penalty=1.0`, `draft_num_predict=0`. Throughput trials unload the model, warm it up at the target context, then time a fresh request; prefill rates exclude cached prompt tokens. Graded trials check the final JSON value or the structured tool call (grader v4).
 <!-- /lab:generated environment -->
