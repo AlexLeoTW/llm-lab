@@ -194,6 +194,59 @@
       "archive": "qwen3.8-flash-next-long-20261220T150259Z.tar.gz",
       "sha256": "3c273b76ee77ecac2f0802bb5a7f747c2b1554b8b2ad5ef7206e84d9810c800a",
       "checksum_ok": true
+    },
+    {
+      "run_id": "qwen3.8-flash-next-hard-20261223T154343Z",
+      "suite": "hard",
+      "status": "complete",
+      "started_at": "2026-12-23T15:43:43.394873+00:00",
+      "finished_at": "2026-12-23T19:39:14.306167+00:00",
+      "schema": 2,
+      "grader_version_at_run": 4,
+      "commit": "9576442b3caac2ed2d7e1d5bf651fdd881c3e135",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.0.0-44-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128799604,
+          "ram_available_kib": 125524324,
+          "swap_total_kib": 8388604,
+          "swap_used_kib": 1234676
+        }
+      },
+      "think": "xhigh",
+      "models": [
+        "iq3"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        65536,
+        131072
+      ],
+      "trials_per_model": 33,
+      "planned": 33,
+      "recorded": 33,
+      "archive": "qwen3.8-flash-next-hard-20261223T154343Z.tar.gz",
+      "sha256": "1e7b2f22fde03f2ce7d2721d157b3e9ec6be1e5e628871777e427757c926380e",
+      "checksum_ok": true
     }
   ],
   "summary": {
@@ -509,6 +562,40 @@
       "allocated_context": 262144,
       "gpu_pct": 100.0,
       "vram_gib": 51.87
+    },
+    {
+      "run_id": "qwen3.8-flash-next-hard-20261223T154343Z",
+      "alias": "iq3",
+      "kind": "scored",
+      "context": 65536,
+      "planned": 15,
+      "responses": 15,
+      "input_tokens": 1153,
+      "output_tokens": 18881,
+      "prefill_tps": 383.38,
+      "decode_tps": 30.36,
+      "load_s": 0.0,
+      "wall_s": 642.43,
+      "allocated_context": 65536,
+      "gpu_pct": 100.0,
+      "vram_gib": 51.04
+    },
+    {
+      "run_id": "qwen3.8-flash-next-hard-20261223T154343Z",
+      "alias": "iq3",
+      "kind": "scored",
+      "context": 131072,
+      "planned": 18,
+      "responses": 18,
+      "input_tokens": 39856.0,
+      "output_tokens": 4336.0,
+      "prefill_tps": 278.91,
+      "decode_tps": 30.35,
+      "load_s": 0.0,
+      "wall_s": 154.28,
+      "allocated_context": 131072.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 51.31
     }
   ],
   "quality": [
@@ -889,6 +976,34 @@
       "request_error": 0,
       "missing": 0,
       "median_correct_wall_s": 707.73
+    },
+    {
+      "run_id": "qwen3.8-flash-next-hard-20261223T154343Z",
+      "alias": "iq3",
+      "kind": "agent",
+      "planned": 18,
+      "passed": 17,
+      "misformatted": 1,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 170.83
+    },
+    {
+      "run_id": "qwen3.8-flash-next-hard-20261223T154343Z",
+      "alias": "iq3",
+      "kind": "coding",
+      "planned": 15,
+      "passed": 12,
+      "misformatted": 0,
+      "incorrect": 1,
+      "malformed": 0,
+      "truncated": 2,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 558.29
     }
   ],
   "comparisons": [
@@ -961,7 +1076,40 @@
       "verdict": "no measurable difference"
     }
   ],
-  "failures": [],
+  "failures": [
+    {
+      "run_id": "qwen3.8-flash-next-hard-20261223T154343Z",
+      "alias": "iq3",
+      "trial": "incident-l2-01-131072-r1",
+      "kind": "agent",
+      "outcome": "misformatted",
+      "excerpt": "**Chain traced (last attempt only at each hop):** | Hop | Service | Req | Outcome | |---|---|---|---| | 1 | metrics | `b3d39c` | retry 2 → quota `05f5b3` (E_UPS"
+    },
+    {
+      "run_id": "qwen3.8-flash-next-hard-20261223T154343Z",
+      "alias": "iq3",
+      "trial": "edits-l4-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[\"sortUser\",\"printFile\",\"routeUser\",\"printPage\",\"matchTask\",\"retryFile\",\"parseUser\",\"mergePage\",\"watchPage\",\"syncPage\",\"matchFile\",\"trimPage\",\"sortFile\",\"scanTa"
+    },
+    {
+      "run_id": "qwen3.8-flash-next-hard-20261223T154343Z",
+      "alias": "iq3",
+      "trial": "trace-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "qwen3.8-flash-next-hard-20261223T154343Z",
+      "alias": "iq3",
+      "trial": "edits-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "truncated",
+      "excerpt": ""
+    }
+  ],
   "memory": [
     {
       "run_id": "qwen3.8-flash-next-quick-20261220T135059Z",
@@ -1025,6 +1173,13 @@
       "min_ram_available_gib": 64.02,
       "peak_swap_used_gib": 1.37,
       "baseline_ram_available_gib": 120.47
+    },
+    {
+      "run_id": "qwen3.8-flash-next-hard-20261223T154343Z",
+      "alias": "iq3",
+      "min_ram_available_gib": 55.19,
+      "peak_swap_used_gib": 1.33,
+      "baseline_ram_available_gib": 120.03
     }
   ],
   "gaps": []
