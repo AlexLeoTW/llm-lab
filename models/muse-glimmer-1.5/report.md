@@ -547,7 +547,6 @@ uv run lab bench muse-glimmer-1.5 long
 uv run lab bench muse-glimmer-1.5 vision
 uv run lab bench muse-glimmer-1.5 hard-calibration
 uv run lab bench muse-glimmer-1.5 hard-long
-uv run lab bench muse-glimmer-1.5 agent-calibration
 uv run lab bench muse-glimmer-1.5 hard
 ```
 <!-- /lab:generated evidence -->
