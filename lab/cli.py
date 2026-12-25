@@ -555,12 +555,18 @@ def cmd_adopt(args) -> int:
 
 
 def cmd_registry(args) -> int:
+    if bool(args.host) != bool(args.out):
+        raise Exit("--host and --out go together")
+    path = content = None
+    if args.host:
+        path, content = args.out, registry.render_host(hosts.get(args.host), registry.web_url())
+    name = args.out or "docs/models.md"
     if args.check:
-        stale = registry.stale()
-        emit(args, {"ok": not stale}, "docs/models.md is stale; run lab registry" if stale else "docs/models.md is current.")
+        stale = registry.stale(path, content)
+        emit(args, {"ok": not stale}, f"{name} is stale; regenerate it without --check" if stale else f"{name} is current.")
         return 1 if stale else 0
-    changed = registry.write()
-    emit(args, {"changed": changed}, "updated docs/models.md" if changed else "Already current.")
+    changed = registry.write(path, content)
+    emit(args, {"changed": changed}, f"updated {name}" if changed else "Already current.")
     return 0
 
 
@@ -668,7 +674,9 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--suite", help="copy the blocks of this suite (default: the family's default suite)")
     p.add_argument("--yes", action="store_true", help="write the files")
 
-    p = command("registry", cmd_registry, "Regenerate docs/models.md from every family's served tags.")
+    p = command("registry", cmd_registry, "Regenerate docs/models.md from every family's served tags, or one host's page elsewhere.")
+    p.add_argument("--host", help="write only this host's picks, with their numbers and links to this repository; needs --out")
+    p.add_argument("--out", type=Path, metavar="FILE", help="the page to write, in the repository that runs the host")
     p.add_argument("--check", action="store_true")
 
     p = command("report", cmd_report, "Regenerate facts.json, charts, and the generated blocks of report.md.")

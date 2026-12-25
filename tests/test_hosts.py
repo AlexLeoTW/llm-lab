@@ -162,3 +162,32 @@ def test_a_pick_without_runs_on_its_host_is_a_gap(two_hosts):
     gap = "serve agent: no archived run was recorded on its host, mini"
     assert gap in facts.compute(replace(family, serve=pick), both[:1])["gaps"]
     assert gap not in facts.compute(replace(family, serve=pick), both)["gaps"]
+
+
+@pytest.mark.parametrize("remote", ["git@github.com:org/llm-lab.git", "https://github.com/org/llm-lab.git",
+                                    "https://github.com/org/llm-lab", "ssh://git@github.com/org/llm-lab.git"])
+def test_web_url(monkeypatch, remote):
+    monkeypatch.setattr(registry.subprocess, "run", lambda *a, **k: type("P", (), {"stdout": remote + "\n"})())
+    assert registry.web_url() == "https://github.com/org/llm-lab"
+
+
+def test_web_url_needs_a_remote(monkeypatch):
+    monkeypatch.setattr(registry.subprocess, "run", lambda *a, **k: type("P", (), {"stdout": ""})())
+    with pytest.raises(ConfigError, match="origin remote is not set"):
+        registry.web_url()
+
+
+def test_host_page_lists_only_that_hosts_picks(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(registry, "web_url", lambda: "https://example.org/lab")
+    page = tmp_path / "docs" / "models.md"
+    argv = ["registry", "--host", "hercules", "--out", str(page)]
+    assert cli.main([*argv, "--check"]) == 1
+    assert cli.main(argv) == 0 and cli.main([*argv, "--check"]) == 0
+    text = page.read_text()
+    summary = json.loads((FLINT / "facts.json").read_text())["summary"]["Hercules"]
+    checks = summary["quality_totals"]["q8"]
+    row = next(line for line in text.splitlines() if line.startswith("| `flint-1.1:40b-a2b-q8-agent`"))
+    assert f"| {checks['passed']}/{checks['planned']} | 28.11 at 256K | 75.77 |" in row
+    assert "(https://example.org/lab/blob/main/models/flint-1.1/report.md)" in row and "](../" not in text
+    assert registry.render_host(hosts.get("mini"), "x").endswith("No served tags yet.\n")
+    assert cli.main(["registry", "--host", "hercules"]) == 2

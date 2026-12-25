@@ -2,9 +2,22 @@
 
 Run everything from the repository root on the Ollama host (Hercules), with `uv run lab …`. Every command prints `--help`, accepts `--json`, and, when a terminal is attached, asks for missing arguments. Commands that change the host or the repository (`setup`, `select`, `pin`, `publish`, `cleanup`, `new`) show a dry run first and act only with `--yes`.
 
-To type `lab` instead of `uv run lab`, add `alias lab='uv run --project ~/docker/ollama-host lab'` to your shell profile; the commands below use the short form.
+To type `lab` instead of `uv run lab`, add `alias lab='uv run --project ~/docker/ollama-host/lab lab'` to your shell profile; the commands below use the short form.
 
 The lab looks for the Compose project that runs Ollama, and its `ollama_data/`, in the repository that holds the lab as a submodule, and otherwise in its own root. If they live elsewhere, copy [lab.local.example.toml](../lab.local.example.toml) to `lab.local.toml` and set `compose_dir`; set `host` to record a name other than the system hostname. Git ignores the file. Setup scripts find the folder with `python3`, which must be 3.11 or newer.
+
+### Set up a host
+
+In the repository that holds the lab as a submodule at `lab/`:
+
+```sh
+git submodule update --init
+git -C lab switch main        # lab publish needs a branch
+git -C lab remote set-url --push origin git@github.com:AlexLeoTW/llm-lab.git
+cp lab/lab.local.example.toml lab/lab.local.toml    # then list private strings
+```
+
+Set `branch = main` and `update = merge` for the submodule in `.gitmodules`, so `git submodule update` leaves the lab on its branch. Raw runs live in `lab/runs/`: `git submodule deinit -f` or deleting `lab/` destroys any that are not published. A published run makes the host repository show `lab` as modified; commit that only when a pick changes.
 
 ## The cycle
 
@@ -19,6 +32,12 @@ The lab looks for the Compose project that runs Ollama, and its `ollama_data/`, 
 | 7. Report | `lab report model-x`, write the editorial sections, `lab report model-x --check` | Agent or person: the verdict and its reasons |
 | 8. Pick | `lab select model-x q8 --as agent --param temperature=1.0 --use "Coding agents" --yes` | Agent or person: the pick and its parameters; the CLI pins its weights |
 | 9. Clean up | `lab cleanup model-x --yes` | CLI removes what no served tag needs |
+
+In the repository that holds the lab, regenerate that host's page and commit it together with the new lab version, so one merge request shows what the host will run:
+
+```sh
+lab registry --host hercules --out ../docs/models.md   # from the lab folder
+```
 
 Each pick belongs to one host. `lab select` assigns it to this machine, or to the host in `--host`; from another machine, add `--no-install` and run `lab setup FAMILY --serve NAME --yes` on that host.
 
