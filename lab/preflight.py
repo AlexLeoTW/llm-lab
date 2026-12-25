@@ -4,7 +4,8 @@ Four groups, in order:
   host     Ollama reachable and idle, git tree clean, disk space, server settings recorded
   install  every tag present with a digest and the renderer/parser/capabilities in model.toml
   load     each model loads at the suite's largest context with the full window allocated
-  smoke    each model returns a trivial JSON answer, and a native tool call when the suite needs one
+  smoke    each model returns a trivial JSON answer, and a native tool call when the suite needs one;
+           in a decision suite, a reasoning level instead
 """
 
 from __future__ import annotations
@@ -15,8 +16,9 @@ import shutil
 import subprocess
 
 from . import config, grading, host, hosts
+from .cases import judge
 from .model import Candidate, Family, Suite
-from .ollama import Ollama, OllamaError, think_value
+from .ollama import Ollama, OllamaError, is_native_judge, think_value
 from .paths import ROOT, RUNS
 from .verify import install_problems, think_problem
 
@@ -30,6 +32,7 @@ SMOKE_TOOL = {
     },
 }
 SMOKE_TOOL_PROMPT = "Use the read_file tool to read README.md. Do not answer in prose."
+SMOKE_DECISION = "Rename the local variable `count` to `total`."
 MIN_FREE_BYTES = 2 * 1024**3
 
 
@@ -136,6 +139,7 @@ def run(api: Ollama, family: Family, suite: Suite, candidates: list[Candidate], 
     needs_tools = any("tools" in t["payload"] for t in trials)
     # No image smoke test: a build whose image input is broken must still produce a run that shows it.
     needs_vision = any(m.get("images") for t in trials for m in t["payload"].get("messages", []))
+    decisions = any(t["kind"] == "decision" for t in trials)
     think = think_value(suite.think)
     per_model = len(trials)
     models_word = "model" if len(candidates) == 1 else "models"
@@ -180,9 +184,12 @@ def run(api: Ollama, family: Family, suite: Suite, candidates: list[Candidate], 
     for c in candidates:
         progress(f"preflight: loading {c.alias} at {suite.max_context:,} tokens")
         sampling = {**family.sampling, "num_ctx": suite.max_context}
+        native = decisions and is_native_judge(models[c.alias].get("show"))
         try:
-            models[c.alias]["load"] = load_check(api, c, sampling, think, suite.max_context, add, baseline, progress)
-            if models[c.alias]["load"] is not None:
+            models[c.alias]["load"] = load_check(api, c, sampling, think, suite.max_context, add, baseline, progress, native)
+            if models[c.alias]["load"] is not None and decisions:
+                smoke_decision(api, c, sampling, think, output, native, add)
+            elif models[c.alias]["load"] is not None:
                 smoke(api, c, sampling, think, output, needs_tools, add)
         finally:
             try:
@@ -207,14 +214,17 @@ def settle(baseline, alias, add, progress, record: dict) -> None:
 STARTUP_TIMEOUT = "timed out waiting for llama-server to start"
 
 
-def load_check(api, c, sampling, think, context, add, baseline=None, progress=print) -> dict | None:
+def load_check(api, c, sampling, think, context, add, baseline=None, progress=print, native=False) -> dict | None:
     memory_before = host.read_memory() if api.is_local else None
     payload = {"prompt": "Reply OK.", "options": {**sampling, "num_predict": 8}}
     attempts = 0
     while True:
         attempts += 1
         try:
-            response = api.infer("generate", c.tag, payload, think=think)
+            if native:  # /v1/systemone takes no options, so the server chooses the context
+                response = api.decide(c.tag, judge.request_payload(SMOKE_DECISION), native)
+            else:
+                response = api.infer("generate", c.tag, payload, think=think)
             loaded = next((m for m in api.running() if str(m.get("name") or m.get("model")).casefold()
                            == c.tag.casefold()), None)
             break
@@ -232,7 +242,7 @@ def load_check(api, c, sampling, think, context, add, baseline=None, progress=pr
                 + (" (after one retry)" if attempts > 1 else ""))
             return None
     memory_after = host.read_memory() if api.is_local else None
-    data = {"load_seconds": (response.get("load_duration") or 0) / 1e9, "running": loaded,
+    data = {"load_seconds": None if native else (response.get("load_duration") or 0) / 1e9, "running": loaded,
             "memory_before": memory_before, "memory_after": memory_after, "attempts": attempts}
     if loaded is None:
         add("load", c.alias, "fail", "the model did not stay loaded after the request", data)
@@ -241,10 +251,10 @@ def load_check(api, c, sampling, think, context, add, baseline=None, progress=pr
     gpu = 100 * loaded["size_vram"] / loaded["size"] if loaded.get("size") else None
     detail = f"{allocated or '?':,} ctx allocated" if allocated else "allocation unreported"
     detail += f", {gpu:.0f}% on GPU" if gpu is not None else ""
-    detail += f", {data['load_seconds']:.1f}s load"
+    detail += "" if native else f", {data['load_seconds']:.1f}s load"
     if memory_after:
         detail += f", {memory_after['ram_available_kib'] / 1024**2:.1f} GiB RAM left"
-    if allocated is not None and allocated < context:
+    if allocated is not None and allocated < context and not native:
         add("load", c.alias, "fail", detail + f"; requested {context:,}", data)
     elif attempts > 1:
         add("load", c.alias, "warn", detail + "; loaded on the second attempt after a start-up timeout", data)
@@ -253,6 +263,22 @@ def load_check(api, c, sampling, think, context, add, baseline=None, progress=pr
     else:
         add("load", c.alias, "pass", detail, data)
     return data
+
+
+def smoke_decision(api, c, sampling, think, output, native, add):
+    payload = {**judge.request_payload(SMOKE_DECISION), "options": {**sampling, "num_predict": output}}
+    try:
+        response = api.decide(c.tag, payload, native, think=think)
+    except OllamaError as error:
+        add("smoke", c.alias, "fail", f"decision: {error}")
+        return
+    level = grading.chosen_level({"levels": judge.LEVELS}, response)
+    how = "/v1/systemone" if native else "/api/chat"
+    if level is None:
+        # A model that never names a level is a result, not a broken setup.
+        add("smoke", c.alias, "warn", f"decision: no level in its answer through {how}", {"response": response})
+    else:
+        add("smoke", c.alias, "pass", f"decision: {level} through {how}")
 
 
 def smoke(api, c, sampling, think, output, needs_tools, add):

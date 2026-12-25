@@ -71,6 +71,34 @@ def block_glance(f: dict) -> list[str]:
 
 
 def glance(f: dict, s: dict) -> list[str]:
+    if not s.get("decisions"):
+        return glance_speed(f, s)
+    lines = glance_decisions(f, s)
+    return [*lines, "", *glance_speed(f, s)] if s["contexts"] else lines
+
+
+DECISION_NOTE = ("**Too low** means too little thinking for the task, the worse mistake. **Off by 2+** counts answers two or "
+                 "more levels from a right one, in either direction. Times cover answers that name a level.")
+
+
+def glance_decisions(f: dict, s: dict) -> list[str]:
+    rows = []
+    for alias, d in s["decisions"].items():
+        c = f["candidates"][alias]
+        rows.append([c["label"], f"`{c['tag']}`", f"{d['right']}/{d['planned']}", d["too_low"], d["too_high"],
+                     d["off_by_two"], d["no_answer"], f"{d['hardest_right']}/{d['hardest_planned']}", num(d["median_s"]),
+                     num(d["p95_s"]), f"{d['in_time']}/{d['planned']}", num(d["first_request_s"]), num(d["vram_gib"]),
+                     num(s["min_ram_available_gib"].get(alias))])
+    limit = next(iter(s["decisions"].values()))["limit_s"]
+    return table(["Candidate", "Ollama tag", "Right", "Too low", "Too high", "Off by 2+", "No answer", "xhigh right",
+                  "Median s", "95% within s", f"In {limit:g} s", "First request s", "VRAM GiB", "Min. free RAM (GiB)"],
+                 rows, "ll" + "r" * 12) + [
+        "", f"{DECISION_NOTE} OMP waits {limit:g} s, then keeps the previous level. The first request includes loading "
+        "the model, which may still be in the disk cache; the other times are for a loaded model.",
+        "", f"Summary runs: {', '.join(f'`{r}`' for r in s['runs'])}. The latest run of each candidate counts."]
+
+
+def glance_speed(f: dict, s: dict) -> list[str]:
     ref = s["reference_context"]
     at_ref = s["by_context"].get(ref, {}) if ref else {}
     decode = (at_ref.get("decode_tps") or {})
@@ -132,7 +160,8 @@ def block_results(f: dict) -> list[str]:
                 lines += [f"**{title}** (medians)", ""] + table(
                     ["Candidate", "Context", "Allocated", "Responses", "Input tok", "Output tok",
                      "Prefill t/s", "Decode t/s", "Load s", "Wall s", "VRAM GiB", "GPU"], rows) + [""]
-        quality = [q for q in f["quality"] if q["run_id"] == run["run_id"]]
+        lines += decision_results(f, run["run_id"], labels)
+        quality = [q for q in f["quality"] if q["run_id"] == run["run_id"] and q["kind"] != "decision"]
         if quality:
             rows = [[labels.get(q["alias"], q["alias"]), q["kind"], f"{q['passed']}/{q['planned']}", q["misformatted"],
                      q["incorrect"], q["malformed"], q["truncated"], q["request_error"], q["missing"], num(q["median_correct_wall_s"])]
@@ -151,7 +180,7 @@ def block_results(f: dict) -> list[str]:
                       "(repeats averaged per task; differences in percentage points)", ""] + table(
                 ["Candidate", "Tasks", "Passed", "Reference passed", "Tasks better", "Tasks worse", "Difference",
                  "95% interval", "Verdict"], rows, "lrrrrrrrl") + [""]
-        failures = [x for x in f["failures"] if x["run_id"] == run["run_id"]]
+        failures = [x for x in f["failures"] if x["run_id"] == run["run_id"] and x["kind"] != "decision"]
         if failures:
             rows = [[labels.get(x["alias"], x["alias"]), f"`{x['trial']}`", x["outcome"],
                      f"`{x['excerpt'][:100]}`" if x["excerpt"] else "—"] for x in failures]
@@ -164,6 +193,27 @@ def block_results(f: dict) -> list[str]:
             lines += ["**Host memory** (sampled every 0.5 s on the Ollama host)", ""] + table(
                 ["Candidate", "Free RAM before (GiB)", "Min. free RAM (GiB)", "Peak swap used (GiB)"], rows) + [""]
     return lines or ["No archived runs yet. Run `lab bench`, then `lab publish`."]
+
+
+def decision_results(f: dict, run_id: str, labels: dict) -> list[str]:
+    judged = [d for d in f.get("decisions", []) if d["run_id"] == run_id]
+    if not judged:
+        return []
+    rows = [[labels.get(d["alias"], d["alias"]), d["ladder"], f"{d['right']}/{d['planned']}", d["too_low"], d["too_high"],
+             d["off_by_two"], d["no_answer"], f"{d['hardest_right']}/{d['hardest_planned']}", num(d["median_s"]),
+             num(d["p95_s"]), num(d["max_s"]), f"{d['right_in_time']}/{d['planned']}"] for d in judged]
+    lines = ["**Reasoning levels chosen**, by the set of levels offered", ""] + table(
+        ["Candidate", "Levels", "Right", "Too low", "Too high", "Off by 2+", "No answer", "xhigh right", "Median s",
+         "95% within s", "Slowest s", "Right in time"], rows, "ll" + "r" * 10) + [""]
+    misses = [m for m in f["decision_misses"] if m["run_id"] == run_id]
+    if misses:
+        order = list(misses[0]["answers"])
+        rows = [[f"`{m['case']}`", m["ladder"], " or ".join(m["accept"]),
+                 *("✓" if m["answers"][a] in m["accept"] else m["answers"][a] or "none" for a in order)] for m in misses]
+        lines += ["**Prompts at least one candidate got wrong** ([prompts and reasons](../../lab/cases/judge.toml))", ""]
+        lines += table(["Prompt", "Levels", "Right answer", *(labels.get(a, a) for a in order)], rows,
+                       "l" * (3 + len(order))) + [""]
+    return lines
 
 
 def block_gaps(f: dict) -> list[str]:
@@ -193,6 +243,10 @@ def block_environment(f: dict, family: Family) -> list[str]:
     lines += ["", f"Sampling: {sampling}. Throughput trials unload the model, warm it up at the target context, "
               "then time a fresh request; prefill rates exclude cached prompt tokens. Graded trials check the "
               f"final JSON value or the structured tool call (grader v{grading.VERSION})."]
+    if f.get("decisions"):
+        lines += ["", "Decision trials send OMP's own question about the reasoning level a prompt needs: to decision models "
+                  "through `/v1/systemone`, to other models as a chat prompt with thinking off, taking the first level they "
+                  "name. OMP asks a chat model again when it names none; these runs do not."]
     return lines
 
 

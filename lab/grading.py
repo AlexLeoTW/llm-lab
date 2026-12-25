@@ -96,6 +96,9 @@ def grade(trial: dict, record: dict) -> str | None:
     if "error" in record or "response" not in record:
         return "request_error"
     response = record["response"]
+    if trial["kind"] == "decision":
+        level = chosen_level(trial, response)
+        return "malformed" if level is None else "passed" if level in trial["accept"] else "incorrect"
     if response.get("done_reason") == "length":
         return "truncated"
     if trial["kind"] == "agent":
@@ -108,6 +111,18 @@ def grade(trial: dict, record: dict) -> str | None:
         return "passed" if same_value(actual, trial["expected"]) else "incorrect"
     content = response.get("response", response.get("message", {}).get("content", ""))
     return grade_answer(trial, content)
+
+
+def chosen_level(trial: dict, response: dict) -> str | None:
+    """The level a judge chose. Like OMP, take the first level named anywhere in a chat reply."""
+    try:
+        if "answers" in response:
+            level = response["answers"]["level"]["choice"]
+            return level if level in trial["levels"] else None
+        named = re.search(rf"(?<!\w)(?:{'|'.join(trial['levels'])})(?!\w)", response["message"]["content"], re.IGNORECASE)
+    except (KeyError, TypeError):
+        return None
+    return named[0].lower() if named else None
 
 
 def grade_agent(trial: dict, record: dict) -> str:

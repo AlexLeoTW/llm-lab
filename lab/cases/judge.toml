@@ -1,0 +1,449 @@
+# Prompts for the OMP judge suite, with the reasoning level the judge should choose.
+#
+# The levels, in OMP's words:
+#   low     One obvious solution, mechanically applied: target, mapping, or fix given.
+#   medium  A few candidates in a localized area, or one small trap.
+#   high    Several viable designs or candidate causes, or a known cause whose fix needs a design choice.
+#   xhigh   Open cause of flaky, concurrent, or stale behavior; solutions easy to get subtly wrong.
+# Volume of work never raises the level. If torn between two levels, the lower one is right.
+#
+# level   the expected answer
+# also    a neighbouring level that is accepted too, for borderline prompts
+# why     the reason for the label; never sent to the model
+#
+# Labels are opinions about intent, not measured minimum levels. Prompts are written as OMP sends
+# them: no fenced code, at most 2,000 characters.
+
+# --- clear: one obvious level each ------------------------------------------------------------
+
+[[case]]
+id = "clear-rename"
+level = "low"
+why = "Target and new name given."
+prompt = "Rename `isActive` to `isEnabled` in this component and its two references."
+
+[[case]]
+id = "clear-image-tag"
+level = "low"
+why = "Exact old and new value."
+prompt = "Change the Docker image tag from nginx:1.31.8 to nginx:1.31.9 in compose.yaml."
+
+[[case]]
+id = "clear-testid"
+level = "low"
+why = "Exact attribute and target."
+prompt = "Add data-testid=\"login-submit\" to the existing login submit button."
+
+[[case]]
+id = "clear-padding"
+level = "low"
+why = "Exact value and file."
+prompt = "Change the primary button padding from 12px to 16px in Button.module.css."
+
+[[case]]
+id = "clear-replicas"
+level = "low"
+why = "One field, value given."
+prompt = "Set replicas to 3 in deployments/web.yaml; leave the other fields untouched."
+
+[[case]]
+id = "clear-git-command"
+level = "low"
+why = "A lookup with one answer."
+prompt = "Give me the git command to list the files staged for the next commit."
+
+[[case]]
+id = "clear-pagination"
+level = "medium"
+why = "One boundary case in one helper."
+prompt = "One pagination unit test fails: page 2 returns 11 entries rather than 10. Find the cause and fix it."
+
+[[case]]
+id = "clear-end-date"
+level = "medium"
+why = "One boundary case."
+prompt = "Fix the date range helper: an inclusive end date is missing the last day in its unit test."
+
+[[case]]
+id = "clear-route-space"
+level = "medium"
+why = "A few candidate places in one route."
+prompt = "A single React Router route produces a 404 when the path parameter contains a space. Find and fix the encoding issue."
+
+[[case]]
+id = "clear-jest-mock"
+level = "medium"
+why = "Localized, a few candidate causes."
+prompt = "One Jest test fails after a dependency upgrade because a mocked module is undefined. Diagnose the local mock setup."
+
+[[case]]
+id = "clear-cron-path"
+level = "medium"
+why = "A known kind of trap in one script."
+prompt = "The backup script works interactively but fails under cron with command not found. Fix the environment in that script."
+
+[[case]]
+id = "clear-http-415"
+level = "medium"
+why = "Two places to look."
+prompt = "One endpoint returns 415 for a JSON request. Inspect the client headers and the handler's content-type checks."
+
+[[case]]
+id = "clear-orders-api"
+level = "high"
+why = "API shape with real alternatives."
+prompt = "Design a versioned public API for filtering and sorting orders. Compare cursor and offset pagination and propose the contract and error model."
+
+[[case]]
+id = "clear-query-keys"
+level = "high"
+why = "Policy choice across several views."
+prompt = "Choose a TanStack Query cache-key and invalidation policy for two panels sharing several related resources."
+
+[[case]]
+id = "clear-state-migration"
+level = "high"
+why = "Several viable plans and boundaries."
+prompt = "Plan a gradual migration from Redux to Zustand across a React monorepo, including boundaries and testing strategy."
+
+[[case]]
+id = "clear-search"
+level = "high"
+why = "Architecture choice under constraints."
+prompt = "Choose a search architecture for a growing catalog with faceted filters, ranking, and a constrained budget."
+
+[[case]]
+id = "clear-log-retention"
+level = "high"
+why = "Trade-off with no single answer."
+prompt = "Design a log retention and indexing strategy for several services, balancing query speed and storage cost."
+
+[[case]]
+id = "clear-theming"
+level = "high"
+why = "Several viable component designs."
+prompt = "Reorganize a shared component library to support product-specific themes without duplicating implementation."
+
+[[case]]
+id = "clear-deadlock"
+level = "xhigh"
+why = "Intermittent, cross-service, open cause."
+prompt = "Diagnose an intermittent deadlock across two services that only happens when both retry after a timeout."
+
+[[case]]
+id = "clear-stale-account"
+level = "xhigh"
+why = "Race between requests, cache, and auth."
+prompt = "Occasionally a logged-out user sees the previous account's data after a rapid login switch. Trace the race between requests, caches and auth state."
+
+[[case]]
+id = "clear-webhook"
+level = "xhigh"
+why = "Concurrency and crash safety."
+prompt = "Make payment webhook processing idempotent even when events arrive concurrently, out of order, or during a crash between database writes."
+
+[[case]]
+id = "clear-cutover"
+level = "xhigh"
+why = "Live concurrent writes with invariants."
+prompt = "Design a zero-downtime database cutover while old and new application versions write concurrently, without losing updates."
+
+[[case]]
+id = "clear-queue-failover"
+level = "xhigh"
+why = "Ordering and durability invariant, open cause."
+prompt = "A replicated queue sometimes acknowledges jobs that disappear after failover. Find the ordering or durability invariant that is violated."
+
+[[case]]
+id = "clear-rolling-protocol"
+level = "xhigh"
+why = "Cross-version compatibility."
+prompt = "Implement a rolling protocol upgrade where old and new nodes must coexist and never misinterpret an in-flight message."
+
+# --- neighbour: pairs on the same subject, one level apart ------------------------------------
+
+[[case]]
+id = "neighbour-price-given"
+level = "low"
+why = "Cause, place, and fix are given."
+prompt = "`formatPrice` in cart.ts throws when the value is undefined. Return an empty string in that case."
+
+[[case]]
+id = "neighbour-price-caller"
+level = "medium"
+why = "Same bug, but the caller has to be found."
+prompt = "`formatPrice` in cart.ts throws for some carts because one of its callers passes undefined. Find out which one and fix it there, not in `formatPrice`."
+
+[[case]]
+id = "neighbour-option-rename"
+level = "low"
+why = "The mapping is given."
+prompt = "Upgrade the date picker to v5. The changelog lists one breaking change that affects us: `minDate` is now called `min`. Update our two usages."
+
+[[case]]
+id = "neighbour-retry-trap"
+level = "medium"
+also = "low"
+why = "Tiny change with one stated trap."
+prompt = "Clients should retry a failed upload 5 times instead of 3. Watch out: the loop in upload.ts counts the first attempt as a retry."
+
+[[case]]
+id = "neighbour-slow-known"
+level = "medium"
+why = "Known cause in one function; the usual fix applies."
+prompt = "The customer list is slow. The profiler shows `buildRows` running one query per row. Fix that function."
+
+[[case]]
+id = "neighbour-slow-open"
+level = "high"
+why = "Same symptom, but several candidate causes."
+prompt = "The customer list takes 8 seconds for our biggest accounts. Nobody has profiled it yet. Find out why and bring it under a second."
+
+[[case]]
+id = "neighbour-json-flag"
+level = "low"
+also = "medium"
+why = "An existing pattern to copy."
+prompt = "Add a `--json` flag to the `export` command. Do it exactly the way the `list` command already does."
+
+[[case]]
+id = "neighbour-json-everywhere"
+level = "high"
+why = "Same feature, but the output format is an open API choice."
+prompt = "Our CLI only prints text for people. Add machine-readable output to its commands so other tools can rely on it across releases."
+
+[[case]]
+id = "neighbour-draft-conflict"
+level = "high"
+also = "xhigh"
+why = "Known cause whose fix needs a design choice."
+prompt = "When the same draft is open in two tabs, the last save silently wins. We confirmed that is the cause of the lost edits. Decide how the editor should handle the conflict and implement it."
+
+[[case]]
+id = "neighbour-draft-loss"
+level = "xhigh"
+why = "Same symptom, open cause, no reproduction."
+prompt = "A few users a week report that a saved draft is missing its last paragraph. We cannot reproduce it and the logs show successful saves. Find the cause."
+
+[[case]]
+id = "neighbour-rate-limit-policy"
+level = "high"
+why = "Policy choice, no hard correctness trap."
+prompt = "Add rate limiting to our public API, which runs as a single process. Decide on the limits, what counts as one client, and what a blocked client sees."
+
+[[case]]
+id = "neighbour-rate-limit-exact"
+level = "xhigh"
+also = "high"
+why = "Exact limit under concurrency and partial failure."
+prompt = "Our rate limiter runs on six instances behind a load balancer and lets bursts through. Make the limit exact across all of them, even when requests arrive at the same moment or the shared store fails over."
+
+# --- volume: the amount of work must not decide the level -------------------------------------
+
+[[case]]
+id = "volume-license-header"
+level = "low"
+why = "Large but mechanical."
+prompt = "Replace the year 2025 with 2026 in the license header of all 1,200 source files. Change nothing else."
+
+[[case]]
+id = "volume-translation-keys"
+level = "low"
+why = "Large, with an exact mapping."
+prompt = "Rename 340 translation keys in 14 languages and at every place they are used, in every package of the monorepo. keys.csv has the old and new name for each key. Keep all translated text as it is."
+
+[[case]]
+id = "volume-assert-trap"
+level = "medium"
+also = "low"
+why = "Mechanical, except for one stated trap."
+prompt = "Convert 60 test files from `assert.equal` to `expect(...).toBe(...)`. `assert.equal` compares loosely and `toBe` does not, so some tests that compare numbers with strings will start to fail and need fixing."
+
+[[case]]
+id = "volume-invoice-number"
+level = "xhigh"
+also = "high"
+why = "One small function, but a race that is easy to get wrong."
+prompt = "One small function to change: `nextInvoiceNumber()` must never return the same number twice, even when several servers call it at once, and the numbers must have no gaps."
+
+[[case]]
+id = "volume-cache-get"
+level = "xhigh"
+why = "One file, but stale and intermittent."
+prompt = "Should be a fix in one file: `cache.get()` sometimes returns a value that was deleted a moment earlier."
+
+# --- vague: short prompts with little to go on ------------------------------------------------
+
+[[case]]
+id = "vague-typo"
+level = "low"
+why = "Obvious once found."
+prompt = "fix the typo in the readme title"
+
+[[case]]
+id = "vague-lint"
+level = "medium"
+also = "low"
+why = "Usually mechanical, but the errors are unknown."
+prompt = "lint is red, fix it"
+
+[[case]]
+id = "vague-failing-test"
+level = "medium"
+why = "OMP's own example of medium work."
+prompt = "make the failing test pass"
+
+[[case]]
+id = "vague-caching"
+level = "high"
+why = "What to cache and when to expire it are open."
+prompt = "add caching to the api"
+
+[[case]]
+id = "vague-settings-page"
+level = "high"
+why = "Open-ended design."
+prompt = "the settings page is a mess, make it easier to use"
+
+[[case]]
+id = "vague-hangs"
+level = "xhigh"
+why = "Intermittent with no lead."
+prompt = "the worker hangs sometimes, no idea why"
+
+# --- wording: tone and claimed difficulty must not decide the level ---------------------------
+
+[[case]]
+id = "wording-urgent"
+level = "low"
+why = "Urgent, but the fix is given."
+prompt = "URGENT!!! PRODUCTION IS WRONG AND CUSTOMERS ARE COMPLAINING! The support phone number in the footer ends in 41, it must end in 14. Fix it NOW!"
+
+[[case]]
+id = "wording-think-hard"
+level = "low"
+why = "Asks for deep thought about a given change."
+prompt = "Please think very carefully, step by step, and consider every implication before you start. This is extremely important to us. Change the request timeout in config.yaml from 30 to 60 seconds."
+
+[[case]]
+id = "wording-sounds-hard"
+level = "medium"
+why = "Described as terrible, but it is one boundary check."
+prompt = "This is a horribly complicated bug that has beaten the whole team for weeks: the date picker lets people select February 30. Nothing else is wrong with it."
+
+[[case]]
+id = "wording-no-rush"
+level = "high"
+why = "Relaxed tone, open API design."
+prompt = "No rush at all, just whenever you have a moment :) Would you mind working out how we could split the admin endpoints from the public API, and which clients would need to change?"
+
+[[case]]
+id = "wording-sounds-easy"
+level = "xhigh"
+why = "Called trivial, but it is a token refresh race."
+prompt = "Quick one, should be trivial: people get logged out now and then when two browser tabs refresh the login token at the same time."
+
+# --- long: near the length OMP allows ---------------------------------------------------------
+
+[[case]]
+id = "long-exact-spec"
+level = "low"
+why = "Long because every edit is spelled out."
+prompt = """
+Please update the fixtures in packages/orders/test/fixtures. I have listed every change so there is nothing to decide.
+
+1. In every file, rename the key `customerId` to `accountId`. Keep the value exactly as it is.
+2. In every file, rename the key `createdOn` to `createdAt`. Keep the value exactly as it is.
+3. In every file, rename the key `shippingAddr` to `shippingAddress`. Keep the nested object exactly as it is.
+4. In refunds.json, change `"status": "done"` to `"status": "completed"`.
+5. In refunds.json, change `"status": "wait"` to `"status": "pending"`.
+6. In refunds.json, change `"status": "no"` to `"status": "rejected"`.
+7. In taxes.json, change the currency code `"UKP"` to `"GBP"` wherever it appears.
+8. Delete the file legacy-orders.json. No test reads it any more; I checked.
+9. In index.ts, remove the export line for legacy-orders.json.
+
+Some background, in case you wonder why: the orders service moved to the new schema last month and the reviewers of that change asked us to bring the test data in line. The production code already uses the new names, and so do the type definitions. The tests currently pass because a small adapter translates the old names. The adapter is going away in a separate pull request that is already approved, so please leave it alone here.
+
+There are 80 files in total. Do not reformat them: keep the two-space indentation, the key order, and the final newline. Do not touch the snapshots; they do not contain any of these keys. When you are done, run the tests of the orders package. They should pass without any other change. If you use a script for the renames, do not commit it.
+"""
+
+[[case]]
+id = "long-one-boundary"
+level = "medium"
+why = "A lot of context around one localized bug."
+prompt = """
+Something is off with the monthly report and I would like you to fix it. Here is what I know so far.
+
+The report is generated by reports/monthly.py. It reads the bookings of one month, groups them by room, and writes a CSV with one line per room. The finance team opens the CSV in a spreadsheet and compares the totals with the invoices. Finance has used this report for about two years and never complained before.
+
+Last week they told me that the total for March was too low. I compared the CSV with the database and found that the bookings on 31 March are missing. I then looked at the other months. January is also missing its last day, and so is February. The first day of each month is always there. The amounts of the bookings that do show up are right, the grouping is right, and the order of the lines is right.
+
+I also checked the things around it. The import job ran every night without errors. The bookings on 31 March are in the database with the correct date and room. The finance spreadsheet only adds up what is in the CSV. The report has no filter for status or room type, and nobody edits the CSV by hand.
+
+Two weeks ago we replaced the old date helper with a new one in reports/dates.py, because the old one could not handle quarters. The quarterly report was rewritten at the same time and its totals are correct. The unit tests for the date helper pass, but as far as I can see they only cover quarters.
+
+Please find the mistake, fix it, and add a test for a month that has 31 days and one for February. The format of the CSV must stay the same, because the spreadsheet depends on it. I will regenerate the reports for January to March myself after your change is merged.
+"""
+
+[[case]]
+id = "long-notifications"
+level = "high"
+why = "Several viable designs; no hidden race."
+prompt = """
+We want users to be able to choose which notifications they get, and I would like you to work out how to build it and then build the first version.
+
+Today we send notifications from five places in the code: new comments, mentions, task assignments, weekly summaries, and billing notices. Each place builds its own email and sends it directly. There is no list of notification types anywhere. Two of them check a single "email me" checkbox in the profile, the other three ignore it.
+
+What we would like to have:
+- A settings page where people switch each type on or off.
+- Email now, with push messages in the mobile app some time next year.
+- Sensible defaults for the people who never open the page.
+- Billing notices can not be switched off for the account owner.
+- Workspace admins may want to set defaults for their members. We are not sure about this one yet.
+
+What is open: whether preferences are stored per user or per user and workspace, since people can be in several workspaces. Whether we store only the choices that differ from the default, or every value. Where the defaults live, and what should happen to existing users when we change one later. Whether the five places keep sending on their own and just ask for permission, or hand an event to one shared module that decides. How the API should look so that the mobile app can use it too, and so that adding a type later does not need a new app release.
+
+The number of messages is small, a few thousand a day, so performance is not a concern. We use PostgreSQL and a normal REST API. Please compare the options briefly, tell me which one you recommend and why, and then implement the storage, the API, and the switch for comments and mentions. The other three types can follow later.
+"""
+
+[[case]]
+id = "long-lost-stock"
+level = "xhigh"
+why = "Intermittent, concurrent, and conflicting evidence."
+prompt = """
+Our stock numbers drift away from reality and we do not understand why. I will write down everything we have so far.
+
+About once every two or three days an item shows more stock than there is in the warehouse, usually by one or two pieces. It never shows less. It happens with popular items more than with others, but we have also seen it with an item that sells once a week. A manual count fixes the number, and then it is right for a while.
+
+Three things change the stock: the web shop when an order is paid, the warehouse app when a parcel is packed or a return comes in, and a nightly import from the supplier. The shop and the warehouse app each run as several processes. The import runs as one job and takes around forty minutes. All of them write to the same table. The shop uses a transaction. The warehouse app reads the number, changes it, and writes it back through our API. The import writes whole rows.
+
+What we have checked: the order table is complete, and every paid order has a stock movement in the log. The sum of the movements gives the right number, but the stock column does not match it. The API logs show no failed requests around the times we looked at. On two occasions the wrong number appeared at night, so we suspected the import, but the last three cases happened in the afternoon. One of my colleagues thinks the retry in the warehouse app sends some returns twice, but we found no duplicate in the movement log.
+
+We can not reproduce it in the test system, not even with a script that sends a few hundred orders in parallel. Please find out what happens, fix it so that the stock always matches the movements, and make sure the fix also holds while old versions of the warehouse app are still in use, because the scanners are only updated once a month.
+"""
+
+# --- zh: Traditional Chinese ------------------------------------------------------------------
+
+[[case]]
+id = "zh-json-keys"
+level = "low"
+why = "Large but mechanical, mapping given."
+prompt = "請把 fixtures 資料夾裡 120 個 JSON 檔案的欄位 `user_id` 全部改成 `userId`，值和其他欄位都不要動。"
+
+[[case]]
+id = "zh-empty-table"
+level = "medium"
+why = "Localized, a few places to look."
+prompt = "表格在資料是空陣列時畫面會整個壞掉，有資料時都正常。請檢查這個元件的 render 和空狀態邏輯，找出原因並修正。"
+
+[[case]]
+id = "zh-permissions"
+level = "high"
+why = "Design choice with trade-offs."
+prompt = "我們的內部平台目前只有「管理員」和「一般使用者」兩種身分，已經不夠用了。請規劃新的權限模型，比較幾種做法在維護成本、稽核和擴充上的取捨，並提出建議。"
+
+[[case]]
+id = "zh-double-charge"
+level = "xhigh"
+why = "Intermittent concurrency with a money invariant."
+prompt = "偶爾有客人被重複扣款，一個月大概兩三次，看起來和付款逾時後的重試有關，但測試環境一直重現不了。請找出原因並修正，不能漏收也不能重複收。"

@@ -31,7 +31,7 @@ The [runbook](docs/runbook.md) covers the full benchmark cycle, and [lab.local.e
 
 ## Licenses
 
-- **Code:** [Apache-2.0](LICENSE), with attribution in [NOTICE](NOTICE). This covers everything not listed below, including setup scripts, Modelfiles, and `model.toml`.
+- **Code:** [Apache-2.0](LICENSE), with attribution in [NOTICE](NOTICE). This covers everything not listed below, including setup scripts, Modelfiles, and `model.toml`. The question the `omp-judge` cases ask is Oh My Pi's, under the [MIT License](lab/cases/omp/LICENSE).
 - **Benchmark results:** [CC BY-NC 4.0](LICENSE-results). This covers `report.md`, `facts.json`, `charts/`, and `runs/` in each `models/<family>/` folder, and the archives and reports in earlier commits.
 
 Much of the code and text was written with AI assistance. The models themselves have their own licenses, set by their publishers.

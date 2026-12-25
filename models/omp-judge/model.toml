@@ -1,0 +1,43 @@
+family = "omp-judge"
+summary = "Judge models that pick Oh My Pi's reasoning level for each prompt"
+default_suite = "judge"
+think = "off"  # as OMP asks chat models; decision models have no thinking setting
+
+# OMP asks chat models at temperature 0. Decision models take no sampling settings.
+[sampling]
+temperature = 0
+
+# Decision models answer /v1/systemone; the chat models get OMP's text version of the question.
+[candidates.d1-3b]
+tag = "d1:3b-q8_0"
+label = "D1 3B Q8_0"
+source = "https://ollama.com/library/d1:3b-q8_0"
+default = true
+expect = { capabilities = ["decision"] }
+
+[candidates.tev1]
+tag = "tev1:0.8b"
+label = "Tev1 0.8B"
+source = "https://ollama.com/library/tev1:0.8b"
+default = true
+expect = { capabilities = ["decision"] }
+
+[candidates.gemma-e4b]
+tag = "gemma4:e4b-it-q4_K_M"
+label = "Gemma4 E4B Q4_K_M"
+source = "https://ollama.com/library/gemma4:e4b-it-q4_K_M"
+default = true
+expect = { capabilities = ["completion"] }
+
+[candidates.gemma-e2b]
+tag = "gemma4:e2b-it-q8_0"
+label = "Gemma4 E2B Q8_0"
+source = "https://ollama.com/library/gemma4:e2b-it-q8_0"
+default = true
+expect = { capabilities = ["completion"] }
+
+# The context and output limits apply to the chat models only. 4096 is OMP's own output limit.
+[suites.judge]
+description = "60 coding prompts on three sets of reasoning levels, asked the way OMP asks them."
+candidates = ["d1-3b", "tev1", "gemma-e4b", "gemma-e2b"]
+blocks = [{ cases = "omp-judge", contexts = [8192], output = 4096 }]

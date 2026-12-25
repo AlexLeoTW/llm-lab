@@ -20,7 +20,7 @@ from time import monotonic
 
 from . import grading, host
 from .model import Candidate, Family, Suite
-from .ollama import Ollama, OllamaError, think_value
+from .ollama import Ollama, OllamaError, is_native_judge, think_value
 from .paths import ROOT, RUNS
 from .preflight import Report
 
@@ -39,7 +39,7 @@ def append_jsonl(stream, data) -> None:
 
 
 def source_hashes(family: Family) -> dict:
-    files = sorted((ROOT / "lab").rglob("*.py")) + sorted((ROOT / "lab").rglob("*.png")) + [ROOT / "scripts" / "lib.sh"]
+    files = [p for kind in ("py", "png", "toml", "json") for p in sorted((ROOT / "lab").rglob(f"*.{kind}"))] + [ROOT / "scripts" / "lib.sh"]
     files += sorted(p for p in family.path.rglob("*") if p.is_file() and "runs" not in p.relative_to(family.path).parts
                     and p.suffix not in (".md", ".svg") and p.name != "facts.json")
     return {str(p.relative_to(ROOT)): sha256(p.read_bytes()).hexdigest() for p in files}
@@ -114,6 +114,7 @@ def run_model(api: Ollama, c: Candidate, checked: dict, trials: list[dict], thin
     model_dir.mkdir()
     metadata = {"tag": c.tag, "label": c.label, "manifest": checked.get("manifest"), "show": checked.get("show"),
                 "preflight_load": checked.get("load"), "status": "running"}
+    native = is_native_judge(checked.get("show"))
     errors = 0
     waits: list = []  # seconds waited for host RAM after each unload; None = gave up
     attempted = False
@@ -123,6 +124,14 @@ def run_model(api: Ollama, c: Candidate, checked: dict, trials: list[dict], thin
             raise OllamaError("Ollama is no longer idle; another client loaded a model")
         with host.memory_sampler(api.is_local) as memory:
             metadata["host_memory"] = memory
+            if trials[0]["kind"] == "decision":
+                # Time the first answer after loading apart, so every trial measures a loaded model.
+                log(f"{c.alias}: first request, model not loaded")
+                attempted = True
+                metadata["first_request"] = first = {}
+                started = monotonic()
+                first["response"] = api.decide(c.tag, trials[0]["payload"], native, think=think)
+                first["wall_seconds"] = monotonic() - started
             with (model_dir / "results.jsonl").open("x", encoding="utf-8") as stream:
                 for index, trial in enumerate(trials, 1):
                     log(f"{c.alias} [{index}/{len(trials)}] {trial['id']}")
@@ -133,7 +142,7 @@ def run_model(api: Ollama, c: Candidate, checked: dict, trials: list[dict], thin
                         attempted = False
                     try:
                         attempted = True
-                        run_trial(api, c.tag, trial, think, record)
+                        run_trial(api, c.tag, trial, think, record, native)
                     except OllamaError as error:
                         record["error"] = str(error)
                         errors += 1
@@ -159,7 +168,7 @@ def run_model(api: Ollama, c: Candidate, checked: dict, trials: list[dict], thin
     return metadata["status"] == "complete"
 
 
-def run_trial(api: Ollama, tag: str, trial: dict, think, record: dict) -> None:
+def run_trial(api: Ollama, tag: str, trial: dict, think, record: dict, native: bool = False) -> None:
     options = trial["payload"]["options"]
     if trial["kind"] == "throughput":
         started = monotonic()
@@ -167,7 +176,10 @@ def run_trial(api: Ollama, tag: str, trial: dict, think, record: dict) -> None:
                                               think=think)
         record["warmup_wall_seconds"] = monotonic() - started
     started = monotonic()
-    record["response"] = api.infer(trial["endpoint"], tag, trial["payload"], think=think)
+    if trial["kind"] == "decision":
+        record["response"] = api.decide(tag, trial["payload"], native, think=think)
+    else:
+        record["response"] = api.infer(trial["endpoint"], tag, trial["payload"], think=think)
     record["wall_seconds"] = monotonic() - started
     try:
         record["running_model"] = next((m for m in api.running() if m.get("digest") == record["digest"]), None)

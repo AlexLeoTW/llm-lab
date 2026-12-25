@@ -78,6 +78,15 @@ class FakeOllama:
             if endpoint == "chat":
                 return {**base, "message": {"role": "assistant", "content": "{}"}, **body}
             return {**base, "response": "{}", **body}
+        if endpoint == "/v1/systemone":
+            tag = payload["model"]
+            if "decision" not in self.models.get(tag, {"show": {"capabilities": []}})["show"]["capabilities"]:
+                return 400, {"error": f"{tag} does not support decisions"}
+            custom = self.reply(endpoint, payload)
+            if isinstance(custom, tuple):
+                return custom
+            self.loaded = [(t, c) for t, c in self.loaded if t != tag] + [(tag, 4096)]
+            return {"model": tag, "usage": {"input_tokens": 180, "output_tokens": 0}, **(custom or {"answers": {}})}
         return 404, {"error": "unknown endpoint"}
 
 

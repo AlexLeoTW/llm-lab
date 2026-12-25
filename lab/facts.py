@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections import Counter
 from statistics import median
 
-from . import compare, grading
+from . import compare, decisions, grading
 from .model import Family
 from .runs import Run, trial_context
 
@@ -86,6 +86,8 @@ def excerpt(record: dict | None) -> str:
         return record["error"][:160]
     response = record.get("response") or {}
     message = response.get("message") or {}
+    if "answers" in response:
+        return str((response["answers"].get("level") or {}).get("choice"))
     text = response.get("response") or message.get("content") or str(message.get("tool_calls") or "")
     return " ".join(text.split())[:160]
 
@@ -95,12 +97,15 @@ def compute(family: Family, runs: list[Run]) -> dict:
     labels = {a: c.label for a, c in family.candidates.items()}
     speed, quality, failures, memory, gaps = [], [], [], [], []
     run_entries = []
+    judged, misses = [], []
     digests: dict[str, set] = {}
     sizes: dict[str, int] = {}
 
     for run in runs:
         groups: dict[tuple, list] = {}
         for trial in run.trials:
+            if trial["kind"] == "decision":
+                continue  # no token rates; decisions.py times these
             kind = "throughput" if trial["kind"] == "throughput" else "scored"
             groups.setdefault((kind, trial_context(trial)), []).append(trial)
         graded = [t for t in run.trials if t["kind"] != "throughput"]
@@ -131,7 +136,9 @@ def compute(family: Family, runs: list[Run]) -> dict:
         if not run.server_env:
             gaps.append(f"{run.run_id}: server settings (OLLAMA_* such as KV cache type) unrecorded")
 
+        misses += decisions.misses(run, order)
         for alias, model in run.models.items():
+            judged += decisions.rows(run, alias)
             if model.digest:
                 digests.setdefault(alias, set()).add(model.digest)
             if model.size_bytes:
@@ -173,7 +180,7 @@ def compute(family: Family, runs: list[Run]) -> dict:
         if len(values) > 1:
             gaps.append(f"{alias}: digest changed between runs ({len(values)} digests); results may mix weights")
 
-    measured = [a for a in order if any(r["alias"] == a for r in speed)]
+    measured = [a for a in order if any(r["alias"] == a for r in speed + judged)]
     candidates = {a: {"label": labels[a], "tag": family.candidates[a].tag,
                       "digests": sorted(digests.get(a, ())), "size_gb": rnd(sizes[a] / 1e9) if a in sizes else None}
                   for a in measured}
@@ -194,9 +201,11 @@ def compute(family: Family, runs: list[Run]) -> dict:
     summary = {}
     for name, ids in (by_host or {UNRECORDED: []}).items():
         pick = lambda rows: [r for r in rows if r["run_id"] in ids]  # noqa: B023,E731
-        aliases = measured if len(by_host) < 2 else [a for a in measured if any(r["alias"] == a for r in pick(speed))]
+        aliases = measured if len(by_host) < 2 else [a for a in measured if any(r["alias"] == a for r in pick(speed + judged))]
         summary[name] = summarize(aliases, labels, latest(pick(speed), ids), pick(quality), pick(memory))
         summary[name] |= {"aliases": aliases, "runs": ids}
+        if totals := latest_decisions(pick(judged), ids):
+            summary[name]["decisions"] = totals
     ran_on = {run.ollama_hostname.casefold() for run in runs if run.ollama_hostname}
     for serve in family.serve.values():
         if runs and serve.host not in ran_on:
@@ -208,7 +217,16 @@ def compute(family: Family, runs: list[Run]) -> dict:
         "summary": summary, "speed": speed, "quality": quality,
         "comparisons": comparisons, "failures": failures,
         "memory": memory, "gaps": gaps,
+        **({"decisions": judged, "decision_misses": misses} if judged else {}),
     }
+
+
+def latest_decisions(rows: list[dict], order: list[str]) -> dict[str, dict]:
+    """Each candidate's row over all ladders, from its latest run."""
+    keep = {}
+    for row in sorted(rows, key=lambda r: order.index(r["run_id"])):
+        keep[row["alias"]] = row  # the overall row comes last within a run
+    return keep
 
 
 def latest(rows: list[dict], order: list[str]) -> list[dict]:

@@ -3,3 +3,6 @@ Copyright 2026 AlexLeoTW (https://github.com/AlexLeoTW)
 
 Code: Apache License 2.0, see LICENSE.
 Benchmark results: CC BY-NC 4.0, see LICENSE-results. README.md lists which files each covers.
+
+lab/cases/omp/question.json and the chat prompt in lab/cases/judge.py come from Oh My Pi
+(https://github.com/can1357/oh-my-pi), under the MIT License in lab/cases/omp/LICENSE.

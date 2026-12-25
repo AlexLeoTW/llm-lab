@@ -66,9 +66,11 @@ models/<family>/
 
 Setup scripts call a handful of helpers from [scripts/lib.sh](../scripts/lib.sh): `pull`, `create`, `create_from`, and `hf_download`. `pull` skips installed tags, so re-running a script never swaps in newer weights than the ones benchmarked. Declare any `ollama_data/imports/…` folder a script creates in the candidate's `imports` list, so cleanup can remove it.
 
-Suites pick case sets from the shared library in [lab/cases](../lab/cases): `throughput`, `coding-answer`, `tool-call`, `chat-quick`, `chat-extra`, `coding-hard`, `retrieval`, and `vision`. Families that use the same sets can be compared.
+Suites pick case sets from the shared library in [lab/cases](../lab/cases): `throughput`, `coding-answer`, `tool-call`, `chat-quick`, `chat-extra`, `coding-hard`, `retrieval`, `vision`, and `omp-judge`. Families that use the same sets can be compared.
 
 The chat sets saturate on current models, so use them to catch broken builds, not to rank quants. `coding-hard` generates tasks with computed answers: `params = { count = 2, levels = [1, 2, 3] }` gives 30, two per template and level. Levels 1 to 3 proved too easy in trial runs; levels 4 to 6 are the same tasks at greater length, and need at least 32K output tokens in a 64K context. Raise `count` for more distinct tasks (earlier ones stay the same), and drop levels the best quant always passes or always fails. `repeats` asks the same tasks again.
+
+`omp-judge` is for models that pick a reasoning level for [Oh My Pi](https://github.com/can1357/oh-my-pi), not for coding models. It asks OMP's own question about the 60 prompts in [judge.toml](../lab/cases/judge.toml), with the `low` to `xhigh` levels, without `high`, and without `medium`. Models with Ollama's `decision` capability answer through `/v1/systemone`, all others through `/api/chat`. The labels are opinions, so review them before you trust a ranking. The candidates come from several model families and share one folder, [models/omp-judge](../models/omp-judge), so one report compares them.
 
 The archived `hard` runs also used an `agent-tasks` set of multi-turn tool work. It was dropped because no model missed more than one of its 18 tasks; `lab/workspace.py` is there to grade those runs. The set and its earlier trial runs are at the git tag `archive/coding-hard`.
 

@@ -27,7 +27,9 @@ def build(family: Family, suite: Suite) -> list[dict]:
 def _trial(case: cases.Case, set_name: str, context: int, repeat: int, options: dict) -> dict:
     if case.images and case.endpoint != "chat":
         raise ValueError(f"case {case.id!r}: images need the chat endpoint")
-    if case.endpoint == "generate":
+    if case.endpoint == "decision":
+        payload = {**case.meta["request"], "options": options}
+    elif case.endpoint == "generate":
         payload = {"prompt": case.prompt, "options": options}
     else:
         message = {"role": "user", "content": case.prompt}
@@ -50,4 +52,7 @@ def _trial(case: cases.Case, set_name: str, context: int, repeat: int, options: 
     if case.kind != "throughput":
         trial["expected"] = case.expected
         trial["answer_format"] = case.answer_format
+    if case.kind == "decision":
+        # The same prompt on several ladders is one task, so they share a case name.
+        trial |= {key: case.meta[key] for key in ("case", "ladder", "levels", "accept", "limit_s")}
     return trial

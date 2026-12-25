@@ -36,22 +36,23 @@ class Ollama:
     def is_local(self) -> bool:
         return urlsplit(self.url).hostname in ("127.0.0.1", "::1", "localhost")
 
-    def call(self, endpoint: str, payload: dict | None = None, timeout: float | None = None) -> dict:
+    def call(self, endpoint: str, payload: dict | None = None, timeout: float | None = None,
+             root: str = "/api/") -> dict:
         data = json.dumps(payload).encode() if payload is not None else None
-        query = Request(f"{self.url}/api/{endpoint}", data=data, headers={"Content-Type": "application/json"})
+        query = Request(f"{self.url}{root}{endpoint}", data=data, headers={"Content-Type": "application/json"})
         try:
             with urlopen(query, timeout=timeout or INSPECT_TIMEOUT) as response:
                 result = json.load(response)
         except HTTPError as error:
             with error:
                 details = error.read(4096).decode(errors="replace")
-            raise OllamaError(f"/api/{endpoint}: HTTP {error.code}: {details}") from error
+            raise OllamaError(f"{root}{endpoint}: HTTP {error.code}: {details}") from error
         except (OSError, URLError, HTTPException, ValueError) as error:
-            raise OllamaError(f"/api/{endpoint}: {error}") from error
+            raise OllamaError(f"{root}{endpoint}: {error}") from error
         if not isinstance(result, dict):
-            raise OllamaError(f"/api/{endpoint}: expected a JSON object")
+            raise OllamaError(f"{root}{endpoint}: expected a JSON object")
         if result.get("error"):
-            raise OllamaError(f"/api/{endpoint}: {result['error']}")
+            raise OllamaError(f"{root}{endpoint}: {result['error']}")
         return result
 
     def version(self) -> str:
@@ -77,6 +78,17 @@ class Ollama:
             raise OllamaError(f"/api/{endpoint}: expected a completed response with {field}")
         return response
 
+    def decide(self, model: str, payload: dict, native: bool, think=None, keep_alive="10m") -> dict:
+        """Ask a decision model through /v1/systemone, or any other model through /api/chat."""
+        if not native:
+            return self.infer("chat", model, {"messages": payload["messages"], "options": payload["options"]},
+                              think=think, keep_alive=keep_alive)
+        response = self.call("systemone", {"model": model, "state": payload["state"], "keep_alive": keep_alive,
+                                           "questions": payload["questions"]}, timeout=self.timeout, root="/v1/")
+        if not isinstance(response.get("answers"), dict):
+            raise OllamaError("/v1/systemone: expected a response with answers")
+        return response
+
     def unload(self, model: str, wait: float = 30) -> None:
         self.call("generate", {"model": model, "keep_alive": 0, "stream": False})
         deadline = monotonic() + wait
@@ -88,6 +100,11 @@ class Ollama:
 
 def _name(item: dict) -> str:
     return str(item.get("name") or item.get("model")).casefold()
+
+
+def is_native_judge(show: dict | None) -> bool:
+    """Whether /api/show says the model answers /v1/systemone."""
+    return "decision" in ((show or {}).get("capabilities") or [])
 
 
 def think_value(think: str):
