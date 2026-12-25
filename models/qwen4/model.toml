@@ -48,6 +48,7 @@ tag = "qwen4:ud-q8-k-xl"
 label = "Unsloth UD-Q8_K_XL"
 source = "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
 default = true
+weights = ["sha256:30782cc438e6bf541166a1794252426276413fcb038ad1acd742ebc543011ee8", "sha256:db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e"]
 
 [suites.quick]
 description = "Nine chat cases at 32K, one repeat, no drafting: catches broken builds."
@@ -83,3 +84,8 @@ blocks = [{ cases = "vision", contexts = [32768], output = 16384, repeats = 3, o
 description = "Finalists on harder work, 2 draft tokens: 15 long generated coding tasks."
 candidates = ["q4", "ud4", "ud6", "ud8"]
 blocks = [{ cases = "coding-hard", contexts = [65536], output = 40960, options = { draft_num_predict = 2 }, params = { count = 1, levels = [4, 5, 6] } }]
+
+[serve.agent]
+tag = "qwen4:ud-q8-k-xl-agent"
+candidate = "ud8"
+use = "Trial: day-to-day coding agents on Hercules (262,144-token context)"

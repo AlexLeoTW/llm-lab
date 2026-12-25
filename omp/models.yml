@@ -60,3 +60,13 @@ providers:
         input: [text]
         contextWindow: 262144
         maxTokens: 32768
+      "qwen4:ud-q8-k-xl-agent":
+        api: openai-completions
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [low, high, xhigh]
+          defaultLevel: xhigh
+        input: [text, image]
+        contextWindow: 262144
+        maxTokens: 32768
