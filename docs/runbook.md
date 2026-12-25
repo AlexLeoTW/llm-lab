@@ -103,6 +103,10 @@ When a pinned tag fails the check, or `lab updates` reports a change, either rei
 
 `lab adopt` only takes `hf_download` candidates, because their old revision stays installable beside the new one. Re-pulling an `hf.co/…` or Ollama library tag replaces the benchmarked weights under the same name: move an `hf.co/…` candidate to `hf_download` at its benchmarked revision first, and for a library tag, `ollama cp` the installed tag to another name and add that as a candidate before pulling the update.
 
+## Old commit hashes
+
+This repository was split from a private one, which changed its commit hashes. Runs archived before the split cite the old ones, and archives are never edited. [commit-map.tsv](commit-map.tsv) gives the new hash for each. Four `archive/*` tags keep branches that were squash-merged but are still cited. In the same split, six early Flint archives, two of them current, were repacked to blank the file owner in their tar headers. Their contents are identical, but their checksums changed.
+
 ## Reports
 
 `lab report FAMILY` regenerates `facts.json`, the charts, and the text between `<!-- lab:generated … -->` markers in `report.md`. It never touches the editorial sections: **Decision**, **Highlights**, and **Interpretation and limits**. `[report] summary_runs` in `model.toml` chooses which runs feed the headline table and charts when runs overlap; the Results section always lists every run.
