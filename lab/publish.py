@@ -17,6 +17,7 @@ from pathlib import Path
 import subprocess
 import tarfile
 
+from . import config, privacy
 from .paths import MODELS, ROOT, RUNS
 
 
@@ -104,6 +105,11 @@ def plan(run: str) -> Plan:
     warnings = []
     if status != "complete":
         warnings.append(f"run status is {status!r}; the report will show its gaps")
+    private = config.private_strings()
+    if leaks := privacy.problems(run_dir, private):
+        raise PublishError(f"run {run_dir.name} is not safe to publish:\n  " + "\n  ".join(leaks))
+    if not private:
+        warnings.append("lab.local.toml lists no private strings, so only network addresses were checked")
     data = archive_bytes(run_dir)
     digest = sha256(data).hexdigest()
     archive = MODELS / family / "runs" / f"{run_dir.name}.tar.gz"

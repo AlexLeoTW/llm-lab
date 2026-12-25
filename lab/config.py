@@ -1,6 +1,8 @@
 """This machine's settings, from the git-ignored lab.local.toml.
 
   host         name recorded as the Ollama host (default: the system hostname)
+  private      strings that must never be published, such as a domain: `lab publish`
+               refuses a run that contains one
   compose_dir  folder of the Compose project that runs Ollama; relative paths
                start at the repository root. Default: the repository that holds
                this one as a submodule, if it has a Compose file, else this one
@@ -52,7 +54,7 @@ def default_compose_dir(root: Path) -> Path:
     return Path(parent) if parent and has_compose(Path(parent)) else root
 
 
-def read(root: Path) -> dict[str, str]:
+def read(root: Path) -> dict:
     path = root / FILE
     if not path.is_file():
         return {}
@@ -60,10 +62,13 @@ def read(root: Path) -> dict[str, str]:
         data = tomllib.loads(path.read_text(encoding="utf-8"))
     except (UnicodeDecodeError, tomllib.TOMLDecodeError) as error:
         raise LocalConfigError(f"{path}: {error}") from error
-    unknown = data.keys() - {"host", "compose_dir"}
+    unknown = data.keys() - {"host", "compose_dir", "private"}
     if unknown:
         raise LocalConfigError(f"{path}: unknown keys: {', '.join(sorted(unknown))}")
-    for key, value in data.items():
+    private = data.get("private", [])
+    if not isinstance(private, list) or not all(isinstance(p, str) and p.strip() for p in private):
+        raise LocalConfigError(f"{path}: private must be a list of non-empty strings")
+    for key, value in ((k, v) for k, v in data.items() if k != "private"):
         if not isinstance(value, str) or not value.strip():
             raise LocalConfigError(f"{path}: {key} must be a non-empty string")
     return data
@@ -71,6 +76,10 @@ def read(root: Path) -> dict[str, str]:
 
 def host_name(root: Path = ROOT) -> str:
     return read(root).get("host") or platform.node()
+
+
+def private_strings(root: Path = ROOT) -> list[str]:
+    return read(root).get("private", [])
 
 
 def load(root: Path = ROOT) -> Local:

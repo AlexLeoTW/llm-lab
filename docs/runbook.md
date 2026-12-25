@@ -77,6 +77,8 @@ For a remote Ollama, pass `--url http://HOST:11434 --ollama-hostname HOST`. Host
 - `trials.jsonl`: exact prompts, images (base64), options, tools, and expected answers.
 - `<alias>/model.json` and `<alias>/results.jsonl`: digest, `/api/show`, host memory samples, and one raw response per trial. Archived agent trials also hold each earlier turn with the tool results the model was sent; grading replays those calls on the archived files, and their token counts and times are summed over all turns.
 
+Published runs are public as soon as they are pushed. `lab publish` therefore refuses a run whose metadata holds a non-loopback IP address or Ollama URL, or that contains any string listed under `private` in `lab.local.toml`. List your domain there on every host. Never benchmark with real user data.
+
 `lab publish RUN_ID --yes` writes a reproducible archive to `models/<family>/runs/`, records its checksum, commits only those two files, pushes the current branch, and leaves a marker. `lab cleanup` deletes the raw run only after that marker, the archive checksum, and a remote branch containing the commit all agree.
 
 Never edit archived responses. When grading rules change, bump `VERSION` in [lab/grading.py](../lab/grading.py) and regenerate reports. Legacy runs keep the grades they were recorded with.

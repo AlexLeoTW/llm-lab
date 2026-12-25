@@ -1,5 +1,9 @@
 # Copy to lab.local.toml (git-ignored) when the defaults do not fit this machine.
 
+# Strings that must never be published, such as your domain. `lab publish` refuses
+# a run that contains one. This file is git-ignored, so they stay on this machine.
+# private = ["example.org"]
+
 # Name recorded as the Ollama host in run.json. Default: the system hostname.
 # host = "Hercules"
 

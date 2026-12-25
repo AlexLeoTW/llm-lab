@@ -81,6 +81,7 @@ def test_reads_host_and_compose_dir(checkout):
 @pytest.mark.parametrize("text, message", [
     ('compose = "x"', "unknown keys: compose"),
     ("host = 3", "host must be"),
+    ('private = "example.org"', "private must be"),
     ('compose_dir = "missing"', "no Compose file"),
     ("host =", "Invalid value"),
 ])

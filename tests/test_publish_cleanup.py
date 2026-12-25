@@ -5,7 +5,7 @@ import subprocess
 
 import pytest
 
-from lab import cleanup, cli, model, publish
+from lab import cleanup, cli, config, model, publish
 from lab.paths import ROOT
 
 
@@ -168,3 +168,28 @@ def test_run_missing_from_remotes_is_not_verified(repo):
     sh("git", "fetch", "-q", "--prune", cwd=work)
     ok, reason = publish.verified_published(run)
     assert not ok and "not on any remote branch" in reason
+
+
+def test_publish_refuses_private_details(repo, capsys, monkeypatch):
+    work, run = repo
+    info = json.loads((run / "run.json").read_text())
+
+    def publish_with(**changes):
+        (run / "run.json").write_text(json.dumps({**info, **changes}))
+        return cli.main(["publish", run.name]), capsys.readouterr().err
+
+    assert publish_with(ollama_url="http://127.0.0.1:11434", env="0.0.0.0:11434", version="0.40.25")[0] == 0
+    code, err = publish_with(ollama_url="http://192.0.2.7:11434")
+    assert code == 1 and "IP address 192.0.2.7" in err and "non-loopback Ollama URL" in err
+    assert "non-loopback Ollama URL" in publish_with(ollama_url="http://ollama.example.org")[1]
+    # Made-up addresses in prompts and answers are fine; private strings are not, in any file.
+    publish_with()
+    results = run / "q8" / "results.jsonl"
+    results.write_text('{"answer": "192.168.17.160"}\n')
+    assert cli.main(["publish", run.name]) == 0
+    capsys.readouterr()
+    monkeypatch.setattr(config, "private_strings", lambda: ["Example.org"])
+    results.write_text('{"answer": "https://llm.example.ORG"}\n')
+    assert cli.main(["publish", run.name]) == 1
+    err = capsys.readouterr().err
+    assert "private string 1" in err and "example" not in err.casefold()
