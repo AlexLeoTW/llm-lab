@@ -1,0 +1,35 @@
+family = "gemma4-e4b"
+summary = "Gemma4 E4B for small jobs"
+default_suite = "judge"
+think = "off"  # as OMP asks chat models, at temperature 0
+
+[sampling]
+temperature = 0
+
+[expect]
+capabilities = ["completion"]
+
+# This build also ships a draft model; the QAT and Q8 builds do not, so compare speeds with care.
+[candidates.q4]
+tag = "gemma4:e4b-it-q4_K_M"
+label = "Gemma4 E4B Q4_K_M"
+source = "https://ollama.com/library/gemma4:e4b-it-q4_K_M"
+default = true
+
+[candidates.qat]
+tag = "gemma4:e4b-it-qat"
+label = "Gemma4 E4B QAT"
+source = "https://ollama.com/library/gemma4:e4b-it-qat"
+default = true
+
+[candidates.q8]
+tag = "gemma4:e4b-it-q8_0"
+label = "Gemma4 E4B Q8_0"
+source = "https://ollama.com/library/gemma4:e4b-it-q8_0"
+default = true
+
+# The same prompts as the role omp-judge, which compares this model with others.
+[suites.judge]
+description = "60 coding prompts on three sets of reasoning levels, asked the way OMP asks them."
+candidates = ["q4", "qat", "q8"]
+blocks = [{ cases = "omp-judge", contexts = [8192], output = 4096 }]

@@ -12,7 +12,7 @@ EXPECTED = {p["prompt"]: p["level"] for p in judge.prompts()}
 
 
 def built():
-    family = model.load("omp-judge")
+    family = model.load_any("omp-judge")
     return trials.build(family, family.suite("judge"))
 
 
@@ -166,7 +166,7 @@ def test_bench_and_report(judges, capsys, tmp_path):
     asked = [p for e, p in judges.requests if e == "chat"][-1]
     assert asked["think"] is False and asked["options"]["temperature"] == 0 and "questions" not in asked
 
-    family, run = model.load("omp-judge"), runs.read_directory(tmp_path / run_id)
+    family, run = model.load_any("omp-judge"), runs.read_directory(tmp_path / run_id)
     f = facts.compute(family, [run])
     total = f["summary"]["Hercules"]["decisions"]
     d1, tev, e4b, e2b = (total[a] for a in ("d1-3b", "tev1", "gemma-e4b", "gemma-e2b"))

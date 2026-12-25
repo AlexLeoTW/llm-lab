@@ -1,8 +1,14 @@
-"""Load and validate a model family folder: models/<family>/model.toml."""
+"""Load and validate a folder the lab benchmarks.
+
+  models/<family>/model.toml   quants of one model; its report picks a quant
+  roles/<role>/role.toml       one quant from each of several models; its report picks a model for a job
+
+A role is a Family whose candidates point at candidates of the model folders.
+"""
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 import re
 import tomllib
@@ -99,6 +105,16 @@ class Serve:
 
 
 @dataclass(frozen=True)
+class Role:
+    """What makes a folder a role: the job, where it runs, and the model picked for it."""
+
+    host: str  # id of the machine that does the job: hosts/<id>.toml
+    needs: tuple[str, ...]
+    members: dict[str, tuple[str, str]]  # alias -> (family, candidate)
+    pick: str | None = None  # alias of the picked model
+
+
+@dataclass(frozen=True)
 class Family:
     name: str
     summary: str
@@ -109,6 +125,22 @@ class Family:
     serve: dict[str, Serve]
     default_suite: str | None
     summary_runs: tuple[str, ...] = ()  # runs that feed the report's headline comparison; empty = all
+    role: Role | None = None
+
+    @property
+    def folder(self) -> str:
+        """models/<family> or roles/<role>."""
+        return f"{self.path.parent.name}/{self.name}"
+
+    @property
+    def config(self) -> str:
+        return "role.toml" if self.role else "model.toml"
+
+    @property
+    def sources(self) -> list[Path]:
+        """Folders whose files decide what a run sends: a role also uses its models' folders."""
+        members = self.candidates.values() if self.role else ()
+        return [self.path, *dict.fromkeys(c.path.parent.parent for c in members)]
 
     def pick(self, aliases) -> list[Candidate]:
         unknown = [alias for alias in aliases if alias not in self.candidates]
@@ -134,6 +166,64 @@ def families() -> list[str]:
     return sorted(p.name for p in MODELS.iterdir() if (p / "model.toml").is_file()) if MODELS.is_dir() else []
 
 
+def roles_dir() -> Path:
+    return MODELS.parent / "roles"
+
+
+def roles() -> list[str]:
+    root = roles_dir()
+    return sorted(p.name for p in root.iterdir() if (p / "role.toml").is_file()) if root.is_dir() else []
+
+
+def load_any(name: str) -> Family:
+    """A model folder or a role, whichever has this name."""
+    if name in roles():
+        if name in families():
+            raise ConfigError(f"{name!r} is both a model folder and a role; rename one")
+        return load_role(name)
+    if name not in families() and roles():
+        raise ConfigError(f"unknown name {name!r}. Models: {', '.join(families())}. Roles: {', '.join(roles())}")
+    return load(name)
+
+
+def picked(host_id: str | None = None) -> list[tuple[Family, Candidate]]:
+    """Every role with a picked model, on one host or on all."""
+    found = [role for role in map(load_role, roles()) if role.role.pick and host_id in (None, role.role.host)]
+    return [(role, role.candidates[role.role.pick]) for role in found]
+
+
+def load_role(name: str) -> Family:
+    path = roles_dir() / name
+    toml = path / "role.toml"
+    if not NAME.fullmatch(name) or not toml.is_file():
+        raise ConfigError(f"unknown role {name!r}. Known: {', '.join(roles()) or 'none yet'}")
+    try:
+        return _parse_role(name, path, tomllib.loads(toml.read_text(encoding="utf-8")))
+    except (KeyError, TypeError) as error:
+        raise ConfigError(f"{toml}: missing or invalid field {error}") from error
+    except (tomllib.TOMLDecodeError, ConfigError) as error:
+        raise ConfigError(f"{toml}: {error}") from error
+
+
+def _parse_role(name: str, path: Path, data: dict) -> Family:
+    if data.get("role") != name:
+        raise ConfigError(f"role must equal the folder name {name!r}")
+    candidates, members = {}, {}
+    for alias, item in data["candidates"].items():
+        if not ALIAS.fullmatch(alias):
+            raise ConfigError(f"invalid candidate alias {alias!r}")
+        if extra := item.keys() - {"model", "quant"}:
+            raise ConfigError(f"candidate {alias!r}: {', '.join(sorted(extra))} belongs in the model folder")
+        source, = load(item["model"]).pick([item["quant"]])
+        candidates[alias] = replace(source, alias=alias, default=True)
+        members[alias] = (item["model"], item["quant"])
+    pick = data.get("pick")
+    if pick is not None and pick not in candidates:
+        raise ConfigError(f"pick names unknown candidate {pick!r}")
+    return _family(name, path, data, candidates, _suites(data, candidates), {},
+                   Role(data["host"], tuple(data.get("needs", ())), members, pick))
+
+
 def load(name: str, root: Path | None = None) -> Family:
     root = root or MODELS
     if not NAME.fullmatch(name):
@@ -156,8 +246,6 @@ def _parse(name: str, path: Path, data: dict) -> Family:
     if data.get("family") != name:
         raise ConfigError(f"family must equal the folder name {name!r}")
     expect = Expect.parse(data.get("expect", {}))
-    think = data.get("think", "auto")
-
     candidates = {}
     for alias, item in data["candidates"].items():
         if not ALIAS.fullmatch(alias):
@@ -181,6 +269,24 @@ def _parse(name: str, path: Path, data: dict) -> Family:
             weights=weights,
         )
 
+    suites = _suites(data, candidates)
+    serve = {}
+    for serve_name, item in data.get("serve", {}).items():
+        if item["candidate"] not in candidates:
+            raise ConfigError(f"serve {serve_name!r} names unknown candidate {item['candidate']!r}")
+        serve[serve_name] = Serve(
+            name=serve_name,
+            tag=item["tag"],
+            candidate=item["candidate"],
+            host=item["host"],
+            use=item.get("use", ""),
+            path=path / "serve" / serve_name,
+        )
+    return _family(name, path, data, candidates, suites, serve)
+
+
+def _suites(data: dict, candidates: dict[str, Candidate]) -> dict[str, Suite]:
+    think = data.get("think", "auto")
     suites = {}
     for suite_name, item in data.get("suites", {}).items():
         members = tuple(item["candidates"])
@@ -213,20 +319,10 @@ def _parse(name: str, path: Path, data: dict) -> Family:
             blocks=tuple(blocks),
             think=item.get("think", think),
         )
+    return suites
 
-    serve = {}
-    for serve_name, item in data.get("serve", {}).items():
-        if item["candidate"] not in candidates:
-            raise ConfigError(f"serve {serve_name!r} names unknown candidate {item['candidate']!r}")
-        serve[serve_name] = Serve(
-            name=serve_name,
-            tag=item["tag"],
-            candidate=item["candidate"],
-            host=item["host"],
-            use=item.get("use", ""),
-            path=path / "serve" / serve_name,
-        )
 
+def _family(name, path, data, candidates, suites, serve, role=None) -> Family:
     default_suite = data.get("default_suite")
     if default_suite is not None and default_suite not in suites:
         raise ConfigError(f"default_suite {default_suite!r} is not defined")
@@ -240,4 +336,5 @@ def _parse(name: str, path: Path, data: dict) -> Family:
         serve=serve,
         default_suite=default_suite,
         summary_runs=tuple(data.get("report", {}).get("summary_runs", ())),
+        role=role,
     )

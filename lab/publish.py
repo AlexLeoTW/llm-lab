@@ -1,8 +1,9 @@
-"""Archive a finished run into its model folder, commit it, and push.
+"""Archive a finished run into its model or role folder, commit it, and push.
 
   runs/<run-id>/                      raw run on the Ollama host (git-ignored)
   models/<family>/runs/<run-id>.tar.gz   archive, stored in Git LFS
   models/<family>/runs/SHA256SUMS        one line per archive
+  roles/<role>/runs/…                    the same, for a role's runs
   runs/<run-id>.published.json        marker that cleanup trusts once the push is verified
 """
 
@@ -41,6 +42,14 @@ def locate(run: str) -> Path:
         if (candidate / "run.json").is_file():
             return candidate.resolve()
     raise PublishError(f"no run named {run!r} under {RUNS.relative_to(ROOT)}/")
+
+
+def home(name: str) -> Path | None:
+    """The folder that owns the runs of a model family or role."""
+    for folder, toml in ((MODELS / name, "model.toml"), (MODELS.parent / "roles" / name, "role.toml")):
+        if (folder / toml).is_file():
+            return folder
+    return None
 
 
 def marker_path(run_dir: Path) -> Path:
@@ -97,8 +106,9 @@ def plan(run: str) -> Plan:
     run_dir = locate(run)
     info = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
     family = info.get("family") or info.get("profile")
-    if not (MODELS / family / "model.toml").is_file():
-        raise PublishError(f"run {run_dir.name} belongs to unknown family {family!r}")
+    folder = home(family)
+    if folder is None:
+        raise PublishError(f"run {run_dir.name} belongs to unknown family or role {family!r}")
     status = info.get("status")
     if status == "running" and "finished_at" not in info:
         raise PublishError(f"run {run_dir.name} is still running (or was killed without writing a status)")
@@ -112,7 +122,7 @@ def plan(run: str) -> Plan:
         warnings.append("lab.local.toml lists no private strings, so only network addresses were checked")
     data = archive_bytes(run_dir)
     digest = sha256(data).hexdigest()
-    archive = MODELS / family / "runs" / f"{run_dir.name}.tar.gz"
+    archive = folder / "runs" / f"{run_dir.name}.tar.gz"
     if archive.exists() and sha256(archive.read_bytes()).hexdigest() != digest:
         raise PublishError(f"{archive.relative_to(ROOT)} already exists with different contents")
     branch = git("rev-parse", "--abbrev-ref", "HEAD")
@@ -175,6 +185,9 @@ def verified_published(run_dir: Path) -> tuple[bool, str]:
     if not marker.get("pushed"):
         return False, "published without push"
     archive = ROOT / marker["archive"]
+    folder = home(json.loads((run_dir / "run.json").read_text(encoding="utf-8")).get("family") or "")
+    if not archive.is_file() and folder:  # the folder moved after the run was published
+        archive = folder / "runs" / archive.name
     if not archive.is_file() or sha256(archive.read_bytes()).hexdigest() != marker["sha256"]:
         return False, "archive missing or changed in this checkout"
     if git("branch", "-r", "--contains", marker["commit"], check=False):
@@ -183,6 +196,6 @@ def verified_published(run_dir: Path) -> tuple[bool, str]:
     pointer = f"oid sha256:{marker['sha256']}"
     refs = git("for-each-ref", "--format=%(refname:short) %(symref)", "refs/remotes", check=False).splitlines()
     for ref in (line.split()[0] for line in refs if len(line.split()) == 1):  # skip origin/HEAD
-        if pointer in git("cat-file", "-p", f"{ref}:{marker['archive']}", check=False):
+        if pointer in git("cat-file", "-p", f"{ref}:{archive.relative_to(ROOT)}", check=False):
             return True, f"archive on {ref}"
     return False, "archive not on any remote branch (try git fetch --prune)"

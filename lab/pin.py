@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 import re
 
 from . import runs
-from .model import Family
+from .model import Family, load_role, roles
 from .verify import weight_digests
 
 
@@ -33,13 +33,20 @@ class Pin:
 
 
 def archived_weights(family: Family) -> dict[str, dict[tuple[str, ...], list[str]]]:
-    """alias -> {weights: [run ids]} over every archived run that recorded /api/show."""
+    """alias -> {weights: [run ids]} over every archived run that recorded /api/show, roles' runs included."""
     found: dict[str, dict[tuple[str, ...], list[str]]] = {}
-    for run in runs.family_runs(family.path):
+    measured = [(run, {a: a for a in run.models}) for run in runs.family_runs(family.path)]
+    for role in map(load_role, roles()):
+        aliases = {alias: quant for alias, (name, quant) in role.role.members.items() if name == family.name}
+        measured += [(run, aliases) for run in runs.family_runs(role.path)] if aliases else []
+    for run, aliases in measured:
         for alias, m in run.models.items():
+            own = aliases.get(alias)
+            if own is None or (own != alias and m.tag != family.candidates[own].tag):
+                continue
             digests = tuple(weight_digests(m.metadata.get("show") or {}))
             if digests:
-                found.setdefault(alias, {}).setdefault(digests, []).append(run.run_id)
+                found.setdefault(own, {}).setdefault(digests, []).append(run.run_id)
     return found
 
 

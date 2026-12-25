@@ -70,11 +70,29 @@ Suites pick case sets from the shared library in [lab/cases](../lab/cases): `thr
 
 The chat sets saturate on current models, so use them to catch broken builds, not to rank quants. `coding-hard` generates tasks with computed answers: `params = { count = 2, levels = [1, 2, 3] }` gives 30, two per template and level. Levels 1 to 3 proved too easy in trial runs; levels 4 to 6 are the same tasks at greater length, and need at least 32K output tokens in a 64K context. Raise `count` for more distinct tasks (earlier ones stay the same), and drop levels the best quant always passes or always fails. `repeats` asks the same tasks again.
 
-`omp-judge` is for models that pick a reasoning level for [Oh My Pi](https://github.com/can1357/oh-my-pi), not for coding models. It asks OMP's own question about the 60 prompts in [judge.toml](../lab/cases/judge.toml), with the `low` to `xhigh` levels, without `high`, and without `medium`. Models with Ollama's `decision` capability answer through `/v1/systemone`, all others through `/api/chat`. The labels are opinions, so review them before you trust a ranking. The candidates come from several model families and share one folder, [models/omp-judge](../models/omp-judge), so one report compares them.
+`omp-judge` is for models that pick a reasoning level for [Oh My Pi](https://github.com/can1357/oh-my-pi), not for coding models. It asks OMP's own question about the 60 prompts in [judge.toml](../lab/cases/judge.toml), with the `low` to `xhigh` levels, without `high`, and without `medium`. Models with Ollama's `decision` capability answer through `/v1/systemone`, all others through `/api/chat`. The labels are opinions, so review them before you trust a ranking. Use it in a model folder to compare quants of one judge, and in [roles/omp-judge](../roles/omp-judge) to compare judges.
 
 The archived `hard` runs also used an `agent-tasks` set of multi-turn tool work. It was dropped because no model missed more than one of its 18 tasks; `lab/workspace.py` is there to grade those runs. The set and its earlier trial runs are at the git tag `archive/coding-hard`.
 
 The `hard` suites run 15 of these tasks at levels 4 to 6 on each served build. They are kept because they separate two of the four models: Muse Glimmer 1.5 Q4_K passed 14 and Flint 1.1 Q8 passed 8. They have not been shown to separate quants of one model.
+
+## Roles
+
+Two decisions are kept apart. A model folder answers which quant of this model to use. A role answers which model to use for a job, and compares one chosen quant of each.
+
+```
+roles/<role>/
+  role.toml                  the job, its host and needs, one quant per model, suites, the pick
+  runs/, report.md, facts.json, charts/   as in a model folder
+```
+
+A role's candidates only point at quants, as `model = "gemma4-e4b"` and `quant = "q4"`; tags, setup scripts, and pinned weights stay in the model folder. `setup`, `preflight`, `bench`, `publish`, `report`, and `cleanup` take a role name wherever they take a family.
+
+1. Compare quants in each model's folder, and choose one. Skip this for a model with one usable quant, or one that is clearly unsuitable at a good quant.
+2. Name the chosen quants in `role.toml`, and run the role's suite on its host.
+3. Write the role's report, set `pick` in `role.toml`, and pin the weights with `lab pin MODEL QUANT --yes`, which also accepts a role's runs as evidence. Then run `lab report ROLE` and `lab registry`.
+
+When a chosen quant changes, benchmark only that candidate again with `lab bench ROLE SUITE --models ALIAS`. Until then, the report lists the old measurement under Gaps. `lab cleanup` never removes a model picked for a role on that host.
 
 ## Preflight
 
@@ -100,7 +118,7 @@ For a remote Ollama, pass `--url http://HOST:11434 --ollama-hostname HOST`. Host
 
 Published runs are public as soon as they are pushed. `lab publish` therefore refuses a run whose metadata holds a non-loopback IP address or Ollama URL, or that contains any string listed under `private` in `lab.local.toml`. List your domain there on every host. Never benchmark with real user data.
 
-`lab publish RUN_ID --yes` writes a reproducible archive to `models/<family>/runs/`, records its checksum, commits only those two files, pushes the current branch, and leaves a marker. `lab cleanup` deletes the raw run only after that marker, the archive checksum, and a remote branch containing the commit all agree.
+`lab publish RUN_ID --yes` writes a reproducible archive to `models/<family>/runs/` or `roles/<role>/runs/`, records its checksum, commits only those two files, pushes the current branch, and leaves a marker. `lab cleanup` deletes the raw run only after that marker, the archive checksum, and a remote branch containing the commit all agree.
 
 Never edit archived responses. When grading rules change, bump `VERSION` in [lab/grading.py](../lab/grading.py) and regenerate reports. Legacy runs keep the grades they were recorded with.
 
@@ -136,7 +154,7 @@ This repository was split from a private one, which changed its commit hashes. R
 
 `lab report FAMILY --check` fails when generated output is stale, an editorial section is empty or still holds a `lab:todo` marker, a decimal or fraction in the prose matches no measured value, or a backticked run ID has no archive. Mark a figure you computed from measured values with "(derived)" on its line.
 
-Each run with two or more candidates and at least five shared tasks gets a paired comparison against its largest build. The unit is a distinct task, with repeats averaged, so more repeats do not narrow the interval as more tasks do. "No measurable difference" means the 95% interval includes zero: it does not show the builds are equal, so read the interval's width too. The intervals are not corrected for comparing several candidates.
+Each run with two or more candidates and at least five shared tasks gets a paired comparison against its largest build, or, in a role, against the picked model. The unit is a distinct task, with repeats averaged, so more repeats do not narrow the interval as more tasks do. "No measurable difference" means the 95% interval includes zero: it does not show the builds are equal, so read the interval's width too. The intervals are not corrected for comparing several candidates.
 
 ## Cleanup
 

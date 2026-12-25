@@ -65,11 +65,11 @@ def compare(run: Run, alias: str, reference: str) -> dict | None:
     }
 
 
-def compare_run(run: Run, order: list[str]) -> list[dict]:
-    """Every candidate against the largest one, the least quantized build in most families."""
+def compare_run(run: Run, order: list[str], reference: str | None = None) -> list[dict]:
+    """Every candidate against reference, or against the largest one: the least quantized build in most families."""
     sizes = {a: run.models[a].size_bytes or 0 for a in order if a in run.models}
     if len(sizes) < 2:
         return []
-    reference = max(sizes, key=sizes.get)
+    reference = reference if reference in sizes else max(sizes, key=sizes.get)
     rows = [compare(run, a, reference) for a in sizes if a != reference]
     return [r for r in rows if r and r["tasks"] >= MIN_TASKS]

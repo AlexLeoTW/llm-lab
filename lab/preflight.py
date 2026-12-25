@@ -100,9 +100,9 @@ def run(api: Ollama, family: Family, suite: Suite, candidates: list[Candidate], 
         add("host", "idle", "pass", "no models loaded")
 
     # Report outputs and archived runs cannot change what a benchmark sends.
-    folder = str(family.path.relative_to(ROOT))
-    generated = [f":(exclude){folder}/{name}" for name in ("report.md", "facts.json", "charts", "runs")]
-    dirty = git("status", "--porcelain", "--", "lab", "scripts", folder, *generated)
+    folders = [str(p.relative_to(ROOT)) for p in family.sources]
+    generated = [f":(exclude){folder}/{name}" for folder in folders for name in ("report.md", "facts.json", "charts", "runs")]
+    dirty = git("status", "--porcelain", "--", "lab", "scripts", *folders, *generated)
     info["git_commit"] = git("rev-parse", "HEAD")
     if dirty is None:
         add("host", "git", "warn", "not a git checkout; the run cannot cite a source revision")

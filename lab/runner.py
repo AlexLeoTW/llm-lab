@@ -40,7 +40,8 @@ def append_jsonl(stream, data) -> None:
 
 def source_hashes(family: Family) -> dict:
     files = [p for kind in ("py", "png", "toml", "json") for p in sorted((ROOT / "lab").rglob(f"*.{kind}"))] + [ROOT / "scripts" / "lib.sh"]
-    files += sorted(p for p in family.path.rglob("*") if p.is_file() and "runs" not in p.relative_to(family.path).parts
+    files += sorted(p for folder in family.sources for p in folder.rglob("*")
+                    if p.is_file() and "runs" not in p.relative_to(folder).parts
                     and p.suffix not in (".md", ".svg") and p.name != "facts.json")
     return {str(p.relative_to(ROOT)): sha256(p.read_bytes()).hexdigest() for p in files}
 

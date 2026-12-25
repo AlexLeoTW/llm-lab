@@ -13,6 +13,9 @@ The usual cycle, run on the Ollama host:
   lab updates [FAMILY]    check whether upstream weights changed since the benchmark (read-only)
   lab adopt FAMILY ALIAS  add an upstream update as a new candidate, with a suite against the old one
 
+FAMILY is a model folder, which picks a quant, or a role in roles/, which picks a
+model for a job from those quants. select, pin, updates, and adopt take model folders only.
+
 Every command accepts --json. Without a terminal, missing arguments are
 errors that list the valid choices instead of prompts.
 """
@@ -64,8 +67,17 @@ def choose(args, what: str, options: list[str], descriptions: dict | None = None
 
 
 def family_arg(args) -> model.Family:
-    name = args.family or choose(args, "model family", model.families())
-    return model.load(name)
+    name = args.family or choose(args, "model family or role", [*model.families(), *model.roles()])
+    return model.load_any(name)
+
+
+def model_arg(args) -> model.Family:
+    """For commands that change one model's quants, which a role only refers to."""
+    family = family_arg(args)
+    if family.role:
+        raise Exit(f"{family.name} is a role: it picks one of several models. Set pick in {family.folder}/role.toml, "
+                   f"or name a model folder: {', '.join(dict.fromkeys(m for m, _ in family.role.members.values()))}")
+    return family
 
 
 def emit(args, data, text: str) -> None:
@@ -82,16 +94,18 @@ def api(args) -> Ollama:
 # --- list -------------------------------------------------------------------
 
 def cmd_list(args) -> int:
-    names = [args.family] if args.family else model.families()
+    names = [args.family] if args.family else [*model.families(), *model.roles()]
     try:
         installed = api(args).tags()
     except OllamaError:
         installed = None
     data, lines = [], []
     for name in names:
-        family = model.load(name)
+        family = model.load_any(name)
         entry = {"family": name, "summary": family.summary, "candidates": [], "serve": [], "suites": {}}
-        lines.append(f"{name} — {family.summary}")
+        if family.role:
+            entry["role"] = {"host": family.role.host, "pick": family.role.pick}
+        lines.append(f"{name} — {family.summary}" + (f" (role on {family.role.host}, pick: {family.role.pick or 'none yet'})" if family.role else ""))
         for c in family.candidates.values():
             state = None if installed is None else c.tag.casefold() in installed
             entry["candidates"].append({"alias": c.alias, "tag": c.tag, "label": c.label,
@@ -116,11 +130,11 @@ def cmd_list(args) -> int:
 # --- check ------------------------------------------------------------------
 
 def cmd_check(args) -> int:
-    names = [args.family] if args.family else model.families()
+    names = [args.family] if args.family else [*model.families(), *model.roles()]
     found = []
     for name in names:
         try:
-            found += check.problems(model.load(name))
+            found += check.problems(model.load_any(name))
         except ConfigError as error:
             found.append(str(error))
     if not args.family and registry.stale():
@@ -158,7 +172,7 @@ def cmd_setup(args) -> int:
     family = family_arg(args)
     static = check.problems(family)
     if static:
-        raise Exit("fix the model folder first:\n" + "\n".join(static), 1)
+        raise Exit("fix the folder first:\n" + "\n".join(static), 1)
     targets = setup_targets(family, args)
     client = api(args)
     installed = client.tags()
@@ -394,7 +408,7 @@ def default_context(family: model.Family, alias: str, host: str) -> int | None:
 
 
 def cmd_select(args) -> int:
-    family = family_arg(args)
+    family = model_arg(args)
     if args.candidate not in family.candidates:
         raise Exit(f"unknown candidate {args.candidate!r}. Choose from: {', '.join(family.candidates)}")
     name = args.name
@@ -477,7 +491,7 @@ def pin_lines(family: model.Family, pins: list[pin.Pin]) -> list[str]:
 
 
 def cmd_pin(args) -> int:
-    family = family_arg(args)
+    family = model_arg(args)
     aliases = args.aliases or list(dict.fromkeys(s.candidate for s in family.serve.values()))
     if not aliases:
         raise Exit(f"{family.name} serves no tags; name the candidates to pin")
@@ -526,7 +540,7 @@ def cmd_updates(args) -> int:
 
 
 def cmd_adopt(args) -> int:
-    family = family_arg(args)
+    family = model_arg(args)
     try:
         plan = adopt.plan(family, args.alias, args.new, args.suite)
     except adopt.AdoptError as error:
@@ -582,11 +596,11 @@ def parser() -> argparse.ArgumentParser:
         p.set_defaults(func=func)
         return p
 
-    p = command("list", cmd_list, "Show families, candidates, served tags, suites, and install state.")
+    p = command("list", cmd_list, "Show families, roles, candidates, served tags, suites, and install state.")
     p.add_argument("family", nargs="?")
     p.add_argument("--url", help="Ollama URL (default $LAB_OLLAMA_URL or http://127.0.0.1:11434)")
 
-    p = command("check", cmd_check, "Validate model folders without contacting Ollama.")
+    p = command("check", cmd_check, "Validate model folders and roles without contacting Ollama.")
     p.add_argument("family", nargs="?")
 
     p = command("setup", cmd_setup, "Install candidates or served tags by running their setup.sh. Dry run unless --yes.")
@@ -684,7 +698,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--check", action="store_true",
                    help="fail if generated output is stale, editorial sections are unfinished, or prose cites unknown numbers or runs")
 
-    p = command("publish", cmd_publish, "Archive a run into models/FAMILY/runs, commit it, and push. Dry run unless --yes.")
+    p = command("publish", cmd_publish, "Archive a run into its model or role folder, commit it, and push. Dry run unless --yes.")
     p.add_argument("run", nargs="?", help="run id under runs/ (default: pick an unpublished one)")
     p.add_argument("--yes", action="store_true", help="write, commit, and push")
     p.add_argument("--no-push", action="store_true", help="commit only; cleanup keeps the raw run until pushed")

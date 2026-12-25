@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="228" viewBox="0 0 720 228" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img">
+<rect x="0.5" y="0.5" width="719" height="227" rx="8" fill="#ffffff" stroke="rgba(11,11,11,0.10)"/>
+<text x="24" y="32" font-size="15" font-weight="600" fill="#191919">Host memory headroom</text>
+<text x="24" y="52" font-size="12" fill="#666666">Lowest available RAM sampled while each model ran. Longer bars leave more room.</text>
+<text x="168.0" y="92.0" font-size="12" text-anchor="end" fill="#191919">D1 3B Q8_0</text>
+<path d="M180.0,76.0 H529.9 Q533.9,76.0 533.9,80.0 V94.0 Q533.9,98.0 529.9,98.0 H180.0 Z" fill="#257de0"/>
+<text x="541.9" y="92.0" font-size="12" text-anchor="start" fill="#191919">15.7 GiB</text>
+<text x="168.0" y="126.0" font-size="12" text-anchor="end" fill="#191919">Tev1 0.8B</text>
+<path d="M180.0,110.0 H550.9 Q554.9,110.0 554.9,114.0 V128.0 Q554.9,132.0 550.9,132.0 H180.0 Z" fill="#257de0"/>
+<text x="562.9" y="126.0" font-size="12" text-anchor="start" fill="#191919">16.7 GiB</text>
+<text x="168.0" y="160.0" font-size="12" text-anchor="end" fill="#191919">Gemma4 E4B Q4_K_M</text>
+<path d="M180.0,144.0 H516.4 Q520.4,144.0 520.4,148.0 V162.0 Q520.4,166.0 516.4,166.0 H180.0 Z" fill="#257de0"/>
+<text x="528.4" y="160.0" font-size="12" text-anchor="start" fill="#191919">15.1 GiB</text>
+<text x="168.0" y="194.0" font-size="12" text-anchor="end" fill="#191919">Gemma4 E2B Q8_0</text>
+<path d="M180.0,178.0 H530.1 Q534.1,178.0 534.1,182.0 V196.0 Q534.1,200.0 530.1,200.0 H180.0 Z" fill="#257de0"/>
+<text x="542.1" y="194.0" font-size="12" text-anchor="start" fill="#191919">15.7 GiB</text>
+<line x1="180" y1="72" x2="180" y2="204" stroke="#c2c2c2"/>
+</svg>

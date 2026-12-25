@@ -1,0 +1,24 @@
+family = "d1-3b"
+summary = "Liquid AI D1 3B, a decision model"
+default_suite = "judge"
+think = "off"  # decision models have no thinking or sampling settings
+
+[sampling]
+temperature = 0
+
+[expect]
+capabilities = ["decision"]
+
+# The only GGUF build in Ollama's library; d1:3b is the same one.
+[candidates.q8]
+tag = "d1:3b-q8_0"
+label = "D1 3B Q8_0"
+source = "https://ollama.com/library/d1:3b-q8_0"
+default = true
+
+# The same prompts as the role omp-judge, which compares this model with others.
+weights = ["sha256:2f0942d5a5f64cf69c3356d2be439b71644b1f0eb3a580912a5a0179eeaba77d", "sha256:485cee0b3d7a1784c7643eb44672a680b3baee25b2bf312cd87dffd5243eb6b3"]
+[suites.judge]
+description = "60 coding prompts on three sets of reasoning levels, asked the way OMP asks them."
+candidates = ["q8"]
+blocks = [{ cases = "omp-judge", contexts = [8192], output = 4096 }]

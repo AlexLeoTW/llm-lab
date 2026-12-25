@@ -14,6 +14,12 @@ The suites are a sanity check for model picks and a measure of speed and memory 
 | Qwen3.8 Flash Next 125B-A6B | `qwen3.8-flash-next:ud-iq3-xxs-agent` (hercules) | [report](models/qwen3.8-flash-next/report.md) |
 | Qwen4 35B-A3B for local coding agents | `qwen4:ud-q8-k-xl-agent` (hercules) | [report](models/qwen4/report.md) |
 
+Each folder in `models/` holds the quants of one model, and its report picks a quant. Each folder in [roles/](roles) compares one quant of several models for a job, and its report picks a model:
+
+| Role | Pick (host) | Report |
+| --- | --- | --- |
+| Pick Oh My Pi's reasoning level for each prompt | `d1:3b-q8_0` (mini) | [report](roles/omp-judge/report.md) |
+
 [Served models](docs/models.md) lists every pick with its parameters. [hosts/](hosts) describes the machines. Each report links to its archived runs, which hold the exact prompts, raw responses, and server settings.
 
 ## Use it
@@ -32,6 +38,6 @@ The [runbook](docs/runbook.md) covers the full benchmark cycle, and [lab.local.e
 ## Licenses
 
 - **Code:** [Apache-2.0](LICENSE), with attribution in [NOTICE](NOTICE). This covers everything not listed below, including setup scripts, Modelfiles, and `model.toml`. The question the `omp-judge` cases ask is Oh My Pi's, under the [MIT License](lab/cases/omp/LICENSE).
-- **Benchmark results:** [CC BY-NC 4.0](LICENSE-results). This covers `report.md`, `facts.json`, `charts/`, and `runs/` in each `models/<family>/` folder, and the archives and reports in earlier commits.
+- **Benchmark results:** [CC BY-NC 4.0](LICENSE-results). This covers `report.md`, `facts.json`, `charts/`, and `runs/` in each `models/<family>/` and `roles/<role>/` folder, and the archives and reports in earlier commits.
 
 Much of the code and text was written with AI assistance. The models themselves have their own licenses, set by their publishers.

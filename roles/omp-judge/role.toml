@@ -1,0 +1,38 @@
+role = "omp-judge"
+summary = "Pick Oh My Pi's reasoning level for each prompt"
+host = "mini"
+pick = "d1-3b"
+default_suite = "judge"
+think = "off"  # as OMP asks chat models; decision models have no thinking setting
+needs = [
+  "An answer within 4 seconds, or OMP keeps the previous level.",
+  "Too little thinking counts as a worse mistake than too much.",
+  "Small enough to stay loaded, because loading a model takes most of those 4 seconds or more.",
+]
+
+# OMP asks chat models at temperature 0. Decision models take no sampling settings.
+[sampling]
+temperature = 0
+
+# One quant of each model, chosen in that model's folder.
+[candidates.d1-3b]
+model = "d1-3b"
+quant = "q8"
+
+[candidates.tev1]
+model = "tev1-0.8b"
+quant = "q8"
+
+[candidates.gemma-e4b]
+model = "gemma4-e4b"
+quant = "q4"
+
+[candidates.gemma-e2b]
+model = "gemma4-e2b"
+quant = "q8"
+
+# The context and output limits apply to the chat models only. 4096 is OMP's own output limit.
+[suites.judge]
+description = "60 coding prompts on three sets of reasoning levels, asked the way OMP asks them."
+candidates = ["d1-3b", "tev1", "gemma-e4b", "gemma-e2b"]
+blocks = [{ cases = "omp-judge", contexts = [8192], output = 4096 }]

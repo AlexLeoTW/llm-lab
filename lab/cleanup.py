@@ -51,6 +51,8 @@ def protected_tags(here: hosts.Host | None) -> dict[str, str]:
             keep[serve.tag.casefold()] = f"served by {name} ({serve.name})"
             base = family.candidates[serve.candidate].tag
             keep.setdefault(base.casefold(), f"base of {serve.tag}")
+    for role, c in model.picked(here.id if here else None):
+        keep.setdefault(c.tag.casefold(), f"picked for role {role.name}")
     return keep
 
 
@@ -71,9 +73,11 @@ def plan(api: Ollama, family: Family, keep_aliases: list[str], runs_only: bool) 
         for alias in keep_aliases:
             keep.setdefault(family.candidates[alias].tag.casefold(), "kept with --keep")
         result.keep = {c.tag: keep[c.tag.casefold()] for c in family.candidates.values() if c.tag.casefold() in keep}
-        if not served_here(family, here) and not keep_aliases:
+        decided = family.role.pick if family.role else served_here(family, here)
+        if not decided and not keep_aliases:
             where = f" on {here.name}" if here else ""
-            result.notes.append(f"{family.name} serves no tag yet{where}; pick one with lab select, or pass --keep. "
+            missing = "has no pick yet; set pick in role.toml" if family.role else f"serves no tag yet{where}; pick one with lab select"
+            result.notes.append(f"{family.name} {missing}, or pass --keep. "
                                 "Leaving its models installed.")
         else:
             installed = api.tags()

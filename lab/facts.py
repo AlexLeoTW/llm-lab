@@ -210,7 +210,9 @@ def compute(family: Family, runs: list[Run]) -> dict:
     for serve in family.serve.values():
         if runs and serve.host not in ran_on:
             gaps.append(f"serve {serve.name}: no archived run was recorded on its host, {serve.host}")
-    comparisons = [row for run in runs for row in compare.compare_run(run, order)]
+    if family.role:
+        gaps += role_gaps(family, runs)
+    comparisons = [row for run in runs for row in compare.compare_run(run, order, role_reference(family, run))]
     return {
         "family": family.name, "grader_version": grading.VERSION,
         "candidate_order": measured, "candidates": candidates, "runs": run_entries,
@@ -218,7 +220,30 @@ def compute(family: Family, runs: list[Run]) -> dict:
         "comparisons": comparisons, "failures": failures,
         "memory": memory, "gaps": gaps,
         **({"decisions": judged, "decision_misses": misses} if judged else {}),
+        **({"role": {"host": family.role.host, "needs": list(family.role.needs), "pick": family.role.pick,
+                     "quants": {a: "/".join(m) for a, m in family.role.members.items()}}} if family.role else {}),
     }
+
+
+def role_reference(family: Family, run: Run) -> str | None:
+    """Different models have no least quantized build, so a role compares with its pick, else its first candidate."""
+    if not family.role:
+        return None
+    return family.role.pick if family.role.pick in run.models else next((a for a in family.candidates if a in run.models), None)
+
+
+def role_gaps(family: Family, runs: list[Run]) -> list[str]:
+    """A role's evidence is only good for the quants and the host it names."""
+    gaps = []
+    here = [r for r in runs if (r.ollama_hostname or "").casefold() == family.role.host]
+    if runs and not here:
+        gaps.append(f"no archived run was recorded on this role's host, {family.role.host}")
+    for alias, c in family.candidates.items():
+        last = next((r for r in reversed(here) if alias in r.models), None)
+        if last and last.models[alias].tag != c.tag:
+            gaps.append(f"{alias}: the role now names {c.tag}, but its latest run, {last.run_id}, measured "
+                        f"{last.models[alias].tag}; benchmark it again")
+    return gaps
 
 
 def latest_decisions(rows: list[dict], order: list[str]) -> dict[str, dict]:

@@ -1,2 +1,3 @@
 models/*/runs/*.tar.gz filter=lfs diff=lfs merge=lfs -text
 models/*/runs/**/*.zip filter=lfs diff=lfs merge=lfs -text
+roles/*/runs/*.tar.gz filter=lfs diff=lfs merge=lfs -text

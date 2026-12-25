@@ -20,6 +20,8 @@ def problems(family: Family) -> list[str]:
             if not item.startswith("imports/") or ".." in Path(item).parts:
                 found.append(f"candidate {c.alias}: import {item!r} must be a path under imports/")
     known = hosts.load()
+    if family.role and family.role.host not in known:
+        found.append(f"unknown host {family.role.host!r}; use one of: {', '.join(known)}")
     for s in family.serve.values():
         if s.host not in known:
             found.append(f"serve {s.name}: unknown host {s.host!r}; add hosts/{s.host}.toml or use one of: {', '.join(known)}")

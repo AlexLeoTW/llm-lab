@@ -189,5 +189,7 @@ def test_host_page_lists_only_that_hosts_picks(tmp_path, monkeypatch, capsys):
     row = next(line for line in text.splitlines() if line.startswith("| `flint-1.1:40b-a2b-q8-agent`"))
     assert f"| {checks['passed']}/{checks['planned']} | 28.11 at 256K | 75.77 |" in row
     assert "(https://example.org/lab/blob/main/models/flint-1.1/report.md)" in row and "](../" not in text
+    assert "flint" not in registry.render_host(hosts.get("mini"), "x")
+    monkeypatch.setattr(registry.model, "picked", lambda host: [])
     assert registry.render_host(hosts.get("mini"), "x").endswith("No served tags yet.\n")
     assert cli.main(["registry", "--host", "hercules"]) == 2

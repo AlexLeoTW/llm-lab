@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="260" viewBox="0 0 720 260" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img">
+<rect x="0.5" y="0.5" width="719" height="259" rx="8" fill="#ffffff" stroke="rgba(11,11,11,0.10)"/>
+<text x="24" y="32" font-size="15" font-weight="600" fill="#191919">Graded checks by outcome</text>
+<text x="24" y="52" font-size="12" fill="#666666">All graded trials in the runs the summary uses.</text>
+<rect x="24" y="70" width="12" height="12" rx="3" fill="#0aac23"/>
+<text x="44.0" y="80.0" font-size="12" text-anchor="start" fill="#666666">Passed</text>
+<rect x="100.4" y="70" width="12" height="12" rx="3" fill="#dc3c3d"/>
+<text x="120.4" y="80.0" font-size="12" text-anchor="start" fill="#666666">Wrong answer</text>
+<text x="168.0" y="124.0" font-size="12" text-anchor="end" fill="#191919">D1 3B Q8_0</text>
+<rect x="180.0" y="108" width="414.0" height="22" fill="#0aac23"/>
+<path d="M596.0,108.0 H644.0 Q648.0,108.0 648.0,112.0 V126.0 Q648.0,130.0 644.0,130.0 H596.0 Z" fill="#dc3c3d"/>
+<text x="656.0" y="124.0" font-size="12" text-anchor="start" fill="#191919">160/180</text>
+<text x="168.0" y="158.0" font-size="12" text-anchor="end" fill="#191919">Tev1 0.8B</text>
+<rect x="180.0" y="142" width="310.0" height="22" fill="#0aac23"/>
+<path d="M492.0,142.0 H644.0 Q648.0,142.0 648.0,146.0 V160.0 Q648.0,164.0 644.0,164.0 H492.0 Z" fill="#dc3c3d"/>
+<text x="656.0" y="158.0" font-size="12" text-anchor="start" fill="#191919">120/180</text>
+<text x="168.0" y="192.0" font-size="12" text-anchor="end" fill="#191919">Gemma4 E4B Q4_K_M</text>
+<rect x="180.0" y="176" width="421.8" height="22" fill="#0aac23"/>
+<path d="M603.8,176.0 H644.0 Q648.0,176.0 648.0,180.0 V194.0 Q648.0,198.0 644.0,198.0 H603.8 Z" fill="#dc3c3d"/>
+<text x="656.0" y="192.0" font-size="12" text-anchor="start" fill="#191919">163/180</text>
+<text x="168.0" y="226.0" font-size="12" text-anchor="end" fill="#191919">Gemma4 E2B Q8_0</text>
+<rect x="180.0" y="210" width="356.8" height="22" fill="#0aac23"/>
+<path d="M538.8,210.0 H644.0 Q648.0,210.0 648.0,214.0 V228.0 Q648.0,232.0 644.0,232.0 H538.8 Z" fill="#dc3c3d"/>
+<text x="656.0" y="226.0" font-size="12" text-anchor="start" fill="#191919">138/180</text>
+<line x1="180" y1="104" x2="180" y2="240" stroke="#c2c2c2"/>
+</svg>
