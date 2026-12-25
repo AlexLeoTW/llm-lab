@@ -4,7 +4,7 @@ Run everything from the repository root on the Ollama host (Hercules), with `uv 
 
 To type `lab` instead of `uv run lab`, add `alias lab='uv run --project ~/docker/ollama-host/lab lab'` to your shell profile; the commands below use the short form.
 
-The lab looks for the Compose project that runs Ollama, and its `ollama_data/`, in the repository that holds the lab as a submodule, and otherwise in its own root. If they live elsewhere, copy [lab.local.example.toml](../lab.local.example.toml) to `lab.local.toml` and set `compose_dir`; set `host` to record a name other than the system hostname. Git ignores the file. Setup scripts find the folder with `python3`, which must be 3.11 or newer.
+The lab looks for the Compose project that runs Ollama, and its `ollama_data/`, in the repository that holds the lab as a submodule, and otherwise in its own root. If they live elsewhere, copy [lab.local.example.toml](../lab.local.example.toml) to `lab.local.toml` and set `compose_dir`; set `host` to record a name other than the system hostname. Git ignores the file. Setup scripts find the folder with `python3`, which must be 3.11 or newer; `uv run` provides one even when the system's is older.
 
 ### Set up a host
 
