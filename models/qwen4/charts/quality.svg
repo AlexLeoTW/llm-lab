@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="260" viewBox="0 0 720 260" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img">
+<rect x="0.5" y="0.5" width="719" height="259" rx="8" fill="#ffffff" stroke="rgba(11,11,11,0.10)"/>
+<text x="24" y="32" font-size="15" font-weight="600" fill="#191919">Graded checks by outcome</text>
+<text x="24" y="52" font-size="12" fill="#666666">All graded trials in the runs the summary uses.</text>
+<rect x="24" y="70" width="12" height="12" rx="3" fill="#0aac23"/>
+<text x="44.0" y="80.0" font-size="12" text-anchor="start" fill="#666666">Passed</text>
+<rect x="100.4" y="70" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="120.4" y="80.0" font-size="12" text-anchor="start" fill="#666666">Right value, wrong format</text>
+<rect x="298.4" y="70" width="12" height="12" rx="3" fill="#dc3c3d"/>
+<text x="318.4" y="80.0" font-size="12" text-anchor="start" fill="#666666">Wrong answer</text>
+<rect x="413.2" y="70" width="12" height="12" rx="3" fill="#f18a59"/>
+<text x="433.2" y="80.0" font-size="12" text-anchor="start" fill="#666666">Malformed</text>
+<rect x="508.79999999999995" y="70" width="12" height="12" rx="3" fill="#fbb315"/>
+<text x="528.8" y="80.0" font-size="12" text-anchor="start" fill="#666666">Hit output cap</text>
+<text x="168.0" y="124.0" font-size="12" text-anchor="end" fill="#191919">Ollama Q4_K_M</text>
+<rect x="180.0" y="108" width="318.2" height="22" fill="#0aac23"/>
+<rect x="500.2" y="108" width="6.2" height="22" fill="#257de0"/>
+<rect x="508.4" y="108" width="104.7" height="22" fill="#dc3c3d"/>
+<rect x="615.2" y="108" width="14.4" height="22" fill="#f18a59"/>
+<path d="M631.6,108.0 H644.0 Q648.0,108.0 648.0,112.0 V126.0 Q648.0,130.0 644.0,130.0 H631.6 Z" fill="#fbb315"/>
+<text x="656.0" y="124.0" font-size="12" text-anchor="start" fill="#191919">39/57</text>
+<text x="168.0" y="158.0" font-size="12" text-anchor="end" fill="#191919">Unsloth UD-Q4_K_XL + Q8_0 n-gram</text>
+<rect x="180.0" y="142" width="236.1" height="22" fill="#0aac23"/>
+<rect x="418.1" y="142" width="22.6" height="22" fill="#257de0"/>
+<path d="M442.7,142.0 H496.2 Q500.2,142.0 500.2,146.0 V160.0 Q500.2,164.0 496.2,164.0 H442.7 Z" fill="#dc3c3d"/>
+<text x="508.2" y="158.0" font-size="12" text-anchor="start" fill="#191919">29/39</text>
+<text x="168.0" y="192.0" font-size="12" text-anchor="end" fill="#191919">Unsloth UD-Q6_K_XL</text>
+<rect x="180.0" y="176" width="326.4" height="22" fill="#0aac23"/>
+<rect x="508.4" y="176" width="22.6" height="22" fill="#257de0"/>
+<rect x="533.1" y="176" width="96.5" height="22" fill="#dc3c3d"/>
+<path d="M631.6,176.0 H644.0 Q648.0,176.0 648.0,180.0 V194.0 Q648.0,198.0 644.0,198.0 H631.6 Z" fill="#fbb315"/>
+<text x="656.0" y="192.0" font-size="12" text-anchor="start" fill="#191919">40/57</text>
+<text x="168.0" y="226.0" font-size="12" text-anchor="end" fill="#191919">Unsloth UD-Q8_K_XL</text>
+<rect x="180.0" y="210" width="367.5" height="22" fill="#0aac23"/>
+<rect x="549.5" y="210" width="6.2" height="22" fill="#257de0"/>
+<rect x="557.7" y="210" width="80.1" height="22" fill="#dc3c3d"/>
+<path d="M639.8,210.0 H644.0 Q648.0,210.0 648.0,214.0 V228.0 Q648.0,232.0 644.0,232.0 H639.8 Z" fill="#fbb315"/>
+<text x="656.0" y="226.0" font-size="12" text-anchor="start" fill="#191919">45/57</text>
+<line x1="180" y1="104" x2="180" y2="240" stroke="#c2c2c2"/>
+</svg>

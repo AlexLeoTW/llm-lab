@@ -1,0 +1,91 @@
+family = "qwen4"
+summary = "Qwen4 35B-A3B for local coding agents"
+default_suite = "quick"
+think = "xhigh"  # as in the qwen3.8-flash-next runs; the model's own default is high
+
+[expect]
+renderer = "qwen4"
+parser = "qwen4"
+capabilities = ["completion", "tools", "thinking", "vision"]
+
+# Qwen's recommended values for thinking mode, from the model card:
+# https://huggingface.co/Qwen/Qwen4-35B-A3B
+# Suites turn drafting on explicitly, so quick is the no-draft control for draft.
+[sampling]
+temperature = 1.0
+top_p = 0.95
+top_k = 20
+min_p = 0.0
+presence_penalty = 0.0
+repeat_penalty = 1.0
+draft_num_predict = 0
+
+# Its n-gram table is Q5_0; the Unsloth candidates all use Q8_0.
+[candidates.q4]
+tag = "qwen4:35b-a3b-q4_K_M"
+label = "Ollama Q4_K_M"
+source = "https://ollama.com/library/qwen4:35b-a3b-q4_K_M"
+default = true
+
+# Not a stock Unsloth build: its own n-gram table is IQ4_NL.
+[candidates.ud4]
+imports = ["imports/qwen4/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-Q4_K_XL"]
+tag = "qwen4:ud-q4-k-xl-ngram-q8"
+label = "Unsloth UD-Q4_K_XL + Q8_0 n-gram"
+source = "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
+default = true
+
+[candidates.ud6]
+imports = ["imports/qwen4/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-Q6_K_XL"]
+tag = "qwen4:ud-q6-k-xl"
+label = "Unsloth UD-Q6_K_XL"
+source = "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
+default = true
+
+[candidates.ud8]
+imports = ["imports/qwen4/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-Q8_K_XL"]
+tag = "qwen4:ud-q8-k-xl"
+label = "Unsloth UD-Q8_K_XL"
+source = "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
+default = true
+weights = ["sha256:30782cc438e6bf541166a1794252426276413fcb038ad1acd742ebc543011ee8", "sha256:db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e"]
+
+[suites.quick]
+description = "Nine chat cases at 32K, one repeat, no drafting: catches broken builds."
+candidates = ["q4", "ud4", "ud6", "ud8"]
+blocks = [{ cases = "chat-quick", contexts = [32768], output = 16384 }]
+
+# Unsloth recommends a draft depth of 2 for the built-in MTP head.
+[suites.draft]
+description = "The quick cases with 2 draft tokens."
+candidates = ["q4", "ud4", "ud6", "ud8"]
+blocks = [{ cases = "chat-quick", contexts = [32768], output = 16384, options = { draft_num_predict = 2 } }]
+
+[suites.long]
+description = "One retrieval case filling a 256K allocation, three repeats, no drafting."
+candidates = ["q4", "ud4", "ud6", "ud8"]
+blocks = [{ cases = "retrieval", contexts = [262144], output = 8192, repeats = 3 }]
+
+# Run it on the finalists with --models, once draft shows that drafting helps.
+[suites.long-draft]
+description = "The long retrieval case with 2 draft tokens, three repeats."
+candidates = ["q4", "ud4", "ud6", "ud8"]
+blocks = [{ cases = "retrieval", contexts = [262144], output = 8192, repeats = 3, options = { draft_num_predict = 2 } }]
+
+[suites.vision]
+description = "Six image cases at 32K, three repeats, 2 draft tokens."
+candidates = ["q4", "ud4", "ud6", "ud8"]
+blocks = [{ cases = "vision", contexts = [32768], output = 16384, repeats = 3, options = { draft_num_predict = 2 } }]
+
+# The same tasks as the hard suites of the other families. Slow: run it on two finalists with
+# --models, the likely pick and ud8 (or the best Q4 if ud8 is the pick), in one run so the report
+# compares them task by task. If the pick fails several tasks, raise count to 3; the first 15 stay the same.
+[suites.hard]
+description = "Finalists on harder work, 2 draft tokens: 15 long generated coding tasks."
+candidates = ["q4", "ud4", "ud6", "ud8"]
+blocks = [{ cases = "coding-hard", contexts = [65536], output = 40960, options = { draft_num_predict = 2 }, params = { count = 1, levels = [4, 5, 6] } }]
+
+[serve.agent]
+tag = "qwen4:ud-q8-k-xl-agent"
+candidate = "ud8"
+use = "Trial: day-to-day coding agents on Hercules (262,144-token context)"

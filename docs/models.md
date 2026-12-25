@@ -10,6 +10,7 @@ These tags stay installed side by side on the Ollama host. `lab cleanup` never r
 | `inkling-2-mini:26b-a5b-iq4_nl-agent` | General-purpose agents on Hercules (262,144-token context) | inkling-2-mini | Ollama IQ4_NL (DFlash) (`inkling-2-mini:26b-a5b-iq4_NL`) | 262,144 | [report](../models/inkling-2-mini/report.md) |
 | `muse-glimmer-1.5:30b-q4_k-agent` | Coding agents on Hercules (262,144-token context) | muse-glimmer-1.5 | Ollama Q4_K (Meta QAD) (`muse-glimmer-1.5:30b-q4_K`) | 262,144 | [report](../models/muse-glimmer-1.5/report.md) |
 | `qwen3.8-flash-next:ud-iq3-xxs-agent` | Coding agents on Hercules (262,144-token context) | qwen3.8-flash-next | Unsloth UD-IQ3_XXS (`qwen3.8-flash-next:ud-iq3-xxs`) | 262,144 | [report](../models/qwen3.8-flash-next/report.md) |
+| `qwen4:ud-q8-k-xl-agent` | Trial: day-to-day coding agents on Hercules (262,144-token context) | qwen4 | Unsloth UD-Q8_K_XL (`qwen4:ud-q8-k-xl`) | 262,144 | [report](../models/qwen4/report.md) |
 
 ## Parameters
 
@@ -17,3 +18,4 @@ These tags stay installed side by side on the Ollama host. `lab cleanup` never r
 - **`inkling-2-mini:26b-a5b-iq4_nl-agent`**: `num_ctx 262144`, `num_predict -1`, `temperature 1.0`, `top_p 1.0`, `top_k 0`, `min_p 0.0`, `repeat_penalty 1.0`, `draft_num_predict 4`. Set up with `uv run lab setup inkling-2-mini --serve agent --yes`. [Modelfile](../models/inkling-2-mini/serve/agent/Modelfile)
 - **`muse-glimmer-1.5:30b-q4_k-agent`**: `num_ctx 262144`, `num_predict 32768`, `temperature 1.0`, `top_p 0.95`, `top_k 64`, `min_p 0.0`, `repeat_penalty 1.0`, `draft_num_predict 4`. Set up with `uv run lab setup muse-glimmer-1.5 --serve agent --yes`. [Modelfile](../models/muse-glimmer-1.5/serve/agent/Modelfile)
 - **`qwen3.8-flash-next:ud-iq3-xxs-agent`**: `num_ctx 262144`, `num_predict -1`. Set up with `uv run lab setup qwen3.8-flash-next --serve agent --yes`. [Modelfile](../models/qwen3.8-flash-next/serve/agent/Modelfile)
+- **`qwen4:ud-q8-k-xl-agent`**: `num_ctx 262144`, `num_predict 40960`, `temperature 1.0`, `top_p 0.95`, `top_k 20`, `min_p 0.0`, `presence_penalty 0.0`, `repeat_penalty 1.0`, `draft_num_predict 2`. Set up with `uv run lab setup qwen4 --serve agent --yes`. [Modelfile](../models/qwen4/serve/agent/Modelfile)
