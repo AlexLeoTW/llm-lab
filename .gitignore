@@ -1,9 +1,6 @@
 /.env
 /lab.local.toml
 /ollama_data/
-/open-webui-data/
-/.open-webui-restore-*/
-/.open-webui-recovery-*/
 /benchmark-runs/
 __pycache__/
 /runs/

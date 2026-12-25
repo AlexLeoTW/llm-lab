@@ -1,4 +1,4 @@
 name = "Hercules"
 hardware = "Framework Desktop, AMD Ryzen AI Max+ 395 (Strix Halo), 128 GB"
-# GPU-addressable memory: ttm.pages_limit=28311552 pages of 4 KiB (docs/hercules.md).
+# GPU-addressable memory: ttm.pages_limit=28311552 pages of 4 KiB.
 model_memory_gib = 108
