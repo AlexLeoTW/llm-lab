@@ -1,0 +1,4 @@
+name = "Mini"
+hardware = "ASRock DeskMini X300, AMD Ryzen 5 5600G (integrated Radeon graphics), 2x 32 GB DDR4-3200"
+# model_memory_gib is not measured yet. No TTM boot options are set, so expect the kernel's
+# default GPU limit, about half of RAM. Until it is set, `lab quants` on Mini assumes RAM minus 8 GiB.

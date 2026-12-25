@@ -102,4 +102,5 @@ summary_runs = ["inkling-2-mini-full-20261221T101520Z", "inkling-2-mini-long-202
 [serve.agent]
 tag = "inkling-2-mini:26b-a5b-iq4_nl-agent"
 candidate = "iq4"
+host = "hercules"
 use = "General-purpose agents on Hercules (262,144-token context)"

@@ -32,6 +32,6 @@ def test_facts_reproduce_the_historical_table():
     assert row[("inkling-iq4-32k-with-draft", "iq4")]["decode_tps"] == 41.39
     assert row[("inkling-iq4-32k-with-draft", "iq4")]["vram_gib"] == 1.4
     # Summary uses only the runs model.toml names, so the mislabeled draft run is out.
-    assert f["summary"]["runs"] == list(LEGACY_SUMMARY)
-    assert f["summary"]["quality_totals"]["ud8"] == {"passed": 144, "planned": 144, "pass_pct": 100.0}
+    assert f["summary"]["unrecorded"]["runs"] == list(LEGACY_SUMMARY)
+    assert f["summary"]["unrecorded"]["quality_totals"]["ud8"] == {"passed": 144, "planned": 144, "pass_pct": 100.0}
     assert any("prompts not archived" in gap for gap in f["gaps"])

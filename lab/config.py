@@ -52,10 +52,10 @@ def default_compose_dir(root: Path) -> Path:
     return Path(parent) if parent and has_compose(Path(parent)) else root
 
 
-def load(root: Path = ROOT) -> Local:
+def read(root: Path) -> dict[str, str]:
     path = root / FILE
     if not path.is_file():
-        return Local(platform.node(), default_compose_dir(root))
+        return {}
     try:
         data = tomllib.loads(path.read_text(encoding="utf-8"))
     except (UnicodeDecodeError, tomllib.TOMLDecodeError) as error:
@@ -66,13 +66,22 @@ def load(root: Path = ROOT) -> Local:
     for key, value in data.items():
         if not isinstance(value, str) or not value.strip():
             raise LocalConfigError(f"{path}: {key} must be a non-empty string")
+    return data
+
+
+def host_name(root: Path = ROOT) -> str:
+    return read(root).get("host") or platform.node()
+
+
+def load(root: Path = ROOT) -> Local:
+    data = read(root)
     if "compose_dir" in data:
         compose_dir = (root / Path(data["compose_dir"]).expanduser()).resolve()
         if not has_compose(compose_dir):
-            raise LocalConfigError(f"{path}: no Compose file in compose_dir {compose_dir}")
+            raise LocalConfigError(f"{root / FILE}: no Compose file in compose_dir {compose_dir}")
     else:
         compose_dir = default_compose_dir(root)
-    return Local(data.get("host", platform.node()), compose_dir)
+    return Local(host_name(root), compose_dir)
 
 
 if __name__ == "__main__":

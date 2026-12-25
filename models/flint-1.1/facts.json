@@ -209,373 +209,383 @@
     }
   ],
   "summary": {
-    "speed_rows": [
-      [
-        "flint-screen-20261219T012405Z",
-        "throughput",
+    "Hercules": {
+      "speed_rows": [
+        [
+          "flint-screen-20261219T012405Z",
+          "throughput",
+          "q4",
+          8192
+        ],
+        [
+          "flint-screen-20261219T012405Z",
+          "throughput",
+          "q4",
+          32768
+        ],
+        [
+          "flint-screen-20261219T012405Z",
+          "throughput",
+          "q6",
+          8192
+        ],
+        [
+          "flint-screen-20261219T012405Z",
+          "throughput",
+          "q6",
+          32768
+        ],
+        [
+          "flint-screen-20261219T012405Z",
+          "throughput",
+          "q6-mixed",
+          8192
+        ],
+        [
+          "flint-screen-20261219T012405Z",
+          "throughput",
+          "q6-mixed",
+          32768
+        ],
+        [
+          "flint-screen-20261219T012405Z",
+          "throughput",
+          "q8",
+          8192
+        ],
+        [
+          "flint-screen-20261219T012405Z",
+          "throughput",
+          "q8",
+          32768
+        ],
+        [
+          "flint-screen-20261219T012405Z",
+          "throughput",
+          "nvfp4-v1",
+          8192
+        ],
+        [
+          "flint-screen-20261219T012405Z",
+          "throughput",
+          "nvfp4-v1",
+          32768
+        ],
+        [
+          "flint-screen-20261219T012405Z",
+          "throughput",
+          "q4-v1",
+          8192
+        ],
+        [
+          "flint-screen-20261219T012405Z",
+          "throughput",
+          "q4-v1",
+          32768
+        ],
+        [
+          "flint-long-20261219T012405Z",
+          "throughput",
+          "q4",
+          131072
+        ],
+        [
+          "flint-long-20261219T012405Z",
+          "throughput",
+          "q4",
+          262144
+        ],
+        [
+          "flint-long-20261219T012405Z",
+          "throughput",
+          "q6",
+          131072
+        ],
+        [
+          "flint-long-20261219T012405Z",
+          "throughput",
+          "q6",
+          262144
+        ],
+        [
+          "flint-long-20261219T012405Z",
+          "throughput",
+          "q8",
+          131072
+        ],
+        [
+          "flint-long-20261219T012405Z",
+          "throughput",
+          "q8",
+          262144
+        ]
+      ],
+      "contexts": [
+        8192,
+        32768,
+        131072,
+        262144
+      ],
+      "reference_context": 262144,
+      "by_context": {
+        "8192": {
+          "decode_tps": {
+            "best": "q4-v1",
+            "values": {
+              "q4": 74.03,
+              "q6": 55.78,
+              "q6-mixed": 56.44,
+              "q8": 54.3,
+              "nvfp4-v1": 64.33,
+              "q4-v1": 75.41
+            },
+            "delta_pct_vs_best": {
+              "q4": -1.8,
+              "q6": -26.0,
+              "q6-mixed": -25.2,
+              "q8": -28.0,
+              "nvfp4-v1": -14.7,
+              "q4-v1": 0.0
+            }
+          },
+          "prefill_tps": {
+            "best": "q4-v1",
+            "values": {
+              "q4": 1370.39,
+              "q6": 1297.05,
+              "q6-mixed": 1314.36,
+              "q8": 1359.65,
+              "nvfp4-v1": 1234.18,
+              "q4-v1": 1540.05
+            },
+            "delta_pct_vs_best": {
+              "q4": -11.0,
+              "q6": -15.8,
+              "q6-mixed": -14.7,
+              "q8": -11.7,
+              "nvfp4-v1": -19.9,
+              "q4-v1": 0.0
+            }
+          },
+          "wall_s": {
+            "best": "q4-v1",
+            "values": {
+              "q4": 10.04,
+              "q6": 12.48,
+              "q6-mixed": 12.32,
+              "q8": 12.58,
+              "nvfp4-v1": 11.42,
+              "q4-v1": 9.57
+            },
+            "delta_pct_vs_best": {
+              "q4": 4.9,
+              "q6": 30.4,
+              "q6-mixed": 28.7,
+              "q8": 31.5,
+              "nvfp4-v1": 19.3,
+              "q4-v1": 0.0
+            }
+          }
+        },
+        "32768": {
+          "decode_tps": {
+            "best": "q4-v1",
+            "values": {
+              "q4": 65.47,
+              "q6": 52.06,
+              "q6-mixed": 52.31,
+              "q8": 50.88,
+              "nvfp4-v1": 58.2,
+              "q4-v1": 66.76
+            },
+            "delta_pct_vs_best": {
+              "q4": -1.9,
+              "q6": -22.0,
+              "q6-mixed": -21.6,
+              "q8": -23.8,
+              "nvfp4-v1": -12.8,
+              "q4-v1": 0.0
+            }
+          },
+          "prefill_tps": {
+            "best": "q4-v1",
+            "values": {
+              "q4": 1249.9,
+              "q6": 1193.27,
+              "q6-mixed": 1204.23,
+              "q8": 1257.11,
+              "nvfp4-v1": 1133.75,
+              "q4-v1": 1372.62
+            },
+            "delta_pct_vs_best": {
+              "q4": -8.9,
+              "q6": -13.1,
+              "q6-mixed": -12.3,
+              "q8": -8.4,
+              "nvfp4-v1": -17.4,
+              "q4-v1": 0.0
+            }
+          },
+          "wall_s": {
+            "best": "q4-v1",
+            "values": {
+              "q4": 21.9,
+              "q6": 24.57,
+              "q6-mixed": 24.39,
+              "q8": 24.06,
+              "nvfp4-v1": 24.31,
+              "q4-v1": 20.49
+            },
+            "delta_pct_vs_best": {
+              "q4": 6.9,
+              "q6": 19.9,
+              "q6-mixed": 19.0,
+              "q8": 17.4,
+              "nvfp4-v1": 18.6,
+              "q4-v1": 0.0
+            }
+          }
+        },
+        "131072": {
+          "decode_tps": {
+            "best": "q4",
+            "values": {
+              "q4": 46.79,
+              "q6": 39.32,
+              "q8": 38.05
+            },
+            "delta_pct_vs_best": {
+              "q4": 0.0,
+              "q6": -16.0,
+              "q8": -18.7
+            }
+          },
+          "prefill_tps": {
+            "best": "q4",
+            "values": {
+              "q4": 926.53,
+              "q6": 842.44,
+              "q8": 809.63
+            },
+            "delta_pct_vs_best": {
+              "q4": 0.0,
+              "q6": -9.1,
+              "q8": -12.6
+            }
+          },
+          "wall_s": {
+            "best": "q4",
+            "values": {
+              "q4": 97.85,
+              "q6": 109.83,
+              "q8": 113.81
+            },
+            "delta_pct_vs_best": {
+              "q4": 0.0,
+              "q6": 12.2,
+              "q8": 16.3
+            }
+          }
+        },
+        "262144": {
+          "decode_tps": {
+            "best": "q4",
+            "values": {
+              "q4": 33.21,
+              "q6": 28.62,
+              "q8": 28.11
+            },
+            "delta_pct_vs_best": {
+              "q4": 0.0,
+              "q6": -13.8,
+              "q8": -15.4
+            }
+          },
+          "prefill_tps": {
+            "best": "q4",
+            "values": {
+              "q4": 588.55,
+              "q6": 548.35,
+              "q8": 560.62
+            },
+            "delta_pct_vs_best": {
+              "q4": 0.0,
+              "q6": -6.8,
+              "q8": -4.7
+            }
+          },
+          "wall_s": {
+            "best": "q4",
+            "values": {
+              "q4": 273.7,
+              "q6": 295.78,
+              "q8": 290.96
+            },
+            "delta_pct_vs_best": {
+              "q4": 0.0,
+              "q6": 8.1,
+              "q8": 6.3
+            }
+          }
+        }
+      },
+      "quality_totals": {
+        "q4": {
+          "passed": 8,
+          "planned": 8,
+          "pass_pct": 100.0
+        },
+        "q6": {
+          "passed": 8,
+          "planned": 8,
+          "pass_pct": 100.0
+        },
+        "q6-mixed": {
+          "passed": 8,
+          "planned": 8,
+          "pass_pct": 100.0
+        },
+        "q8": {
+          "passed": 7,
+          "planned": 8,
+          "pass_pct": 87.5
+        },
+        "nvfp4-v1": {
+          "passed": 7,
+          "planned": 8,
+          "pass_pct": 87.5
+        },
+        "q4-v1": {
+          "passed": 7,
+          "planned": 8,
+          "pass_pct": 87.5
+        }
+      },
+      "min_ram_available_gib": {
+        "q4": 91.31,
+        "q6": 81.37,
+        "q6-mixed": 85.13,
+        "q8": 75.77,
+        "nvfp4-v1": 98.7,
+        "q4-v1": 96.33
+      },
+      "pareto_front": [
+        "q4"
+      ],
+      "speed_source": "throughput",
+      "aliases": [
         "q4",
-        8192
-      ],
-      [
-        "flint-screen-20261219T012405Z",
-        "throughput",
-        "q4",
-        32768
-      ],
-      [
-        "flint-screen-20261219T012405Z",
-        "throughput",
         "q6",
-        8192
-      ],
-      [
-        "flint-screen-20261219T012405Z",
-        "throughput",
-        "q6",
-        32768
-      ],
-      [
-        "flint-screen-20261219T012405Z",
-        "throughput",
         "q6-mixed",
-        8192
-      ],
-      [
-        "flint-screen-20261219T012405Z",
-        "throughput",
-        "q6-mixed",
-        32768
-      ],
-      [
-        "flint-screen-20261219T012405Z",
-        "throughput",
         "q8",
-        8192
-      ],
-      [
-        "flint-screen-20261219T012405Z",
-        "throughput",
-        "q8",
-        32768
-      ],
-      [
-        "flint-screen-20261219T012405Z",
-        "throughput",
         "nvfp4-v1",
-        8192
+        "q4-v1"
       ],
-      [
+      "runs": [
         "flint-screen-20261219T012405Z",
-        "throughput",
-        "nvfp4-v1",
-        32768
-      ],
-      [
-        "flint-screen-20261219T012405Z",
-        "throughput",
-        "q4-v1",
-        8192
-      ],
-      [
-        "flint-screen-20261219T012405Z",
-        "throughput",
-        "q4-v1",
-        32768
-      ],
-      [
-        "flint-long-20261219T012405Z",
-        "throughput",
-        "q4",
-        131072
-      ],
-      [
-        "flint-long-20261219T012405Z",
-        "throughput",
-        "q4",
-        262144
-      ],
-      [
-        "flint-long-20261219T012405Z",
-        "throughput",
-        "q6",
-        131072
-      ],
-      [
-        "flint-long-20261219T012405Z",
-        "throughput",
-        "q6",
-        262144
-      ],
-      [
-        "flint-long-20261219T012405Z",
-        "throughput",
-        "q8",
-        131072
-      ],
-      [
-        "flint-long-20261219T012405Z",
-        "throughput",
-        "q8",
-        262144
+        "flint-long-20261219T012405Z"
       ]
-    ],
-    "contexts": [
-      8192,
-      32768,
-      131072,
-      262144
-    ],
-    "reference_context": 262144,
-    "by_context": {
-      "8192": {
-        "decode_tps": {
-          "best": "q4-v1",
-          "values": {
-            "q4": 74.03,
-            "q6": 55.78,
-            "q6-mixed": 56.44,
-            "q8": 54.3,
-            "nvfp4-v1": 64.33,
-            "q4-v1": 75.41
-          },
-          "delta_pct_vs_best": {
-            "q4": -1.8,
-            "q6": -26.0,
-            "q6-mixed": -25.2,
-            "q8": -28.0,
-            "nvfp4-v1": -14.7,
-            "q4-v1": 0.0
-          }
-        },
-        "prefill_tps": {
-          "best": "q4-v1",
-          "values": {
-            "q4": 1370.39,
-            "q6": 1297.05,
-            "q6-mixed": 1314.36,
-            "q8": 1359.65,
-            "nvfp4-v1": 1234.18,
-            "q4-v1": 1540.05
-          },
-          "delta_pct_vs_best": {
-            "q4": -11.0,
-            "q6": -15.8,
-            "q6-mixed": -14.7,
-            "q8": -11.7,
-            "nvfp4-v1": -19.9,
-            "q4-v1": 0.0
-          }
-        },
-        "wall_s": {
-          "best": "q4-v1",
-          "values": {
-            "q4": 10.04,
-            "q6": 12.48,
-            "q6-mixed": 12.32,
-            "q8": 12.58,
-            "nvfp4-v1": 11.42,
-            "q4-v1": 9.57
-          },
-          "delta_pct_vs_best": {
-            "q4": 4.9,
-            "q6": 30.4,
-            "q6-mixed": 28.7,
-            "q8": 31.5,
-            "nvfp4-v1": 19.3,
-            "q4-v1": 0.0
-          }
-        }
-      },
-      "32768": {
-        "decode_tps": {
-          "best": "q4-v1",
-          "values": {
-            "q4": 65.47,
-            "q6": 52.06,
-            "q6-mixed": 52.31,
-            "q8": 50.88,
-            "nvfp4-v1": 58.2,
-            "q4-v1": 66.76
-          },
-          "delta_pct_vs_best": {
-            "q4": -1.9,
-            "q6": -22.0,
-            "q6-mixed": -21.6,
-            "q8": -23.8,
-            "nvfp4-v1": -12.8,
-            "q4-v1": 0.0
-          }
-        },
-        "prefill_tps": {
-          "best": "q4-v1",
-          "values": {
-            "q4": 1249.9,
-            "q6": 1193.27,
-            "q6-mixed": 1204.23,
-            "q8": 1257.11,
-            "nvfp4-v1": 1133.75,
-            "q4-v1": 1372.62
-          },
-          "delta_pct_vs_best": {
-            "q4": -8.9,
-            "q6": -13.1,
-            "q6-mixed": -12.3,
-            "q8": -8.4,
-            "nvfp4-v1": -17.4,
-            "q4-v1": 0.0
-          }
-        },
-        "wall_s": {
-          "best": "q4-v1",
-          "values": {
-            "q4": 21.9,
-            "q6": 24.57,
-            "q6-mixed": 24.39,
-            "q8": 24.06,
-            "nvfp4-v1": 24.31,
-            "q4-v1": 20.49
-          },
-          "delta_pct_vs_best": {
-            "q4": 6.9,
-            "q6": 19.9,
-            "q6-mixed": 19.0,
-            "q8": 17.4,
-            "nvfp4-v1": 18.6,
-            "q4-v1": 0.0
-          }
-        }
-      },
-      "131072": {
-        "decode_tps": {
-          "best": "q4",
-          "values": {
-            "q4": 46.79,
-            "q6": 39.32,
-            "q8": 38.05
-          },
-          "delta_pct_vs_best": {
-            "q4": 0.0,
-            "q6": -16.0,
-            "q8": -18.7
-          }
-        },
-        "prefill_tps": {
-          "best": "q4",
-          "values": {
-            "q4": 926.53,
-            "q6": 842.44,
-            "q8": 809.63
-          },
-          "delta_pct_vs_best": {
-            "q4": 0.0,
-            "q6": -9.1,
-            "q8": -12.6
-          }
-        },
-        "wall_s": {
-          "best": "q4",
-          "values": {
-            "q4": 97.85,
-            "q6": 109.83,
-            "q8": 113.81
-          },
-          "delta_pct_vs_best": {
-            "q4": 0.0,
-            "q6": 12.2,
-            "q8": 16.3
-          }
-        }
-      },
-      "262144": {
-        "decode_tps": {
-          "best": "q4",
-          "values": {
-            "q4": 33.21,
-            "q6": 28.62,
-            "q8": 28.11
-          },
-          "delta_pct_vs_best": {
-            "q4": 0.0,
-            "q6": -13.8,
-            "q8": -15.4
-          }
-        },
-        "prefill_tps": {
-          "best": "q4",
-          "values": {
-            "q4": 588.55,
-            "q6": 548.35,
-            "q8": 560.62
-          },
-          "delta_pct_vs_best": {
-            "q4": 0.0,
-            "q6": -6.8,
-            "q8": -4.7
-          }
-        },
-        "wall_s": {
-          "best": "q4",
-          "values": {
-            "q4": 273.7,
-            "q6": 295.78,
-            "q8": 290.96
-          },
-          "delta_pct_vs_best": {
-            "q4": 0.0,
-            "q6": 8.1,
-            "q8": 6.3
-          }
-        }
-      }
-    },
-    "quality_totals": {
-      "q4": {
-        "passed": 8,
-        "planned": 8,
-        "pass_pct": 100.0
-      },
-      "q6": {
-        "passed": 8,
-        "planned": 8,
-        "pass_pct": 100.0
-      },
-      "q6-mixed": {
-        "passed": 8,
-        "planned": 8,
-        "pass_pct": 100.0
-      },
-      "q8": {
-        "passed": 7,
-        "planned": 8,
-        "pass_pct": 87.5
-      },
-      "nvfp4-v1": {
-        "passed": 7,
-        "planned": 8,
-        "pass_pct": 87.5
-      },
-      "q4-v1": {
-        "passed": 7,
-        "planned": 8,
-        "pass_pct": 87.5
-      }
-    },
-    "min_ram_available_gib": {
-      "q4": 91.31,
-      "q6": 81.37,
-      "q6-mixed": 85.13,
-      "q8": 75.77,
-      "nvfp4-v1": 98.7,
-      "q4-v1": 96.33
-    },
-    "pareto_front": [
-      "q4"
-    ],
-    "speed_source": "throughput",
-    "runs": [
-      "flint-screen-20261219T012405Z",
-      "flint-long-20261219T012405Z"
-    ]
+    }
   },
   "speed": [
     {

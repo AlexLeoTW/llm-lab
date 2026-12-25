@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 
+from . import hosts
 from .model import Family
 
 FROM = re.compile(r"^FROM\s+(\S+)", re.MULTILINE)
@@ -18,7 +19,10 @@ def problems(family: Family) -> list[str]:
         for item in c.imports:
             if not item.startswith("imports/") or ".." in Path(item).parts:
                 found.append(f"candidate {c.alias}: import {item!r} must be a path under imports/")
+    known = hosts.load()
     for s in family.serve.values():
+        if s.host not in known:
+            found.append(f"serve {s.name}: unknown host {s.host!r}; add hosts/{s.host}.toml or use one of: {', '.join(known)}")
         found += _script(s.setup_script, s.tag, f"serve {s.name}")
         base = family.candidates[s.candidate].tag
         modelfile = s.path / "Modelfile"

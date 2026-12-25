@@ -49,7 +49,7 @@ def test_report_regenerates_numbers_from_archives(family):
     facts = json.loads((family.path / "facts.json").read_text())
     q8_long = next(r for r in facts["speed"] if r["alias"] == "q8" and r["context"] == 262144)
     assert q8_long["wall_s"] == 290.96 and q8_long["decode_tps"] == 28.11
-    assert facts["summary"]["quality_totals"]["q8"] == {"passed": 7, "planned": 8, "pass_pct": 87.5}
+    assert facts["summary"]["Hercules"]["quality_totals"]["q8"] == {"passed": 7, "planned": 8, "pass_pct": 87.5}
     assert (family.path / "charts" / "tradeoff.svg").exists()
     assert "| Unsloth Q8 |" in (family.path / "report.md").read_text()
 

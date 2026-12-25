@@ -20,9 +20,17 @@ The lab looks for the Compose project that runs Ollama, and its `ollama_data/`, 
 | 8. Pick | `lab select model-x q8 --as agent --param temperature=1.0 --use "Coding agents" --yes` | Agent or person: the pick and its parameters; the CLI pins its weights |
 | 9. Clean up | `lab cleanup model-x --yes` | CLI removes what no served tag needs |
 
+Each pick belongs to one host. `lab select` assigns it to this machine, or to the host in `--host`; from another machine, add `--no-install` and run `lab setup FAMILY --serve NAME --yes` on that host.
+
 On the laptop, `git pull` brings back the published runs, reports, and registry.
 
 After a pick changes, update [omp/models.yml](../omp/models.yml), the Oh My Pi config for the served tags, by hand. `uv run pytest tests/test_omp.py` fails when its tags, context, output cap, or default thinking level do not match the served tags.
+
+## Hosts
+
+[hosts/](../hosts) declares each machine that serves models: `name` as recorded in its runs, one line of `hardware`, and optionally `model_memory_gib`, the default budget of `lab quants`. A machine is matched by its hostname, or by `host` in `lab.local.toml`. Preflight warns when it matches none, because reports group runs by that name.
+
+Speed and memory depend on the machine. When a family has summary runs from several hosts, its report shows a separate At a glance table and set of charts for each, and never ranks candidates across hosts.
 
 ## Model folders
 
@@ -105,7 +113,7 @@ Each run with two or more candidates and at least five shared tasks gets a paire
 
 ## Cleanup
 
-`lab cleanup FAMILY` keeps every served tag of every family and each served tag's base candidate. It removes the family's other installed candidates, their declared import folders, and raw runs whose push is verified. A family with no served tag keeps its models unless you pass `--keep`.
+`lab cleanup FAMILY` keeps every tag that any family serves on this host and each served tag's base candidate. It removes the family's other installed candidates, their declared import folders, and raw runs whose push is verified. A family with no tag served on this host keeps its models unless you pass `--keep`.
 
 ## Future work
 

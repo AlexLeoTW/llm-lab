@@ -901,201 +901,210 @@
     }
   ],
   "summary": {
-    "speed_rows": [
-      [
-        "inkling-2-mini-full-20261221T101520Z",
-        "scored",
+    "Hercules": {
+      "speed_rows": [
+        [
+          "inkling-2-mini-full-20261221T101520Z",
+          "scored",
+          "iq4",
+          32768
+        ],
+        [
+          "inkling-2-mini-full-20261221T101520Z",
+          "scored",
+          "ud4",
+          32768
+        ],
+        [
+          "inkling-2-mini-full-20261221T101520Z",
+          "scored",
+          "ud8",
+          32768
+        ],
+        [
+          "inkling-2-mini-harness-pair-20261221T111132Z",
+          "scored",
+          "base8",
+          32768
+        ],
+        [
+          "inkling-2-mini-harness-pair-20261221T111132Z",
+          "scored",
+          "pi8",
+          32768
+        ],
+        [
+          "inkling-2-mini-long-20261221T122922Z",
+          "scored",
+          "iq4",
+          262144
+        ],
+        [
+          "inkling-2-mini-long-20261221T122922Z",
+          "scored",
+          "ud4",
+          262144
+        ],
+        [
+          "inkling-2-mini-long-20261221T122922Z",
+          "scored",
+          "ud8",
+          262144
+        ]
+      ],
+      "contexts": [
+        32768,
+        262144
+      ],
+      "reference_context": 262144,
+      "by_context": {
+        "32768": {
+          "decode_tps": {
+            "best": "iq4",
+            "values": {
+              "iq4": 31.86,
+              "ud4": 30.83,
+              "ud8": 19.38,
+              "base8": 27.5,
+              "pi8": 27.74
+            },
+            "delta_pct_vs_best": {
+              "iq4": 0.0,
+              "ud4": -3.2,
+              "ud8": -39.2,
+              "base8": -13.7,
+              "pi8": -12.9
+            }
+          },
+          "prefill_tps": {
+            "best": "iq4",
+            "values": {
+              "iq4": 171.24,
+              "ud4": 158.49,
+              "ud8": 104.43,
+              "base8": 165.28,
+              "pi8": 165.84
+            },
+            "delta_pct_vs_best": {
+              "iq4": 0.0,
+              "ud4": -7.4,
+              "ud8": -39.0,
+              "base8": -3.5,
+              "pi8": -3.2
+            }
+          },
+          "wall_s": {
+            "best": "iq4",
+            "values": {
+              "iq4": 9.79,
+              "ud4": 10.65,
+              "ud8": 13.92,
+              "base8": 13.13,
+              "pi8": 11.86
+            },
+            "delta_pct_vs_best": {
+              "iq4": 0.0,
+              "ud4": 8.8,
+              "ud8": 42.2,
+              "base8": 34.1,
+              "pi8": 21.1
+            }
+          }
+        },
+        "262144": {
+          "decode_tps": {
+            "best": "iq4",
+            "values": {
+              "iq4": 15.19,
+              "ud4": 14.3,
+              "ud8": 11.41
+            },
+            "delta_pct_vs_best": {
+              "iq4": 0.0,
+              "ud4": -5.9,
+              "ud8": -24.9
+            }
+          },
+          "prefill_tps": {
+            "best": "iq4",
+            "values": {
+              "iq4": 359.39,
+              "ud4": 341.7,
+              "ud8": 291.39
+            },
+            "delta_pct_vs_best": {
+              "iq4": 0.0,
+              "ud4": -4.9,
+              "ud8": -18.9
+            }
+          },
+          "wall_s": {
+            "best": "iq4",
+            "values": {
+              "iq4": 673.6,
+              "ud4": 1252.51,
+              "ud8": 1507.35
+            },
+            "delta_pct_vs_best": {
+              "iq4": 0.0,
+              "ud4": 85.9,
+              "ud8": 123.8
+            }
+          }
+        }
+      },
+      "quality_totals": {
+        "iq4": {
+          "passed": 41,
+          "planned": 43,
+          "pass_pct": 95.3
+        },
+        "ud4": {
+          "passed": 42,
+          "planned": 43,
+          "pass_pct": 97.7
+        },
+        "ud8": {
+          "passed": 40,
+          "planned": 43,
+          "pass_pct": 93.0
+        },
+        "base8": {
+          "passed": 9,
+          "planned": 9,
+          "pass_pct": 100.0
+        },
+        "pi8": {
+          "passed": 9,
+          "planned": 9,
+          "pass_pct": 100.0
+        }
+      },
+      "min_ram_available_gib": {
+        "iq4": 95.03,
+        "ud4": 95.06,
+        "ud8": 90.77,
+        "base8": 92.08,
+        "pi8": 92.54
+      },
+      "pareto_front": [
         "iq4",
-        32768
+        "ud4"
       ],
-      [
-        "inkling-2-mini-full-20261221T101520Z",
-        "scored",
+      "speed_source": "scored",
+      "aliases": [
+        "iq4",
         "ud4",
-        32768
-      ],
-      [
-        "inkling-2-mini-full-20261221T101520Z",
-        "scored",
         "ud8",
-        32768
-      ],
-      [
-        "inkling-2-mini-harness-pair-20261221T111132Z",
-        "scored",
         "base8",
-        32768
+        "pi8"
       ],
-      [
+      "runs": [
+        "inkling-2-mini-full-20261221T101520Z",
         "inkling-2-mini-harness-pair-20261221T111132Z",
-        "scored",
-        "pi8",
-        32768
-      ],
-      [
-        "inkling-2-mini-long-20261221T122922Z",
-        "scored",
-        "iq4",
-        262144
-      ],
-      [
-        "inkling-2-mini-long-20261221T122922Z",
-        "scored",
-        "ud4",
-        262144
-      ],
-      [
-        "inkling-2-mini-long-20261221T122922Z",
-        "scored",
-        "ud8",
-        262144
+        "inkling-2-mini-long-20261221T122922Z"
       ]
-    ],
-    "contexts": [
-      32768,
-      262144
-    ],
-    "reference_context": 262144,
-    "by_context": {
-      "32768": {
-        "decode_tps": {
-          "best": "iq4",
-          "values": {
-            "iq4": 31.86,
-            "ud4": 30.83,
-            "ud8": 19.38,
-            "base8": 27.5,
-            "pi8": 27.74
-          },
-          "delta_pct_vs_best": {
-            "iq4": 0.0,
-            "ud4": -3.2,
-            "ud8": -39.2,
-            "base8": -13.7,
-            "pi8": -12.9
-          }
-        },
-        "prefill_tps": {
-          "best": "iq4",
-          "values": {
-            "iq4": 171.24,
-            "ud4": 158.49,
-            "ud8": 104.43,
-            "base8": 165.28,
-            "pi8": 165.84
-          },
-          "delta_pct_vs_best": {
-            "iq4": 0.0,
-            "ud4": -7.4,
-            "ud8": -39.0,
-            "base8": -3.5,
-            "pi8": -3.2
-          }
-        },
-        "wall_s": {
-          "best": "iq4",
-          "values": {
-            "iq4": 9.79,
-            "ud4": 10.65,
-            "ud8": 13.92,
-            "base8": 13.13,
-            "pi8": 11.86
-          },
-          "delta_pct_vs_best": {
-            "iq4": 0.0,
-            "ud4": 8.8,
-            "ud8": 42.2,
-            "base8": 34.1,
-            "pi8": 21.1
-          }
-        }
-      },
-      "262144": {
-        "decode_tps": {
-          "best": "iq4",
-          "values": {
-            "iq4": 15.19,
-            "ud4": 14.3,
-            "ud8": 11.41
-          },
-          "delta_pct_vs_best": {
-            "iq4": 0.0,
-            "ud4": -5.9,
-            "ud8": -24.9
-          }
-        },
-        "prefill_tps": {
-          "best": "iq4",
-          "values": {
-            "iq4": 359.39,
-            "ud4": 341.7,
-            "ud8": 291.39
-          },
-          "delta_pct_vs_best": {
-            "iq4": 0.0,
-            "ud4": -4.9,
-            "ud8": -18.9
-          }
-        },
-        "wall_s": {
-          "best": "iq4",
-          "values": {
-            "iq4": 673.6,
-            "ud4": 1252.51,
-            "ud8": 1507.35
-          },
-          "delta_pct_vs_best": {
-            "iq4": 0.0,
-            "ud4": 85.9,
-            "ud8": 123.8
-          }
-        }
-      }
-    },
-    "quality_totals": {
-      "iq4": {
-        "passed": 41,
-        "planned": 43,
-        "pass_pct": 95.3
-      },
-      "ud4": {
-        "passed": 42,
-        "planned": 43,
-        "pass_pct": 97.7
-      },
-      "ud8": {
-        "passed": 40,
-        "planned": 43,
-        "pass_pct": 93.0
-      },
-      "base8": {
-        "passed": 9,
-        "planned": 9,
-        "pass_pct": 100.0
-      },
-      "pi8": {
-        "passed": 9,
-        "planned": 9,
-        "pass_pct": 100.0
-      }
-    },
-    "min_ram_available_gib": {
-      "iq4": 95.03,
-      "ud4": 95.06,
-      "ud8": 90.77,
-      "base8": 92.08,
-      "pi8": 92.54
-    },
-    "pareto_front": [
-      "iq4",
-      "ud4"
-    ],
-    "speed_source": "scored",
-    "runs": [
-      "inkling-2-mini-full-20261221T101520Z",
-      "inkling-2-mini-harness-pair-20261221T111132Z",
-      "inkling-2-mini-long-20261221T122922Z"
-    ]
+    }
   },
   "speed": [
     {

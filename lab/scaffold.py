@@ -168,8 +168,9 @@ def serve_files(family: Family, candidate: str, name: str, tag: str,
     return {"Modelfile": "\n".join(lines) + "\n", "setup.sh": setup}
 
 
-def serve_toml(name: str, tag: str, candidate: str, use: str) -> str:
-    return f"\n[serve.{name}]\ntag = {toml_str(tag)}\ncandidate = {toml_str(candidate)}\nuse = {toml_str(use)}\n"
+def serve_toml(name: str, tag: str, candidate: str, host: str, use: str) -> str:
+    return (f"\n[serve.{name}]\ntag = {toml_str(tag)}\ncandidate = {toml_str(candidate)}\n"
+            f"host = {toml_str(host)}\nuse = {toml_str(use)}\n")
 
 
 def write_files(root: Path, files: dict[str, str]) -> list[Path]:

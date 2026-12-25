@@ -21,8 +21,9 @@ PINNED = pinned_weights()
 
 @pytest.fixture(autouse=True)
 def no_local_config(monkeypatch):
-    """Tests must not depend on this machine's lab.local.toml."""
+    """Tests must not depend on this machine's lab.local.toml or hostname."""
     monkeypatch.setattr(config, "FILE", "lab.local.test.toml")
+    monkeypatch.setattr(config.platform, "node", lambda: "Hercules")
 
 
 class FakeOllama:

@@ -62,13 +62,21 @@ def block_header(f: dict, family: Family) -> list[str]:
 
 
 def block_glance(f: dict) -> list[str]:
-    s = f["summary"]
+    if len(f["summary"]) == 1:
+        return glance(f, *f["summary"].values())
+    lines = ["Speed and memory are not comparable across hosts, so each host has its own table.", ""]
+    for host, summary in f["summary"].items():
+        lines += [f"### {host}", "", *glance(f, summary), ""]
+    return lines
+
+
+def glance(f: dict, s: dict) -> list[str]:
     ref = s["reference_context"]
     at_ref = s["by_context"].get(ref, {}) if ref else {}
     decode = (at_ref.get("decode_tps") or {})
     wall = (at_ref.get("wall_s") or {})
     rows = []
-    for alias in f["candidate_order"]:
+    for alias in s["aliases"]:
         c = f["candidates"][alias]
         q = s["quality_totals"].get(alias)
         d = decode.get("values", {}).get(alias)
@@ -96,18 +104,22 @@ def block_glance(f: dict) -> list[str]:
 
 
 def block_charts(names: list[str]) -> list[str]:
-    alt = {"decode.svg": "Decode speed by context size", "prefill.svg": "Prompt processing by context size",
-           "tradeoff.svg": "Speed against correctness", "quality.svg": "Graded checks by outcome",
-           "memory.svg": "Host memory headroom"}
-    order = ["tradeoff.svg", "decode.svg", "prefill.svg", "quality.svg", "memory.svg"]
-    return [f"![{alt[n]}](charts/{n})\n" for n in order if n in names] or ["No charts: no archived measurements yet."]
+    alt = {"tradeoff": "Speed against correctness", "decode": "Decode speed by context size",
+           "prefill": "Prompt processing by context size", "quality": "Graded checks by outcome",
+           "memory": "Host memory headroom"}
+    parts = [n.removesuffix(".svg").partition("-")[::2] for n in names]  # (chart, host slug or "")
+    return [f"![{alt[chart]}{f' on {host}' if host else ''}](charts/{chart}{f'-{host}' if host else ''}.svg)\n"
+            for host in dict.fromkeys(h for _, h in parts) for chart in alt if (chart, host) in parts] \
+        or ["No charts: no archived measurements yet."]
 
 
 def block_results(f: dict) -> list[str]:
     labels = {a: c["label"] for a, c in f["candidates"].items()}
     lines = []
+    several_hosts = len({run["ollama_hostname"] for run in f["runs"]} - {None}) > 1
     for run in f["runs"]:
-        lines += [f"### `{run['run_id']}`", "", f"Suite `{run['suite']}`, status **{run['status']}**, "
+        where = f"on **{run['ollama_hostname'] or 'an unrecorded host'}**, " if several_hosts else ""
+        lines += [f"### `{run['run_id']}`", "", f"Suite `{run['suite']}`, {where}status **{run['status']}**, "
                   f"{run['recorded']}/{run['planned']} trial results recorded.", ""]
         speed = [r for r in f["speed"] if r["run_id"] == run["run_id"]]
         for kind, title in (("throughput", "Throughput"), ("scored", "Speed on graded trials")):
@@ -344,8 +356,9 @@ def allowed_numbers(f: dict, generated: str, family: Family) -> set[str]:
                 walk(item)
 
     walk(f)
-    for q in f["summary"]["quality_totals"].values():
-        allowed.add(f"{q['passed']}/{q['planned']}")
+    for summary in f["summary"].values():
+        for q in summary["quality_totals"].values():
+            allowed.add(f"{q['passed']}/{q['planned']}")
     return allowed
 
 

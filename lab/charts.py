@@ -9,6 +9,7 @@ a text label in the legend.
 from __future__ import annotations
 
 from html import escape
+import re
 
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 SURFACE, INK, INK_2 = "#ffffff", "#191919", "#666666"
@@ -243,10 +244,21 @@ def bar_chart(title: str, subtitle: str, values: dict[str, float], labels: dict[
 
 
 def build(facts: dict) -> dict[str, str]:
-    """Return {filename: svg} for whatever the facts support."""
+    """Return {filename: svg} for whatever the facts support: one set per host that ran summary runs."""
+    summaries = facts["summary"]
+    if len(summaries) == 1:
+        return build_host(facts, *summaries.values())
+    return {name.replace(".svg", f"-{slug(host)}.svg"): svg for host, summary in summaries.items()
+            for name, svg in build_host(facts, summary, f" on {host}").items()}
+
+
+def slug(host: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", host.casefold()).strip("-")
+
+
+def build_host(facts: dict, summary: dict, on: str = "") -> dict[str, str]:
     order = facts["candidate_order"]
     labels = {a: c["label"] for a, c in facts["candidates"].items()}
-    summary = facts["summary"]
     charts = {}
     source = summary["speed_source"]
     used = {tuple(key) for key in summary["speed_rows"]}
@@ -266,7 +278,7 @@ def build(facts: dict) -> dict[str, str]:
                 if tokens:
                     notes[context] = f"{round(tokens[len(tokens) // 2]):,} input tok"
         if series:
-            charts[name] = line_chart(title, f"Median of {basis} per allocation. Higher is better.", unit,
+            charts[name] = line_chart(title + on, f"Median of {basis} per allocation. Higher is better.", unit,
                                       contexts, series, labels, order, notes)
     totals = {}
     for q in facts["quality"]:
@@ -277,7 +289,7 @@ def build(facts: dict) -> dict[str, str]:
         for outcome in STATUS:
             entry[outcome] = entry.get(outcome, 0) + q.get(outcome, 0)
     if totals:
-        charts["quality.svg"] = quality_chart("Graded checks by outcome", "All graded trials in the runs the summary uses.",
+        charts["quality.svg"] = quality_chart("Graded checks by outcome" + on, "All graded trials in the runs the summary uses.",
                                               totals, labels, order)
     reference = summary["reference_context"]
     decode = ((summary["by_context"].get(reference) or {}).get("decode_tps") or {}).get("values", {})
@@ -285,10 +297,10 @@ def build(facts: dict) -> dict[str, str]:
               for a in order if a in decode and a in summary["quality_totals"]}
     if len(points) >= 2:
         charts["tradeoff.svg"] = tradeoff_chart(
-            "Speed against correctness",
+            "Speed against correctness" + on,
             f"Decode speed at {ctx_label(reference)}; checks passed across all runs. Up and right is better.",
             points, summary["pareto_front"], labels)
     if summary["min_ram_available_gib"]:
-        charts["memory.svg"] = bar_chart("Host memory headroom", "Lowest available RAM sampled while each model ran. Longer bars leave more room.",
+        charts["memory.svg"] = bar_chart("Host memory headroom" + on, "Lowest available RAM sampled while each model ran. Longer bars leave more room.",
                                          summary["min_ram_available_gib"], labels, order, "GiB")
     return charts

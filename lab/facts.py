@@ -17,6 +17,9 @@ from .runs import Run, trial_context
 GIB = 1024**3
 
 
+UNRECORDED = "unrecorded"  # summary key for runs that did not record their host
+
+
 def rnd(value, digits=2):
     return None if value is None else round(value, digits)
 
@@ -183,9 +186,21 @@ def compute(family: Family, runs: list[Run]) -> dict:
     if unknown:
         gaps.append(f"model.toml [report] summary_runs names missing runs: {', '.join(unknown)}")
     chosen = [r.run_id for r in runs if r.run_id in family.summary_runs] if family.summary_runs else [r.run_id for r in runs]
-    pick = lambda rows: [r for r in rows if r["run_id"] in chosen]  # noqa: E731
-    summary = summarize(measured, labels, latest(pick(speed), chosen), pick(quality), pick(memory))
-    summary["runs"] = chosen
+    # Speed and memory depend on the machine, so each host gets its own summary.
+    by_host: dict[str, list[str]] = {}
+    for run in runs:
+        if run.run_id in chosen:
+            by_host.setdefault(run.ollama_hostname or UNRECORDED, []).append(run.run_id)
+    summary = {}
+    for name, ids in (by_host or {UNRECORDED: []}).items():
+        pick = lambda rows: [r for r in rows if r["run_id"] in ids]  # noqa: B023,E731
+        aliases = measured if len(by_host) < 2 else [a for a in measured if any(r["alias"] == a for r in pick(speed))]
+        summary[name] = summarize(aliases, labels, latest(pick(speed), ids), pick(quality), pick(memory))
+        summary[name] |= {"aliases": aliases, "runs": ids}
+    ran_on = {run.ollama_hostname.casefold() for run in runs if run.ollama_hostname}
+    for serve in family.serve.values():
+        if runs and serve.host not in ran_on:
+            gaps.append(f"serve {serve.name}: no archived run was recorded on its host, {serve.host}")
     comparisons = [row for run in runs for row in compare.compare_run(run, order)]
     return {
         "family": family.name, "grader_version": grading.VERSION,
@@ -197,7 +212,7 @@ def compute(family: Family, runs: list[Run]) -> dict:
 
 
 def latest(rows: list[dict], order: list[str]) -> list[dict]:
-    """One row per (kind, alias, context): the latest run wins where runs overlap."""
+    """One row per (kind, alias, context): the latest run wins where one host's runs overlap."""
     keep = {}
     for row in sorted(rows, key=lambda r: order.index(r["run_id"])):
         keep[(row["kind"], row["alias"], row["context"])] = row
@@ -205,7 +220,7 @@ def latest(rows: list[dict], order: list[str]) -> list[dict]:
 
 
 def summarize(aliases, labels, speed, quality, memory) -> dict:
-    """Cross-run rollups and rankings: the numbers a verdict usually rests on."""
+    """Rollups and rankings across one host's runs: the numbers a verdict usually rests on."""
     throughput = [r for r in speed if r["kind"] == "throughput" and r["decode_tps"] is not None]
     source = throughput or [r for r in speed if r["decode_tps"] is not None]
     contexts = sorted({r["context"] for r in source})

@@ -424,196 +424,204 @@
     }
   ],
   "summary": {
-    "speed_rows": [
-      [
-        "muse-glimmer-1.5-full-20261222T202538Z",
-        "scored",
+    "Hercules": {
+      "speed_rows": [
+        [
+          "muse-glimmer-1.5-full-20261222T202538Z",
+          "scored",
+          "q4",
+          32768
+        ],
+        [
+          "muse-glimmer-1.5-full-20261222T202538Z",
+          "scored",
+          "iq4",
+          32768
+        ],
+        [
+          "muse-glimmer-1.5-full-20261222T202538Z",
+          "scored",
+          "q5",
+          32768
+        ],
+        [
+          "muse-glimmer-1.5-full-20261222T202538Z",
+          "scored",
+          "q6",
+          32768
+        ],
+        [
+          "muse-glimmer-1.5-long-20261222T213554Z",
+          "scored",
+          "q4",
+          262144
+        ],
+        [
+          "muse-glimmer-1.5-long-20261222T213554Z",
+          "scored",
+          "iq4",
+          262144
+        ],
+        [
+          "muse-glimmer-1.5-long-20261222T213554Z",
+          "scored",
+          "q5",
+          262144
+        ],
+        [
+          "muse-glimmer-1.5-long-20261222T213554Z",
+          "scored",
+          "q6",
+          262144
+        ]
+      ],
+      "contexts": [
+        32768,
+        262144
+      ],
+      "reference_context": 262144,
+      "by_context": {
+        "32768": {
+          "decode_tps": {
+            "best": "q4",
+            "values": {
+              "q4": 33.77,
+              "iq4": 33.42,
+              "q5": 28.92,
+              "q6": 21.95
+            },
+            "delta_pct_vs_best": {
+              "q4": 0.0,
+              "iq4": -1.0,
+              "q5": -14.4,
+              "q6": -35.0
+            }
+          },
+          "prefill_tps": {
+            "best": "q4",
+            "values": {
+              "q4": 249.16,
+              "iq4": 241.51,
+              "q5": 230.07,
+              "q6": 210.4
+            },
+            "delta_pct_vs_best": {
+              "q4": 0.0,
+              "iq4": -3.1,
+              "q5": -7.7,
+              "q6": -15.6
+            }
+          },
+          "wall_s": {
+            "best": "q4",
+            "values": {
+              "q4": 11.05,
+              "iq4": 12.63,
+              "q5": 13.09,
+              "q6": 18.94
+            },
+            "delta_pct_vs_best": {
+              "q4": 0.0,
+              "iq4": 14.3,
+              "q5": 18.5,
+              "q6": 71.4
+            }
+          }
+        },
+        "262144": {
+          "decode_tps": {
+            "best": "q4",
+            "values": {
+              "q4": 11.81,
+              "iq4": 11.65,
+              "q5": 10.03,
+              "q6": 7.4
+            },
+            "delta_pct_vs_best": {
+              "q4": 0.0,
+              "iq4": -1.4,
+              "q5": -15.1,
+              "q6": -37.3
+            }
+          },
+          "prefill_tps": {
+            "best": "iq4",
+            "values": {
+              "q4": 8.3,
+              "iq4": 20.44,
+              "q5": 19.01,
+              "q6": 14.58
+            },
+            "delta_pct_vs_best": {
+              "q4": -59.4,
+              "iq4": 0.0,
+              "q5": -7.0,
+              "q6": -28.7
+            }
+          },
+          "wall_s": {
+            "best": "q6",
+            "values": {
+              "q4": 701.68,
+              "iq4": 707.79,
+              "q5": 819.73,
+              "q6": 289.4
+            },
+            "delta_pct_vs_best": {
+              "q4": 142.5,
+              "iq4": 144.6,
+              "q5": 183.3,
+              "q6": 0.0
+            }
+          }
+        }
+      },
+      "quality_totals": {
+        "q4": {
+          "passed": 62,
+          "planned": 66,
+          "pass_pct": 93.9
+        },
+        "iq4": {
+          "passed": 61,
+          "planned": 66,
+          "pass_pct": 92.4
+        },
+        "q5": {
+          "passed": 62,
+          "planned": 66,
+          "pass_pct": 93.9
+        },
+        "q6": {
+          "passed": 62,
+          "planned": 66,
+          "pass_pct": 93.9
+        }
+      },
+      "min_ram_available_gib": {
+        "q4": 98.34,
+        "iq4": 100.91,
+        "q5": 98.04,
+        "q6": 91.83
+      },
+      "pareto_front": [
+        "q4"
+      ],
+      "speed_source": "scored",
+      "aliases": [
         "q4",
-        32768
-      ],
-      [
-        "muse-glimmer-1.5-full-20261222T202538Z",
-        "scored",
         "iq4",
-        32768
-      ],
-      [
-        "muse-glimmer-1.5-full-20261222T202538Z",
-        "scored",
         "q5",
-        32768
+        "q6"
       ],
-      [
+      "runs": [
+        "muse-glimmer-1.5-quick-20261222T165342Z",
+        "muse-glimmer-1.5-draft-20261222T182337Z",
+        "muse-glimmer-1.5-long-draft-20261222T183713Z",
         "muse-glimmer-1.5-full-20261222T202538Z",
-        "scored",
-        "q6",
-        32768
-      ],
-      [
-        "muse-glimmer-1.5-long-20261222T213554Z",
-        "scored",
-        "q4",
-        262144
-      ],
-      [
-        "muse-glimmer-1.5-long-20261222T213554Z",
-        "scored",
-        "iq4",
-        262144
-      ],
-      [
-        "muse-glimmer-1.5-long-20261222T213554Z",
-        "scored",
-        "q5",
-        262144
-      ],
-      [
-        "muse-glimmer-1.5-long-20261222T213554Z",
-        "scored",
-        "q6",
-        262144
+        "muse-glimmer-1.5-long-20261222T213554Z"
       ]
-    ],
-    "contexts": [
-      32768,
-      262144
-    ],
-    "reference_context": 262144,
-    "by_context": {
-      "32768": {
-        "decode_tps": {
-          "best": "q4",
-          "values": {
-            "q4": 33.77,
-            "iq4": 33.42,
-            "q5": 28.92,
-            "q6": 21.95
-          },
-          "delta_pct_vs_best": {
-            "q4": 0.0,
-            "iq4": -1.0,
-            "q5": -14.4,
-            "q6": -35.0
-          }
-        },
-        "prefill_tps": {
-          "best": "q4",
-          "values": {
-            "q4": 249.16,
-            "iq4": 241.51,
-            "q5": 230.07,
-            "q6": 210.4
-          },
-          "delta_pct_vs_best": {
-            "q4": 0.0,
-            "iq4": -3.1,
-            "q5": -7.7,
-            "q6": -15.6
-          }
-        },
-        "wall_s": {
-          "best": "q4",
-          "values": {
-            "q4": 11.05,
-            "iq4": 12.63,
-            "q5": 13.09,
-            "q6": 18.94
-          },
-          "delta_pct_vs_best": {
-            "q4": 0.0,
-            "iq4": 14.3,
-            "q5": 18.5,
-            "q6": 71.4
-          }
-        }
-      },
-      "262144": {
-        "decode_tps": {
-          "best": "q4",
-          "values": {
-            "q4": 11.81,
-            "iq4": 11.65,
-            "q5": 10.03,
-            "q6": 7.4
-          },
-          "delta_pct_vs_best": {
-            "q4": 0.0,
-            "iq4": -1.4,
-            "q5": -15.1,
-            "q6": -37.3
-          }
-        },
-        "prefill_tps": {
-          "best": "iq4",
-          "values": {
-            "q4": 8.3,
-            "iq4": 20.44,
-            "q5": 19.01,
-            "q6": 14.58
-          },
-          "delta_pct_vs_best": {
-            "q4": -59.4,
-            "iq4": 0.0,
-            "q5": -7.0,
-            "q6": -28.7
-          }
-        },
-        "wall_s": {
-          "best": "q6",
-          "values": {
-            "q4": 701.68,
-            "iq4": 707.79,
-            "q5": 819.73,
-            "q6": 289.4
-          },
-          "delta_pct_vs_best": {
-            "q4": 142.5,
-            "iq4": 144.6,
-            "q5": 183.3,
-            "q6": 0.0
-          }
-        }
-      }
-    },
-    "quality_totals": {
-      "q4": {
-        "passed": 62,
-        "planned": 66,
-        "pass_pct": 93.9
-      },
-      "iq4": {
-        "passed": 61,
-        "planned": 66,
-        "pass_pct": 92.4
-      },
-      "q5": {
-        "passed": 62,
-        "planned": 66,
-        "pass_pct": 93.9
-      },
-      "q6": {
-        "passed": 62,
-        "planned": 66,
-        "pass_pct": 93.9
-      }
-    },
-    "min_ram_available_gib": {
-      "q4": 98.34,
-      "iq4": 100.91,
-      "q5": 98.04,
-      "q6": 91.83
-    },
-    "pareto_front": [
-      "q4"
-    ],
-    "speed_source": "scored",
-    "runs": [
-      "muse-glimmer-1.5-quick-20261222T165342Z",
-      "muse-glimmer-1.5-draft-20261222T182337Z",
-      "muse-glimmer-1.5-long-draft-20261222T183713Z",
-      "muse-glimmer-1.5-full-20261222T202538Z",
-      "muse-glimmer-1.5-long-20261222T213554Z"
-    ]
+    }
   },
   "speed": [
     {

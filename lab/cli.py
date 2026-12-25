@@ -26,7 +26,7 @@ import re
 import subprocess
 import sys
 
-from . import adopt, check, cleanup, model, pin, preflight, publish, quants, registry, report, runner, scaffold, updates
+from . import adopt, check, cleanup, hosts, model, pin, preflight, publish, quants, registry, report, runner, scaffold, updates
 from . import trials as trial_builder
 from .model import ConfigError
 from .ollama import Ollama, OllamaError
@@ -100,9 +100,9 @@ def cmd_list(args) -> int:
             lines.append(f"  {c.alias:<10} {mark:<10} {c.tag}")
         for s in family.serve.values():
             state = None if installed is None else s.tag.casefold() in installed
-            entry["serve"].append({"name": s.name, "tag": s.tag, "candidate": s.candidate,
+            entry["serve"].append({"name": s.name, "tag": s.tag, "candidate": s.candidate, "host": s.host,
                                    "use": s.use, "installed": state})
-            lines.append(f"  serve {s.name:<4} {({True: 'installed', False: '-', None: '?'}[state]):<10} {s.tag}")
+            lines.append(f"  serve {s.name:<4} {({True: 'installed', False: '-', None: '?'}[state]):<10} {s.tag} ({s.host})")
         for suite in family.suites.values():
             entry["suites"][suite.name] = {"description": suite.description, "candidates": list(suite.candidates)}
             lines.append(f"  suite {suite.name:<12} {suite.description}")
@@ -141,6 +141,9 @@ def setup_targets(family: model.Family, args):
     targets = [(f"candidate {c.alias}", c.tag, c, c.setup_script) for c in candidates]
     for name in args.serve or []:
         s = family.serve[name]
+        here = hosts.current()
+        if here and s.host != here.id:
+            raise Exit(f"{s.tag} is served on {s.host}, not on this host ({here.id})")
         # A served tag is built FROM its candidate, so it must hold the same pinned weights.
         targets.append((f"serve {name}", s.tag, family.candidates[s.candidate], s.setup_script))
     return targets
@@ -356,7 +359,11 @@ def cmd_quants(args) -> int:
         result = quants.list_quants(args.repo, args.revision)
     except quants.QuantsError as error:
         raise Exit(str(error), 1)
-    quants.add_fit(result, args.context, args.budget_gib, args.kv_bytes_per_token)
+    host = hosts.get(args.host) if args.host else hosts.current()
+    budget = args.budget_gib or (host.model_memory_gib if host else None)
+    if args.host and budget is None:
+        raise Exit(f"hosts/{host.id}.toml sets no model_memory_gib; pass --budget-gib")
+    quants.add_fit(result, args.context, budget, args.kv_bytes_per_token)
     fit = result["fit"]
     lines = [f"{result['repo']} @ {result['revision'][:12]} ({result['architecture'] or 'architecture ?'}, "
              f"trained context {result['context_length'] or '?'})",
@@ -374,12 +381,15 @@ def cmd_quants(args) -> int:
     return 0
 
 
-def default_context(family: model.Family, alias: str) -> int | None:
+def default_context(family: model.Family, alias: str, host: str) -> int | None:
+    """The largest context alias completed in a run on host, or in one that recorded no host."""
     facts_path = family.path / "facts.json"
     if not facts_path.exists():
         return None
     facts = json.loads(facts_path.read_text())
-    measured = [r["context"] for r in facts["speed"] if r["alias"] == alias and r["responses"] == r["planned"] > 0]
+    elsewhere = {r["run_id"] for r in facts.get("runs", []) if (r["ollama_hostname"] or host).casefold() != host}
+    measured = [r["context"] for r in facts["speed"]
+                if r["alias"] == alias and r.get("run_id") not in elsewhere and r["responses"] == r["planned"] > 0]
     return max(measured, default=None)
 
 
@@ -395,23 +405,32 @@ def cmd_select(args) -> int:
     # A replaced pick keeps its served tag, use, and parameters (num_ctx included), so clients
     # see the new base under the old name with the old settings; --param and --num-ctx override.
     current = family.serve.get(name)
+    here = hosts.current()
+    if args.host:
+        host = hosts.get(args.host).id
+    elif current or here:
+        host = current.host if current else here.id
+    else:
+        raise Exit(f"this machine is not in hosts/; pass --host: {', '.join(hosts.load())}")
+    if here and host != here.id and not args.no_install:
+        raise Exit(f"{name} is for {host}, not this host ({here.id}); pass --no-install and install it there")
     modelfile = current.path / "Modelfile" if current else None
     kept = scaffold.modelfile_params(modelfile.read_text()) if modelfile and modelfile.is_file() else []
-    measured = default_context(family, args.candidate)
+    measured = default_context(family, args.candidate, host)
     num_ctx = args.num_ctx or dict(kept).get("num_ctx") or measured
     if not num_ctx:
-        raise Exit(f"no archived run completed {args.candidate} at any context; pass --num-ctx")
+        raise Exit(f"no archived run on {host} completed {args.candidate} at any context; pass --num-ctx")
     base = kept if any(k == "num_ctx" for k, _ in kept) else [("num_ctx", ""), *kept]
     params = scaffold.serve_params(base, {"num_ctx": str(num_ctx), **key_values(args.param, "--param")})
     warnings = []
     if not measured or int(num_ctx) > measured:
-        warnings.append(f"no archived run completed {args.candidate} at {int(num_ctx):,} tokens "
+        warnings.append(f"no archived run on {host} completed {args.candidate} at {int(num_ctx):,} tokens "
                         f"(largest: {f'{measured:,}' if measured else 'none'}); benchmark it at that context first")
     tag = args.tag or (current.tag if current else f"{family.name}:{args.candidate}-{name}")
     use = args.use if args.use is not None else (current.use if current else "")
     files = scaffold.serve_files(family, args.candidate, name, tag, params)
     root = family.path / "serve" / name
-    toml_entry = scaffold.serve_toml(name, tag, args.candidate, use)
+    toml_entry = scaffold.serve_toml(name, tag, args.candidate, host, use)
     weights = pin.plan(family, [args.candidate])[0]
     if weights.problem:
         raise Exit(f"cannot pin {args.candidate}: {weights.problem}", 1)
@@ -606,7 +625,9 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("repo", help="e.g. unsloth/flint-v1.1-GGUF or hf.co/unsloth/flint-v1.1-GGUF")
     p.add_argument("--revision", default="main")
     p.add_argument("--context", type=int, default=262144, help="target num_ctx for the fit estimate")
-    p.add_argument("--budget-gib", type=float, help="memory for the model (default: this host's RAM minus 8 GiB)")
+    p.add_argument("--budget-gib", type=float, help="memory for the model (default: model_memory_gib of the host, else this "
+                   "machine's RAM minus 8 GiB)")
+    p.add_argument("--host", help="estimate the fit on this host from hosts/ (default: this machine)")
     p.add_argument("--kv-bytes-per-token", type=float,
                    help="KV cache bytes per token (2 x layers x kv_heads x head_dim x bytes per element)")
 
@@ -619,6 +640,7 @@ def parser() -> argparse.ArgumentParser:
                    "completed in archived runs")
     p.add_argument("--param", action="append", metavar="KEY=VALUE",
                    help="Modelfile PARAMETER, e.g. temperature=1.0; with --replace, overrides the kept one")
+    p.add_argument("--host", help="host that serves it, from hosts/ (default: the replaced tag's, else this machine)")
     p.add_argument("--use", help="what the tag is for, shown in docs/models.md")
     p.add_argument("--replace", action="store_true", help="change an existing served tag")
     p.add_argument("--no-install", action="store_true", help="write files only")

@@ -14,7 +14,7 @@ import platform
 import shutil
 import subprocess
 
-from . import config, grading, host
+from . import config, grading, host, hosts
 from .model import Candidate, Family, Suite
 from .ollama import Ollama, OllamaError, think_value
 from .paths import ROOT, RUNS
@@ -116,7 +116,10 @@ def run(api: Ollama, family: Family, suite: Suite, candidates: list[Candidate], 
     add("host", "disk", "pass" if free >= MIN_FREE_BYTES else "fail", f"{free / 1024**3:.1f} GiB free for runs/")
 
     if api.is_local:
-        info["ollama_hostname"] = config.load().host
+        info["ollama_hostname"] = config.host_name()
+        if hosts.current() is None:
+            add("host", "name", "warn", f"{info['ollama_hostname']!r} is not declared in hosts/; reports group runs by "
+                "this name, so set host in lab.local.toml or add the host")
         info["hardware"] = host.hardware()
         info["container"] = host.container()
         if info["container"]:

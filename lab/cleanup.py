@@ -1,7 +1,8 @@
 """Remove what a family no longer needs once its pick is served.
 
-Keeps every tag that any family serves, and each served tag's base candidate,
-so picks from several families stay installed side by side.
+Keeps every tag that any family serves on this host, and each served tag's base
+candidate, so picks from several families stay installed side by side. On a
+machine that hosts/ does not declare, it keeps the picks of every host.
 """
 
 from __future__ import annotations
@@ -11,7 +12,7 @@ import json
 import shutil
 import subprocess
 
-from . import config, model
+from . import config, hosts, model
 from .model import Family
 from .ollama import Ollama
 from .paths import ROOT, RUNS
@@ -37,12 +38,16 @@ class Plan:
         return {**self.__dict__, "commands": self.commands()}
 
 
-def protected_tags() -> dict[str, str]:
-    """Every served tag and its base, across all families."""
+def served_here(family: Family, here: hosts.Host | None) -> list[model.Serve]:
+    return [s for s in family.serve.values() if here is None or s.host == here.id]
+
+
+def protected_tags(here: hosts.Host | None) -> dict[str, str]:
+    """Every tag served on this host and its base, across all families."""
     keep = {}
     for name in model.families():
         family = model.load(name)
-        for serve in family.serve.values():
+        for serve in served_here(family, here):
             keep[serve.tag.casefold()] = f"served by {name} ({serve.name})"
             base = family.candidates[serve.candidate].tag
             keep.setdefault(base.casefold(), f"base of {serve.tag}")
@@ -61,12 +66,14 @@ def plan(api: Ollama, family: Family, keep_aliases: list[str], runs_only: bool) 
     result = Plan(family.name)
     family.pick(keep_aliases)  # validate
     if not runs_only:
-        keep = protected_tags()
+        here = hosts.current()
+        keep = protected_tags(here)
         for alias in keep_aliases:
             keep.setdefault(family.candidates[alias].tag.casefold(), "kept with --keep")
         result.keep = {c.tag: keep[c.tag.casefold()] for c in family.candidates.values() if c.tag.casefold() in keep}
-        if not family.serve and not keep_aliases:
-            result.notes.append(f"{family.name} serves no tag yet; pick one with lab select, or pass --keep. "
+        if not served_here(family, here) and not keep_aliases:
+            where = f" on {here.name}" if here else ""
+            result.notes.append(f"{family.name} serves no tag yet{where}; pick one with lab select, or pass --keep. "
                                 "Leaving its models installed.")
         else:
             installed = api.tags()

@@ -91,4 +91,5 @@ summary_runs = ["flint-screen-20261219T012405Z", "flint-long-20261219T012405Z"]
 [serve.agent]
 tag = "flint-1.1:40b-a2b-q8-agent"
 candidate = "q8"
+host = "hercules"
 use = "Coding agents on Hercules (262,144-token context)"

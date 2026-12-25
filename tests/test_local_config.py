@@ -111,7 +111,7 @@ def test_docker_commands_run_in_the_compose_dir(checkout, monkeypatch):
 def test_preflight_records_the_configured_host(monkeypatch, fake_ollama):
     from lab import model, trials
     from lab.ollama import Ollama
-    monkeypatch.setattr(config, "load", lambda *a: config.Local("Mini", ROOT))
+    monkeypatch.setattr(config, "host_name", lambda: "Mini")
     monkeypatch.setattr(host, "container", lambda: None)
     family = model.load("flint-1.1")
     suite = family.suite(None)

@@ -89,6 +89,7 @@ class Serve:
     name: str
     tag: str
     candidate: str
+    host: str  # id of the machine that serves it: hosts/<id>.toml
     use: str
     path: Path
 
@@ -221,6 +222,7 @@ def _parse(name: str, path: Path, data: dict) -> Family:
             name=serve_name,
             tag=item["tag"],
             candidate=item["candidate"],
+            host=item["host"],
             use=item.get("use", ""),
             path=path / "serve" / serve_name,
         )

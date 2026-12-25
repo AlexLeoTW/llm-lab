@@ -88,4 +88,5 @@ blocks = [{ cases = "coding-hard", contexts = [65536], output = 40960, options =
 [serve.agent]
 tag = "qwen4:ud-q8-k-xl-agent"
 candidate = "ud8"
+host = "hercules"
 use = "Trial: day-to-day coding agents on Hercules (262,144-token context)"
