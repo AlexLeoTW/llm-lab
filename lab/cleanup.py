@@ -11,7 +11,7 @@ import json
 import shutil
 import subprocess
 
-from . import model
+from . import config, model
 from .model import Family
 from .ollama import Ollama
 from .paths import ROOT, RUNS
@@ -70,12 +70,13 @@ def plan(api: Ollama, family: Family, keep_aliases: list[str], runs_only: bool) 
                                 "Leaving its models installed.")
         else:
             installed = api.tags()
+            data_dir = config.load(ROOT).data_dir
             for c in family.candidates.values():
                 if c.tag.casefold() in keep:
                     continue
                 if c.tag.casefold() in installed:
                     result.tags.append(c.tag)
-                result.imports += [path for path in c.imports if (ROOT / "ollama_data" / path).exists()]
+                result.imports += [path for path in c.imports if (data_dir / path).exists()]
     if RUNS.is_dir():
         for run_dir in sorted(p for p in RUNS.iterdir() if p.is_dir()):
             if run_family(run_dir) != family.name:
@@ -90,14 +91,15 @@ def plan(api: Ollama, family: Family, keep_aliases: list[str], runs_only: bool) 
 
 def execute(p: Plan, log=print) -> list[str]:
     failures = []
+    compose_dir = config.load(ROOT).compose_dir
     for tag in p.tags:
         log(f"ollama rm {tag}")
-        if subprocess.run(["docker", "compose", "exec", "-T", "ollama", "ollama", "rm", tag], cwd=ROOT).returncode:
+        if subprocess.run(["docker", "compose", "exec", "-T", "ollama", "ollama", "rm", tag], cwd=compose_dir).returncode:
             failures.append(f"could not remove {tag}")
     for path in p.imports:
         log(f"rm -rf ollama_data/{path}")
         if subprocess.run(["docker", "compose", "exec", "-T", "ollama", "rm", "-rf", "--", f"/root/.ollama/{path}"],
-                          cwd=ROOT).returncode:
+                          cwd=compose_dir).returncode:
             failures.append(f"could not remove ollama_data/{path}")
     for run_id in p.runs:
         log(f"rm -rf runs/{run_id}")

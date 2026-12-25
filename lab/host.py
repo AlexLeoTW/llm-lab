@@ -8,7 +8,7 @@ import subprocess
 from threading import Event, Thread
 from time import monotonic, sleep
 
-from .paths import ROOT
+from . import config
 
 
 def read_memory():
@@ -50,8 +50,9 @@ def hardware():
 
 def container() -> dict | None:
     """Image and server settings of the running Compose Ollama service, when local."""
+    compose_dir = config.load().compose_dir
     try:
-        cid = subprocess.run(["docker", "compose", "ps", "-q", "ollama"], cwd=ROOT,
+        cid = subprocess.run(["docker", "compose", "ps", "-q", "ollama"], cwd=compose_dir,
                              capture_output=True, text=True, timeout=10, check=True).stdout.strip()
         if not cid:
             return None

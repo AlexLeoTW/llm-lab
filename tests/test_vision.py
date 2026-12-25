@@ -5,6 +5,7 @@ import json
 import pytest
 
 from lab import cases, cli, grading, host, model, preflight, trials
+from lab.paths import ROOT
 
 IQ4 = "inkling-2-mini:26b-a5b-iq4_NL"
 # A changed image needs a new case id, not a new hash here.
@@ -113,5 +114,6 @@ def test_failed_images_still_leave_a_run(inkling, capsys, tmp_path):
 
 def test_container_settings_keep_llama_variables(monkeypatch):
     outputs = iter(["abc\n", '"ollama/ollama:latest" "sha256:1" ["LLAMA_ARG_MMPROJ_OFFLOAD=0", "HOME=/root"]'])
+    monkeypatch.setattr(host.config, "load", lambda: host.config.Local("Hercules", ROOT))
     monkeypatch.setattr(host.subprocess, "run", lambda *a, **k: type("P", (), {"stdout": next(outputs)})())
     assert host.container()["env"] == {"LLAMA_ARG_MMPROJ_OFFLOAD": "0"}

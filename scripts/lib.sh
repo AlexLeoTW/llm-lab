@@ -1,13 +1,15 @@
 # Helpers for models/*/candidates/*/setup.sh and models/*/serve/*/setup.sh.
 #
-# Every function here talks to the Ollama Compose service from the repository
-# root. Setup scripts source this file and then call a few of these lines, so
-# each script reads as the exact list of things it changes.
+# Every function here talks to the Ollama Compose service, from the Compose
+# folder that lab/config.py finds (it needs Python 3.11 or newer). Setup
+# scripts source this file and then call a few of these lines, so each script
+# reads as the exact list of things it changes.
 
 set -euo pipefail
 
 LAB_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-cd -- "$LAB_ROOT"
+LAB_COMPOSE_DIR=$(cd -- "$LAB_ROOT" && PYTHONPATH=$LAB_ROOT python3 -m lab.config)
+cd -- "$LAB_COMPOSE_DIR"
 
 # Run the ollama CLI inside the Compose service.
 ollama() {

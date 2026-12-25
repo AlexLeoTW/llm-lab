@@ -14,7 +14,7 @@ import platform
 import shutil
 import subprocess
 
-from . import grading, host
+from . import config, grading, host
 from .model import Candidate, Family, Suite
 from .ollama import Ollama, OllamaError, think_value
 from .paths import ROOT, RUNS
@@ -116,7 +116,7 @@ def run(api: Ollama, family: Family, suite: Suite, candidates: list[Candidate], 
     add("host", "disk", "pass" if free >= MIN_FREE_BYTES else "fail", f"{free / 1024**3:.1f} GiB free for runs/")
 
     if api.is_local:
-        info["ollama_hostname"] = platform.node()
+        info["ollama_hostname"] = config.load().host
         info["hardware"] = host.hardware()
         info["container"] = host.container()
         if info["container"]:

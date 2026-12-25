@@ -1,0 +1,9 @@
+# Copy to lab.local.toml (git-ignored) when the defaults do not fit this machine.
+
+# Name recorded as the Ollama host in run.json. Default: the system hostname.
+# host = "Hercules"
+
+# Folder of the Compose project that runs the `ollama` service and holds
+# ollama_data/. Default: the repository that holds this one as a submodule, if it
+# has a Compose file, else this repository. Relative paths start at this one's root.
+# compose_dir = "../ollama-host"

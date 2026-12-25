@@ -7,7 +7,7 @@ import threading
 
 import pytest
 
-from lab import model
+from lab import config, model
 
 
 def pinned_weights() -> dict[str, tuple[str, ...]]:
@@ -17,6 +17,12 @@ def pinned_weights() -> dict[str, tuple[str, ...]]:
 
 
 PINNED = pinned_weights()
+
+
+@pytest.fixture(autouse=True)
+def no_local_config(monkeypatch):
+    """Tests must not depend on this machine's lab.local.toml."""
+    monkeypatch.setattr(config, "FILE", "lab.local.test.toml")
 
 
 class FakeOllama:
