@@ -1,0 +1,53 @@
+family = "lfm3"
+summary = "LFM3 1.7B for session titles, step captions, and small jobs"
+default_suite = "title"
+think = "off"
+
+# Preflight requires these from Ollama's /api/show for every candidate.
+[expect]
+capabilities = ["completion", "tools", "thinking"]
+renderer = "lfm3"
+parser = "lfm3"
+
+# The model card's values, which the Ollama tags also carry. LFM3 needs Ollama 0.40.12 or newer.
+[sampling]
+temperature = 0.1
+top_k = 50
+top_p = 1.0
+repeat_penalty = 1.1
+
+[candidates.q4]
+tag = "lfm3:1.7b-q4_K_M"
+label = "LFM3 1.7B Q4_K_M"
+source = "https://ollama.com/library/lfm3:1.7b-q4_K_M"
+default = true
+
+# Trained with quantization-aware distillation, so it is a different model from the other two.
+[candidates.qad]
+tag = "lfm3:1.7b-qad-q4_0"
+label = "LFM3 1.7B Q4_0 (QAD)"
+source = "https://ollama.com/library/lfm3:1.7b-qad-q4_0"
+default = true
+
+[candidates.q8]
+tag = "lfm3:1.7b-q8_0"
+label = "LFM3 1.7B Q8_0"
+source = "https://ollama.com/library/lfm3:1.7b-q8_0"
+default = true
+
+# OMP asks for titles and captions at temperature 0, with these output limits.
+[suites.title]
+description = "41 session titles, asked the way OMP asks them."
+candidates = ["q4", "qad", "q8"]
+blocks = [{ cases = "omp-title", contexts = [32768], output = 1024, options = { temperature = 0 } }]
+
+[suites.caption]
+description = "29 one-line captions of agent steps, asked the way OMP asks them."
+candidates = ["q4", "qad", "q8"]
+blocks = [{ cases = "omp-caption", contexts = [32768], output = 512, options = { temperature = 0 } }]
+
+[suites.chat]
+description = "Nine chat cases with thinking on, three repeats: catches a broken build, does not rank the quants."
+think = "on"
+candidates = ["q4", "qad", "q8"]
+blocks = [{ cases = "chat-quick", contexts = [32768], output = 16384, repeats = 3 }]
