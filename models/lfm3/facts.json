@@ -194,6 +194,58 @@
       "archive": "lfm3-chat-20261226T150148Z.tar.gz",
       "sha256": "14fdd992ba00a7e0d8adde7e17f43bc522a93b6dace6b80c7baa5fa19edceaaa",
       "checksum_ok": true
+    },
+    {
+      "run_id": "lfm3-title-stop-20261226T154552Z",
+      "suite": "title-stop",
+      "status": "complete",
+      "started_at": "2026-12-26T15:45:52.570347+00:00",
+      "finished_at": "2026-12-26T15:46:01.330976+00:00",
+      "schema": 2,
+      "grader_version_at_run": 4,
+      "commit": "6f4842c55ec944531c481e80ad58c2736a517e44",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.3.0-23-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128798004,
+          "ram_available_kib": 126267760,
+          "swap_total_kib": 14061564,
+          "swap_used_kib": 0
+        }
+      },
+      "think": "off",
+      "models": [
+        "qad"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        32768
+      ],
+      "trials_per_model": 41,
+      "planned": 41,
+      "recorded": 41,
+      "archive": "lfm3-title-stop-20261226T154552Z.tar.gz",
+      "sha256": "dabad260df14b2aee55777c4bb07048ca49a44d724588f90fc371d88627db72b",
+      "checksum_ok": true
     }
   ],
   "summary": {
@@ -550,6 +602,23 @@
       "allocated_context": 32768,
       "gpu_pct": 100.0,
       "vram_gib": 1.9
+    },
+    {
+      "run_id": "lfm3-title-stop-20261226T154552Z",
+      "alias": "qad",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 41,
+      "responses": 41,
+      "input_tokens": 493,
+      "output_tokens": 9,
+      "prefill_tps": 4355.55,
+      "decode_tps": 163.85,
+      "load_s": 0.0,
+      "wall_s": 0.17,
+      "allocated_context": 32768,
+      "gpu_pct": 100.0,
+      "vram_gib": 1.16
     }
   ],
   "quality": [
@@ -804,6 +873,20 @@
       "request_error": 0,
       "missing": 0,
       "median_correct_wall_s": 4.45
+    },
+    {
+      "run_id": "lfm3-title-stop-20261226T154552Z",
+      "alias": "qad",
+      "kind": "title",
+      "planned": 41,
+      "passed": 36,
+      "misformatted": 0,
+      "incorrect": 5,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 0.17
     }
   ],
   "comparisons": [
@@ -1366,6 +1449,46 @@
       "kind": "retrieval",
       "outcome": "truncated",
       "excerpt": ""
+    },
+    {
+      "run_id": "lfm3-title-stop-20261226T154552Z",
+      "alias": "qad",
+      "trial": "title-long-migration-32768-r1",
+      "kind": "title",
+      "outcome": "incorrect",
+      "excerpt": "Read slots table schema and queries"
+    },
+    {
+      "run_id": "lfm3-title-stop-20261226T154552Z",
+      "alias": "qad",
+      "trial": "title-chat-same-task-32768-r1",
+      "kind": "title",
+      "outcome": "incorrect",
+      "excerpt": "Raise nginx client max body size"
+    },
+    {
+      "run_id": "lfm3-title-stop-20261226T154552Z",
+      "alias": "qad",
+      "trial": "title-vague-fix-this-32768-r1",
+      "kind": "title",
+      "outcome": "incorrect",
+      "excerpt": "Fix unknown variable error"
+    },
+    {
+      "run_id": "lfm3-title-stop-20261226T154552Z",
+      "alias": "qad",
+      "trial": "title-vague-still-broken-32768-r1",
+      "kind": "title",
+      "outcome": "incorrect",
+      "excerpt": "Debug currency mismatch alert"
+    },
+    {
+      "run_id": "lfm3-title-stop-20261226T154552Z",
+      "alias": "qad",
+      "trial": "title-vague-continue-32768-r1",
+      "kind": "title",
+      "outcome": "incorrect",
+      "excerpt": "Continue currency mismatch investigation"
     }
   ],
   "memory": [
@@ -1431,6 +1554,13 @@
       "min_ram_available_gib": 117.66,
       "peak_swap_used_gib": 0.0,
       "baseline_ram_available_gib": 120.45
+    },
+    {
+      "run_id": "lfm3-title-stop-20261226T154552Z",
+      "alias": "qad",
+      "min_ram_available_gib": 118.99,
+      "peak_swap_used_gib": 0.0,
+      "baseline_ram_available_gib": 120.41
     }
   ],
   "gaps": [],
@@ -1524,6 +1654,21 @@
       "max_s": 0.98,
       "limit_s": 15.0,
       "late": 0
+    },
+    {
+      "run_id": "lfm3-title-stop-20261226T154552Z",
+      "alias": "qad",
+      "kind": "title",
+      "planned": 41,
+      "passed": 36,
+      "off_length": 4,
+      "leaked": 0,
+      "first_request_s": 1.47,
+      "median_s": 0.17,
+      "p95_s": 0.24,
+      "max_s": 0.24,
+      "limit_s": null,
+      "late": null
     }
   ]
 }

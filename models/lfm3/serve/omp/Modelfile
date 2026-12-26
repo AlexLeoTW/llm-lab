@@ -1,0 +1,3 @@
+FROM lfm3:1.7b-qad-q4_0
+PARAMETER num_ctx 32768
+PARAMETER stop </title>

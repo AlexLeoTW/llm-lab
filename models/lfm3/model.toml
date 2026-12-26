@@ -28,6 +28,7 @@ tag = "lfm3:1.7b-qad-q4_0"
 label = "LFM3 1.7B Q4_0 (QAD)"
 source = "https://ollama.com/library/lfm3:1.7b-qad-q4_0"
 default = true
+weights = ["sha256:43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452"]
 
 [candidates.q8]
 tag = "lfm3:1.7b-q8_0"
@@ -61,3 +62,9 @@ blocks = [{ cases = "omp-title", contexts = [32768], output = 1024, options = { 
 # title-stop is left out, because it covers one quant and would replace its title results.
 [report]
 summary_runs = ["lfm3-title-20261226T111128Z", "lfm3-caption-20261226T111253Z", "lfm3-chat-20261226T150148Z"]
+
+[serve.omp]
+tag = "lfm3:1.7b-qad-q4_0-omp"
+candidate = "qad"
+host = "hercules"
+use = "Session titles in Oh My Pi"
