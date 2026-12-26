@@ -65,8 +65,9 @@ Summary runs: `lfm3-title-20261226T111128Z`, `lfm3-caption-20261226T111253Z`, `l
 - Some captions came back empty after using all 512 output tokens: one from QAD and three from Q4_K_M (`lfm3-caption-20261226T111253Z`). The cause is unknown.
 - QAD was trained with quantization in mind, so it is a different model from the other two, not only a smaller copy.
 - The stop word was tested on QAD only. It also cuts off any other answer that contains `</title>`, such as HTML, so use the base tag or a new served tag for other work.
-- The served tag itself was not benchmarked; its base ran with the same settings.
-- Each build ran alone. Times with a large agent model loaded on the same GPU are unmeasured, and so is a load from a cold disk.
+- The served tag itself was not benchmarked; its base ran with the same settings. In one real OMP 19.8.14 session it named the session and picked a valid icon and code, each in under a second. The icon request is not part of these suites.
+- By default OMP asks the session's main model for the first title and turns to this model only if that fails or takes over 15 seconds. Set `title.generator` to `tiny` to ask it first.
+- Each build ran alone in the archived runs. In a manual check outside the lab, the served tag shared the GPU with `qwen4:ud-q8-k-xl-agent`: six titles took at most 0.35 s (derived) each while that model was writing, and both stayed fully on the GPU. A load from a cold disk is unmeasured.
 - Gemma, which OMP uses for titles on this host today, has not run these suites, so this report cannot say whether LFM3 is better.
 
 ## Gaps
