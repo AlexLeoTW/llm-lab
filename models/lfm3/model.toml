@@ -51,3 +51,13 @@ description = "Nine chat cases with thinking on, three repeats: catches a broken
 think = "on"
 candidates = ["q4", "qad", "q8"]
 blocks = [{ cases = "chat-quick", contexts = [32768], output = 16384, repeats = 3 }]
+
+# LFM3 often writes on after the title. OMP reads a title without its closing tag, so the served tag can stop there.
+[suites.title-stop]
+description = "The title suite again on the picked quant, with </title> as a stop word."
+candidates = ["qad"]
+blocks = [{ cases = "omp-title", contexts = [32768], output = 1024, options = { temperature = 0, stop = ["</title>"] } }]
+
+# title-stop is left out, because it covers one quant and would replace its title results.
+[report]
+summary_runs = ["lfm3-title-20261226T111128Z", "lfm3-caption-20261226T111253Z", "lfm3-chat-20261226T150148Z"]
