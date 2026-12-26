@@ -12,8 +12,8 @@ import re
 
 from .cases.tiny import TITLE_SYSTEM
 
-TITLE_WORDS = (3, 6)
-CAPTION_WORDS = 12
+ASKED_WORDS = {"title": (3, 6), "caption": (1, 12)}  # what the prompts ask for; OMP shows longer ones
+CAPTION_CHARS = 120  # OMP cuts a longer caption
 HAN = re.compile(r"[\u3400-\u9fff]")
 HAN_PER_WORD = 2  # Chinese has no spaces; two characters make a typical word
 
@@ -85,7 +85,8 @@ def read_caption(content: str) -> str | None:
 
 def word_count(text: str) -> int:
     han = len(HAN.findall(text))
-    return len(HAN.sub(" ", text).split()) + -(-han // HAN_PER_WORD)
+    words = [word for word in HAN.sub(" ", text).split() if re.search(r"\w", word)]  # a lone dash is not a word
+    return len(words) + -(-han // HAN_PER_WORD)
 
 
 def matches(text: str, must: list[str]) -> bool:
@@ -94,23 +95,34 @@ def matches(text: str, must: list[str]) -> bool:
 
 
 def grade(trial: dict, response: dict) -> str:
-    """An outcome from grading.OUTCOMES. Only the wrong length or an extra line is misformatted."""
+    """An outcome from grading.OUTCOMES. Only a caption that OMP would cut is misformatted.
+
+    OMP shows what it can read of a reply that hit the output limit, so only an unreadable one is truncated.
+    """
     content = response.get("message", {}).get("content") or ""
     expected = trial["expected"]
+    unreadable = "truncated" if response.get("done_reason") == "length" else "malformed"
     if trial["kind"] == "title":
         title = read_title(content)
         if expected.get("none"):
-            return "passed" if title is NONE else "malformed" if title is None else "incorrect"
+            return "passed" if title is NONE else unreadable if title is None else "incorrect"
         if title is None:
-            return "malformed"
+            return unreadable
         if title is NONE or not matches(title, expected["must"]):
             return "incorrect"
-        return "passed" if TITLE_WORDS[0] <= word_count(title) <= TITLE_WORDS[1] else "misformatted"
+        return "passed"
     caption = read_caption(content)
     if caption is None:
-        return "malformed"
+        return unreadable
     false = any(re.search(pattern, caption, re.IGNORECASE) for pattern in expected["never"])
     if false or not matches(caption, expected["must"]):
         return "incorrect"
-    one_line = len([line for line in content.splitlines() if line.strip()]) == 1
-    return "passed" if one_line and word_count(caption) <= CAPTION_WORDS else "misformatted"
+    return "passed" if len(caption) <= CAPTION_CHARS else "misformatted"
+
+
+def off_length(trial: dict, response: dict) -> bool:
+    """Whether the shown title or caption has more or fewer words than the prompt asks for."""
+    content = response.get("message", {}).get("content") or ""
+    shown = read_title(content) if trial["kind"] == "title" else read_caption(content)
+    low, high = ASKED_WORDS[trial["kind"]]
+    return isinstance(shown, str) and not low <= word_count(shown) <= high

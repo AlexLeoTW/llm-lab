@@ -95,18 +95,19 @@ DECISION_NOTE = ("**Too low** means too little thinking for the task, the worse 
                  "more levels from a right one, in either direction. Times cover answers that name a level.")
 
 
-SHORT_JOB_NOTE = ("Titles and captions as OMP asks its `tiny` model for them. The first request includes loading the model, which "
+SHORT_JOB_NOTE = ("Titles and captions as OMP asks its `tiny` model for them. **Off length** counts shown replies with "
+                  "more or fewer words than the prompt asks for; they can still pass. The first request includes loading the model, which "
                   "may still be in the disk cache; the other times are for a loaded model. **Late** counts captions with no "
                   "reply in time, failed requests included; OMP drops them. Titles have no limit. **Leaked reasoning** counts "
                   "replies that hold reasoning although thinking was off.")
 
 
 def short_job_table(f: dict, jobs: list[dict]) -> list[str]:
-    rows = [[f["candidates"][j["alias"]]["label"], j["kind"], f"{j['passed']}/{j['planned']}", num(j["first_request_s"]),
+    rows = [[f["candidates"][j["alias"]]["label"], j["kind"], f"{j['passed']}/{j['planned']}", j["off_length"], num(j["first_request_s"]),
              num(j["median_s"]), num(j["p95_s"]), num(j["max_s"]),
              "—" if j["late"] is None else f"{j['late']} (over {j['limit_s']:g} s)", j["leaked"]] for j in jobs]
-    return table(["Candidate", "Job", "Passed", "First request s", "Median s", "95% within s", "Slowest s", "Late",
-                  "Leaked reasoning"], rows, "ll" + "r" * 7)
+    return table(["Candidate", "Job", "Passed", "Off length", "First request s", "Median s", "95% within s", "Slowest s", "Late",
+                  "Leaked reasoning"], rows, "ll" + "r" * 8)
 
 
 def glance_decisions(f: dict, s: dict) -> list[str]:

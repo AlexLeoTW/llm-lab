@@ -59,8 +59,8 @@ def test_title_as_omp_reads_it():
     assert title("<title>Fix websocket loop</title>", "websocket") == "passed"
     assert title("<think>hm</think>\n<title>Fix websocket loop</title>", "websocket") == "passed"
     assert title('{"title": "Fix websocket loop"}', "websocket") == "passed"
-    assert title("Fix loop</title>", "loop") == "misformatted"
-    assert title("Set login page verify code interval to 60 seconds</title>", "code") == "misformatted"
+    assert title("Fix loop</title>", "loop") == "passed"
+    assert title("Set login page verify code interval to 60 seconds</title>", "code") == "passed"
     assert title("Fix the login page</title>", "websocket") == "incorrect"
     assert title("Fix retry queue dropping jobs</title>", "queue") == "malformed"  # the prompt's own example
     assert title("Sure! " + "word " * 13, "word") == "malformed"
@@ -79,19 +79,31 @@ def test_chinese_words_are_counted_in_pairs():
     assert short.word_count("Fix 登入 page") == 3
 
 
+def test_punctuation_is_not_a_word():
+    assert short.word_count("Tests passed — 31 pass → done") == 5
+
+
 def test_caption_as_omp_reads_it():
     assert caption("- **2 tests failed**: `parse` rejects empty files.") == "passed"
     assert short.read_caption("Caption: \"Done.\"") == "Done"
     assert short.read_caption("Moved src/**/*.ts") == "Moved src/**/*.ts"
-    assert caption("Tests passed\nEverything is fine") == "misformatted"
-    assert caption("tests " * 13) == "misformatted"
+    assert caption("Tests passed\nEverything is fine") == "passed"
+    assert caption("tests " * 20) == "passed"
+    assert caption("tests " * 21) == "misformatted"
+    reply = lambda text: {"message": {"content": text}}  # noqa: E731
+    assert short.off_length({"kind": "caption"}, reply("a " * 13)) and not short.off_length({"kind": "caption"}, reply("a " * 12))
+    assert short.off_length({"kind": "title"}, reply("Fix loop")) and not short.off_length({"kind": "title"}, reply("none"))
     assert caption("All tests pass", never=["all .*pass"]) == "incorrect"
     assert caption("Ran bash") == "incorrect"
     assert caption("  \n") == "malformed"
 
 
 def test_truncated_and_leaked():
-    assert outcome("title", {"must": ["a"]}, "Add a b", done_reason="length") == "truncated"
+    # OMP reads a reply that hit the output limit like any other.
+    assert outcome("title", {"must": ["a"]}, "Add a b</title>\n\nHere is", done_reason="length") == "passed"
+    assert outcome("title", {"must": ["a"]}, "", done_reason="length") == "truncated"
+    assert outcome("caption", {"must": ["a"], "never": []}, "", done_reason="length") == "truncated"
+    assert outcome("caption", {"must": ["a"], "never": []}, "") == "malformed"
     assert short.leaked({"message": {"content": "x", "thinking": "hm"}})
     assert short.leaked({"message": {"content": "hm</think>x"}})
     assert not short.leaked({"message": {"content": "x", "thinking": ""}})

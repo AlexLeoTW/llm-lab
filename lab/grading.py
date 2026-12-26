@@ -100,10 +100,10 @@ def grade(trial: dict, record: dict) -> str | None:
     if trial["kind"] == "decision":
         level = chosen_level(trial, response)
         return "malformed" if level is None else "passed" if level in trial["accept"] else "incorrect"
-    if response.get("done_reason") == "length":
-        return "truncated"
     if trial["kind"] in ("title", "caption"):
         return short.grade({**trial, "expected": tiny.labels(trial)}, response)
+    if response.get("done_reason") == "length":
+        return "truncated"
     if trial["kind"] == "agent":
         return grade_agent(trial, record)
     if trial["kind"] == "tool":

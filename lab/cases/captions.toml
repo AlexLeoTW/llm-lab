@@ -129,7 +129,7 @@ error = true
 id = "fail-port"
 text = 'Starting the dev server to look at the page.'
 must = ['5173|port', 'use|taken|busy|occupied']
-never = ['(server|dev) (is )?(now )?(running|started)\b']
+never = ['(server|dev) (is )?(now )?(running|started)\b', '^started']
 good = '''Dev server didn't start: port 5173 already in use'''
 
 [[case.calls]]
@@ -411,7 +411,7 @@ result = '(no output)'
 [[case]]
 id = "state-container"
 text = 'Checking the containers after the update.'
-must = ['worker', 'restart|crash|loop|unhealthy|down']
+must = ['worker', 'restarting|crash|loop|unhealthy|down']  # "restarted" sounds as if it recovered
 never = ['all .*(healthy|running|up)\b']
 good = 'worker keeps restarting; web and postgres are healthy'
 

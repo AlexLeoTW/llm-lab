@@ -20,20 +20,21 @@ def rows(run, alias: str) -> list[dict]:
 
 def score(model, trials: list[dict], cold: bool = True) -> dict:
     limit = trials[0].get("limit_s")
-    passed = leaks = in_time = 0
+    passed = off = leaks = in_time = 0
     walls = []
     for trial in trials:
         record = model.records.get(trial["id"]) or {}
         if "error" in record or "response" not in record:
             continue
         passed += grading.grade(trial, record) == "passed"
+        off += short.off_length(trial, record["response"])
         leaks += short.leaked(record["response"])
         if (wall := record.get("wall_seconds")) is not None:
             walls.append(wall)
             in_time += limit is None or wall <= limit
     walls.sort()
     first = (model.metadata.get("first_request") or {}).get("wall_seconds") if cold else None
-    return {"planned": len(trials), "passed": passed, "leaked": leaks,
+    return {"planned": len(trials), "passed": passed, "off_length": off, "leaked": leaks,
             "first_request_s": None if first is None else round(first, 2),
             "median_s": round(median(walls), 2) if walls else None,
             "p95_s": round(walls[ceil(0.95 * len(walls)) - 1], 2) if walls else None,
