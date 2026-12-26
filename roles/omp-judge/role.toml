@@ -23,6 +23,7 @@ quant = "q8"
 model = "tev1-0.8b"
 quant = "q8"
 
+# models/gemma4-e4b picks QAT, but the archived role run measured Q4_K_M. Switch to qat for the next role run.
 [candidates.gemma-e4b]
 model = "gemma4-e4b"
 quant = "q4"

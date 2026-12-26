@@ -14,7 +14,7 @@ This report picks a model for the role. Which quant of each model to use is deci
 
 ## Decision
 
-Keep `d1:3b-q8_0` as OMP's judge on Mini. In `omp-judge-judge-20261225T151219Z` it chose a right level in 160/180 trials, answered every one within 4 seconds, and caught 41/42 of the trials that needed `xhigh`. Gemma4 E4B Q4_K_M was right slightly more often, 163/180, but the paired comparison finds no measurable difference and it took longer. The pick is provisional: E4B's other quants have not been compared yet.
+Keep `d1:3b-q8_0` as OMP's judge on Mini. In `omp-judge-judge-20261225T151219Z` it chose a right level in 160/180 trials, answered every one within 4 seconds, and caught 41/42 of the trials that needed `xhigh`. Gemma4 E4B Q4_K_M was right slightly more often, 163/180, but the paired comparison finds no measurable difference and it took longer. E4B's other quants do not change this: its [own report](../../models/gemma4-e4b/report.md) picks QAT, which has no measurable accuracy advantage over D1 either.
 
 ## At a glance
 
@@ -49,9 +49,11 @@ Summary runs: `omp-judge-judge-20261225T151219Z`. The latest run of each candida
 
 ## Interpretation and limits
 
+- E4B is compared here at Q4_K_M, not at QAT, the quant its own report picks. QAT answered the same trials in a later run on Mini: 167/180 right, too low in 10, 32/42 at `xhigh`, and a median of 1.29 s. Paired with D1's answers here, the difference is +3.9 points, with a 95% interval of -7.3 to +14.8 (derived).
+- Q4_K_M gave the same answer to all 180 trials in both runs, so comparing across them is reasonable. Run D1 and QAT together before replacing D1.
 - One run on one host, with 60 prompts. The three sets of levels reuse the same prompts, so the 180 trials are not independent. Against D1, the interval for E2B just includes zero.
 - The right levels are one user's opinion, written before the run. They are not measured outcomes of coding work at each level.
-- The VRAM figure for E4B, 0.51 GiB, is what Ollama reported and is far below its 6.58 GB download (derived). Its real memory use and share on the GPU are unconfirmed.
+- The VRAM figure for E4B, 0.51 GiB, is what Ollama reported and is too low. In the later run, the GPU driver showed 4.77 GiB in use in total with it loaded (derived).
 - E4B Q4_K_M ships a draft model that its QAT and Q8 builds do not have, so speeds may not carry over between quants.
 - Times were measured on Mini itself. Requests through the gateway take longer.
 - Mini also runs other services, and swap was already in use, so the memory figures describe the host during the run rather than the models alone.

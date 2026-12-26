@@ -86,10 +86,12 @@ def test_a_changed_quant_or_host_is_a_gap(copy):
                for g in facts.compute(role, runs.family_runs(role.path))["gaps"])
 
 
-def test_role_runs_are_evidence_for_a_pin():
+def test_role_runs_are_evidence_for_a_pin(copy, tmp_path):
+    shutil.rmtree(tmp_path / "models" / "gemma4-e4b" / "runs", ignore_errors=True)  # leave only the role's run
     p, = pin.plan(model.load("d1-3b"), ["q8"])
     assert p.problem is None and not p.changes and p.runs[0].startswith("omp-judge-")
-    assert pin.plan(model.load("gemma4-e4b"), ["qat"])[0].problem  # the role measured q4 only
+    q4, qat = pin.plan(model.load("gemma4-e4b"), ["q4", "qat"])
+    assert q4.changes and qat.problem  # the role measured q4 only
 
 
 def test_cleanup_keeps_the_pick(copy, fake_ollama, monkeypatch):

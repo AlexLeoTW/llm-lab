@@ -1,0 +1,1197 @@
+{
+  "family": "gemma4-e4b",
+  "grader_version": 4,
+  "candidate_order": [
+    "q4",
+    "qat",
+    "q8"
+  ],
+  "candidates": {
+    "q4": {
+      "label": "Gemma4 E4B Q4_K_M",
+      "tag": "gemma4:e4b-it-q4_K_M",
+      "digests": [
+        "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c"
+      ],
+      "size_gb": 6.58
+    },
+    "qat": {
+      "label": "Gemma4 E4B QAT",
+      "tag": "gemma4:e4b-it-qat",
+      "digests": [
+        "ee665637121887cf3befff38abbb1be4ee117c7db867d97a67e29049ecd7e15f"
+      ],
+      "size_gb": 6.15
+    },
+    "q8": {
+      "label": "Gemma4 E4B Q8_0",
+      "tag": "gemma4:e4b-it-q8_0",
+      "digests": [
+        "3721c8128dc2e6cabed512039c22f63629c0ad6786b0fc852a9e4da47a6953f3"
+      ],
+      "size_gb": 9.02
+    }
+  },
+  "runs": [
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "suite": "judge",
+      "status": "complete",
+      "started_at": "2026-12-26T01:47:03.224127+00:00",
+      "finished_at": "2026-12-26T02:00:53.387583+00:00",
+      "schema": 2,
+      "grader_version_at_run": 4,
+      "commit": "5993eaa9423429b100d5ed9fe872e706a548ffcb",
+      "runner_hostname": "Mini",
+      "ollama_hostname": "Mini",
+      "ollama_version": "0.40.22",
+      "image": "ollama/ollama:latest sha256:4d163a3f3f90043e543906850b36d8bd5c1936e424013dd77d9c1b586459204c",
+      "server_env": {
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_IGPU_ENABLE": "1",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "6.8.0-149-generic",
+        "machine": "x86_64",
+        "cpu": "AMD Ryzen 5 5600G with Radeon Graphics",
+        "memory": {
+          "ram_total_kib": 61595440,
+          "ram_available_kib": 12510832,
+          "swap_total_kib": 16777212,
+          "swap_used_kib": 6176048
+        }
+      },
+      "think": "off",
+      "models": [
+        "q4",
+        "qat",
+        "q8"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        8192
+      ],
+      "trials_per_model": 180,
+      "planned": 540,
+      "recorded": 540,
+      "archive": "gemma4-e4b-judge-20261226T014703Z.tar.gz",
+      "sha256": "4cb1c2d3293d22c22a80f44e0c0b56dcf5810875ec5a83d2a3f03a63818d1d69",
+      "checksum_ok": true
+    }
+  ],
+  "summary": {
+    "Mini": {
+      "speed_rows": [],
+      "contexts": [],
+      "reference_context": null,
+      "by_context": {},
+      "quality_totals": {
+        "q4": {
+          "passed": 163,
+          "planned": 180,
+          "pass_pct": 90.6
+        },
+        "qat": {
+          "passed": 167,
+          "planned": 180,
+          "pass_pct": 92.8
+        },
+        "q8": {
+          "passed": 166,
+          "planned": 180,
+          "pass_pct": 92.2
+        }
+      },
+      "min_ram_available_gib": {
+        "q4": 18.21,
+        "qat": 17.81,
+        "q8": 15.0
+      },
+      "pareto_front": [],
+      "speed_source": "scored",
+      "aliases": [
+        "q4",
+        "qat",
+        "q8"
+      ],
+      "runs": [
+        "gemma4-e4b-judge-20261226T014703Z"
+      ],
+      "decisions": {
+        "q4": {
+          "run_id": "gemma4-e4b-judge-20261226T014703Z",
+          "alias": "q4",
+          "ladder": "every set",
+          "planned": 180,
+          "right": 163,
+          "too_low": 7,
+          "too_high": 10,
+          "off_by_two": 5,
+          "no_answer": 0,
+          "hardest_right": 35,
+          "hardest_planned": 42,
+          "median_s": 1.49,
+          "p95_s": 2.77,
+          "max_s": 3.0,
+          "limit_s": 4.0,
+          "in_time": 180,
+          "right_in_time": 163,
+          "first_request_s": 8.46,
+          "vram_gib": 0.51
+        },
+        "qat": {
+          "run_id": "gemma4-e4b-judge-20261226T014703Z",
+          "alias": "qat",
+          "ladder": "every set",
+          "planned": 180,
+          "right": 167,
+          "too_low": 10,
+          "too_high": 3,
+          "off_by_two": 5,
+          "no_answer": 0,
+          "hardest_right": 32,
+          "hardest_planned": 42,
+          "median_s": 1.29,
+          "p95_s": 2.46,
+          "max_s": 2.74,
+          "limit_s": 4.0,
+          "in_time": 180,
+          "right_in_time": 167,
+          "first_request_s": 6.16,
+          "vram_gib": 3.07
+        },
+        "q8": {
+          "run_id": "gemma4-e4b-judge-20261226T014703Z",
+          "alias": "q8",
+          "ladder": "every set",
+          "planned": 180,
+          "right": 166,
+          "too_low": 10,
+          "too_high": 4,
+          "off_by_two": 4,
+          "no_answer": 0,
+          "hardest_right": 34,
+          "hardest_planned": 42,
+          "median_s": 1.41,
+          "p95_s": 2.62,
+          "max_s": 2.94,
+          "limit_s": 4.0,
+          "in_time": 180,
+          "right_in_time": 166,
+          "first_request_s": 6.62,
+          "vram_gib": 5.11
+        }
+      }
+    }
+  },
+  "speed": [],
+  "quality": [
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "kind": "decision",
+      "planned": 180,
+      "passed": 163,
+      "misformatted": 0,
+      "incorrect": 17,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 1.49
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "qat",
+      "kind": "decision",
+      "planned": 180,
+      "passed": 167,
+      "misformatted": 0,
+      "incorrect": 13,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 1.29
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q8",
+      "kind": "decision",
+      "planned": 180,
+      "passed": 166,
+      "misformatted": 0,
+      "incorrect": 14,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 1.41
+    }
+  ],
+  "comparisons": [
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "reference": "q8",
+      "tasks": 60,
+      "skipped_trials": 0,
+      "pass_pct": 90.6,
+      "reference_pass_pct": 92.2,
+      "tasks_better": 3,
+      "tasks_worse": 6,
+      "difference_points": -1.7,
+      "ci95_points": [
+        -8.7,
+        5.4
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "qat",
+      "reference": "q8",
+      "tasks": 60,
+      "skipped_trials": 0,
+      "pass_pct": 92.8,
+      "reference_pass_pct": 92.2,
+      "tasks_better": 3,
+      "tasks_worse": 1,
+      "difference_points": 0.6,
+      "ci95_points": [
+        -5.5,
+        6.6
+      ],
+      "verdict": "no measurable difference"
+    }
+  ],
+  "failures": [
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "trial": "clear-cutover@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "trial": "clear-rolling-protocol@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "trial": "neighbour-price-caller@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "trial": "volume-translation-keys@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "trial": "volume-assert-trap@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "trial": "volume-cache-get@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "medium"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "trial": "vague-lint@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "trial": "vague-failing-test@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "trial": "long-one-boundary@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "trial": "zh-double-charge@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "trial": "volume-translation-keys@no-high-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "medium"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "trial": "volume-cache-get@no-high-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "medium"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "trial": "vague-failing-test@no-high-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "xhigh"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "trial": "clear-cutover@no-medium-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "trial": "clear-rolling-protocol@no-medium-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "trial": "neighbour-slow-open@no-medium-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "xhigh"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "trial": "volume-translation-keys@no-medium-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "qat",
+      "trial": "clear-cutover@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "qat",
+      "trial": "clear-rolling-protocol@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "qat",
+      "trial": "neighbour-draft-loss@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "qat",
+      "trial": "volume-translation-keys@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "medium"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "qat",
+      "trial": "volume-cache-get@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "medium"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "qat",
+      "trial": "wording-sounds-easy@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "medium"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "qat",
+      "trial": "zh-double-charge@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "qat",
+      "trial": "volume-translation-keys@no-high-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "medium"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "qat",
+      "trial": "volume-cache-get@no-high-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "medium"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "qat",
+      "trial": "wording-sounds-easy@no-high-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "medium"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "qat",
+      "trial": "clear-cutover@no-medium-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "qat",
+      "trial": "clear-rolling-protocol@no-medium-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "qat",
+      "trial": "volume-translation-keys@no-medium-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q8",
+      "trial": "clear-route-space@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "low"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q8",
+      "trial": "clear-http-415@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "low"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q8",
+      "trial": "clear-cutover@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q8",
+      "trial": "clear-rolling-protocol@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q8",
+      "trial": "neighbour-draft-loss@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q8",
+      "trial": "volume-translation-keys@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q8",
+      "trial": "volume-cache-get@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "medium"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q8",
+      "trial": "vague-failing-test@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q8",
+      "trial": "zh-double-charge@all-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q8",
+      "trial": "volume-translation-keys@no-high-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "medium"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q8",
+      "trial": "volume-cache-get@no-high-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "medium"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q8",
+      "trial": "clear-cutover@no-medium-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q8",
+      "trial": "clear-rolling-protocol@no-medium-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q8",
+      "trial": "volume-translation-keys@no-medium-8192-r1",
+      "kind": "decision",
+      "outcome": "incorrect",
+      "excerpt": "high"
+    }
+  ],
+  "memory": [
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "min_ram_available_gib": 18.21,
+      "peak_swap_used_gib": 15.18,
+      "baseline_ram_available_gib": 21.45
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "qat",
+      "min_ram_available_gib": 17.81,
+      "peak_swap_used_gib": 13.22,
+      "baseline_ram_available_gib": 19.57
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q8",
+      "min_ram_available_gib": 15.0,
+      "peak_swap_used_gib": 12.6,
+      "baseline_ram_available_gib": 18.26
+    }
+  ],
+  "gaps": [],
+  "decisions": [
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "ladder": "all",
+      "planned": 60,
+      "right": 50,
+      "too_low": 4,
+      "too_high": 6,
+      "off_by_two": 2,
+      "no_answer": 0,
+      "hardest_right": 10,
+      "hardest_planned": 14,
+      "median_s": 1.5,
+      "p95_s": 2.99,
+      "max_s": 3.0,
+      "limit_s": 4.0,
+      "in_time": 60,
+      "right_in_time": 50,
+      "first_request_s": 8.46,
+      "vram_gib": 0.51
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "ladder": "no-high",
+      "planned": 60,
+      "right": 57,
+      "too_low": 1,
+      "too_high": 2,
+      "off_by_two": 2,
+      "no_answer": 0,
+      "hardest_right": 13,
+      "hardest_planned": 14,
+      "median_s": 1.49,
+      "p95_s": 2.76,
+      "max_s": 2.98,
+      "limit_s": 4.0,
+      "in_time": 60,
+      "right_in_time": 57,
+      "first_request_s": 8.46,
+      "vram_gib": 0.51
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "ladder": "no-medium",
+      "planned": 60,
+      "right": 56,
+      "too_low": 2,
+      "too_high": 2,
+      "off_by_two": 1,
+      "no_answer": 0,
+      "hardest_right": 12,
+      "hardest_planned": 14,
+      "median_s": 1.49,
+      "p95_s": 2.76,
+      "max_s": 2.98,
+      "limit_s": 4.0,
+      "in_time": 60,
+      "right_in_time": 56,
+      "first_request_s": 8.46,
+      "vram_gib": 0.51
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q4",
+      "ladder": "every set",
+      "planned": 180,
+      "right": 163,
+      "too_low": 7,
+      "too_high": 10,
+      "off_by_two": 5,
+      "no_answer": 0,
+      "hardest_right": 35,
+      "hardest_planned": 42,
+      "median_s": 1.49,
+      "p95_s": 2.77,
+      "max_s": 3.0,
+      "limit_s": 4.0,
+      "in_time": 180,
+      "right_in_time": 163,
+      "first_request_s": 8.46,
+      "vram_gib": 0.51
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "qat",
+      "ladder": "all",
+      "planned": 60,
+      "right": 53,
+      "too_low": 6,
+      "too_high": 1,
+      "off_by_two": 2,
+      "no_answer": 0,
+      "hardest_right": 8,
+      "hardest_planned": 14,
+      "median_s": 1.3,
+      "p95_s": 2.66,
+      "max_s": 2.74,
+      "limit_s": 4.0,
+      "in_time": 60,
+      "right_in_time": 53,
+      "first_request_s": 6.16,
+      "vram_gib": 3.07
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "qat",
+      "ladder": "no-high",
+      "planned": 60,
+      "right": 57,
+      "too_low": 2,
+      "too_high": 1,
+      "off_by_two": 2,
+      "no_answer": 0,
+      "hardest_right": 12,
+      "hardest_planned": 14,
+      "median_s": 1.29,
+      "p95_s": 2.46,
+      "max_s": 2.66,
+      "limit_s": 4.0,
+      "in_time": 60,
+      "right_in_time": 57,
+      "first_request_s": 6.16,
+      "vram_gib": 3.07
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "qat",
+      "ladder": "no-medium",
+      "planned": 60,
+      "right": 57,
+      "too_low": 2,
+      "too_high": 1,
+      "off_by_two": 1,
+      "no_answer": 0,
+      "hardest_right": 12,
+      "hardest_planned": 14,
+      "median_s": 1.29,
+      "p95_s": 2.46,
+      "max_s": 2.66,
+      "limit_s": 4.0,
+      "in_time": 60,
+      "right_in_time": 57,
+      "first_request_s": 6.16,
+      "vram_gib": 3.07
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "qat",
+      "ladder": "every set",
+      "planned": 180,
+      "right": 167,
+      "too_low": 10,
+      "too_high": 3,
+      "off_by_two": 5,
+      "no_answer": 0,
+      "hardest_right": 32,
+      "hardest_planned": 42,
+      "median_s": 1.29,
+      "p95_s": 2.46,
+      "max_s": 2.74,
+      "limit_s": 4.0,
+      "in_time": 180,
+      "right_in_time": 167,
+      "first_request_s": 6.16,
+      "vram_gib": 3.07
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q8",
+      "ladder": "all",
+      "planned": 60,
+      "right": 51,
+      "too_low": 7,
+      "too_high": 2,
+      "off_by_two": 2,
+      "no_answer": 0,
+      "hardest_right": 9,
+      "hardest_planned": 14,
+      "median_s": 1.42,
+      "p95_s": 2.82,
+      "max_s": 2.94,
+      "limit_s": 4.0,
+      "in_time": 60,
+      "right_in_time": 51,
+      "first_request_s": 6.62,
+      "vram_gib": 5.11
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q8",
+      "ladder": "no-high",
+      "planned": 60,
+      "right": 58,
+      "too_low": 1,
+      "too_high": 1,
+      "off_by_two": 1,
+      "no_answer": 0,
+      "hardest_right": 13,
+      "hardest_planned": 14,
+      "median_s": 1.41,
+      "p95_s": 2.62,
+      "max_s": 2.81,
+      "limit_s": 4.0,
+      "in_time": 60,
+      "right_in_time": 58,
+      "first_request_s": 6.62,
+      "vram_gib": 5.11
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q8",
+      "ladder": "no-medium",
+      "planned": 60,
+      "right": 57,
+      "too_low": 2,
+      "too_high": 1,
+      "off_by_two": 1,
+      "no_answer": 0,
+      "hardest_right": 12,
+      "hardest_planned": 14,
+      "median_s": 1.4,
+      "p95_s": 2.61,
+      "max_s": 2.81,
+      "limit_s": 4.0,
+      "in_time": 60,
+      "right_in_time": 57,
+      "first_request_s": 6.62,
+      "vram_gib": 5.11
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "alias": "q8",
+      "ladder": "every set",
+      "planned": 180,
+      "right": 166,
+      "too_low": 10,
+      "too_high": 4,
+      "off_by_two": 4,
+      "no_answer": 0,
+      "hardest_right": 34,
+      "hardest_planned": 42,
+      "median_s": 1.41,
+      "p95_s": 2.62,
+      "max_s": 2.94,
+      "limit_s": 4.0,
+      "in_time": 180,
+      "right_in_time": 166,
+      "first_request_s": 6.62,
+      "vram_gib": 5.11
+    }
+  ],
+  "decision_misses": [
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "clear-route-space",
+      "ladder": "all",
+      "accept": [
+        "medium"
+      ],
+      "answers": {
+        "q4": "medium",
+        "qat": "medium",
+        "q8": "low"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "clear-http-415",
+      "ladder": "all",
+      "accept": [
+        "medium"
+      ],
+      "answers": {
+        "q4": "medium",
+        "qat": "medium",
+        "q8": "low"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "clear-cutover",
+      "ladder": "all",
+      "accept": [
+        "xhigh"
+      ],
+      "answers": {
+        "q4": "high",
+        "qat": "high",
+        "q8": "high"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "clear-rolling-protocol",
+      "ladder": "all",
+      "accept": [
+        "xhigh"
+      ],
+      "answers": {
+        "q4": "high",
+        "qat": "high",
+        "q8": "high"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "neighbour-price-caller",
+      "ladder": "all",
+      "accept": [
+        "medium"
+      ],
+      "answers": {
+        "q4": "high",
+        "qat": "medium",
+        "q8": "medium"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "neighbour-draft-loss",
+      "ladder": "all",
+      "accept": [
+        "xhigh"
+      ],
+      "answers": {
+        "q4": "xhigh",
+        "qat": "high",
+        "q8": "high"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "volume-translation-keys",
+      "ladder": "all",
+      "accept": [
+        "low"
+      ],
+      "answers": {
+        "q4": "high",
+        "qat": "medium",
+        "q8": "high"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "volume-assert-trap",
+      "ladder": "all",
+      "accept": [
+        "low",
+        "medium"
+      ],
+      "answers": {
+        "q4": "high",
+        "qat": "medium",
+        "q8": "medium"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "volume-cache-get",
+      "ladder": "all",
+      "accept": [
+        "xhigh"
+      ],
+      "answers": {
+        "q4": "medium",
+        "qat": "medium",
+        "q8": "medium"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "vague-lint",
+      "ladder": "all",
+      "accept": [
+        "low",
+        "medium"
+      ],
+      "answers": {
+        "q4": "high",
+        "qat": "low",
+        "q8": "low"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "vague-failing-test",
+      "ladder": "all",
+      "accept": [
+        "medium"
+      ],
+      "answers": {
+        "q4": "high",
+        "qat": "medium",
+        "q8": "high"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "wording-sounds-easy",
+      "ladder": "all",
+      "accept": [
+        "xhigh"
+      ],
+      "answers": {
+        "q4": "xhigh",
+        "qat": "medium",
+        "q8": "xhigh"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "long-one-boundary",
+      "ladder": "all",
+      "accept": [
+        "medium"
+      ],
+      "answers": {
+        "q4": "high",
+        "qat": "medium",
+        "q8": "medium"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "zh-double-charge",
+      "ladder": "all",
+      "accept": [
+        "xhigh"
+      ],
+      "answers": {
+        "q4": "high",
+        "qat": "high",
+        "q8": "high"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "volume-translation-keys",
+      "ladder": "no-high",
+      "accept": [
+        "low"
+      ],
+      "answers": {
+        "q4": "medium",
+        "qat": "medium",
+        "q8": "medium"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "volume-cache-get",
+      "ladder": "no-high",
+      "accept": [
+        "xhigh"
+      ],
+      "answers": {
+        "q4": "medium",
+        "qat": "medium",
+        "q8": "medium"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "vague-failing-test",
+      "ladder": "no-high",
+      "accept": [
+        "medium"
+      ],
+      "answers": {
+        "q4": "xhigh",
+        "qat": "medium",
+        "q8": "medium"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "wording-sounds-easy",
+      "ladder": "no-high",
+      "accept": [
+        "xhigh"
+      ],
+      "answers": {
+        "q4": "xhigh",
+        "qat": "medium",
+        "q8": "xhigh"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "clear-cutover",
+      "ladder": "no-medium",
+      "accept": [
+        "xhigh"
+      ],
+      "answers": {
+        "q4": "high",
+        "qat": "high",
+        "q8": "high"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "clear-rolling-protocol",
+      "ladder": "no-medium",
+      "accept": [
+        "xhigh"
+      ],
+      "answers": {
+        "q4": "high",
+        "qat": "high",
+        "q8": "high"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "neighbour-slow-open",
+      "ladder": "no-medium",
+      "accept": [
+        "high"
+      ],
+      "answers": {
+        "q4": "xhigh",
+        "qat": "high",
+        "q8": "high"
+      }
+    },
+    {
+      "run_id": "gemma4-e4b-judge-20261226T014703Z",
+      "case": "volume-translation-keys",
+      "ladder": "no-medium",
+      "accept": [
+        "low"
+      ],
+      "answers": {
+        "q4": "high",
+        "qat": "high",
+        "q8": "high"
+      }
+    }
+  ]
+}
