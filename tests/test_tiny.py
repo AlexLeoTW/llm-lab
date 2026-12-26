@@ -1,8 +1,10 @@
+import dataclasses
+import json
 import re
 
 import pytest
 
-from lab import grading, model, short, trials
+from lab import facts, grading, latency, model, report, runner, runs, short, trials
 from lab.cases import SETS, tiny
 
 TITLES = tiny.load("titles.toml")
@@ -118,3 +120,54 @@ def test_saved_runs_use_corrected_labels():
     assert grading.grade(saved, record) == "passed"
     saved["payload"]["messages"][1]["content"] += " changed"
     assert grading.grade(saved, record) == "incorrect"
+
+
+# --- latency -------------------------------------------------------------------
+
+def saved(walls, content="Tests pass", **extra):
+    """A caption run with one reply per time; None is a failed request."""
+    planned = [{"id": str(i), "kind": "caption", "case": "x", "expected": {"must": ["tests"], "never": []}, "limit_s": 15.0,
+                "payload": {"messages": [{"role": "user", "content": "x"}]}} for i in range(len(walls))]
+    records = {str(i): {"trial_id": str(i), "error": "boom"} if wall is None else
+               {"trial_id": str(i), "wall_seconds": wall, "response": {"message": {"content": content, **extra}}}
+               for i, wall in enumerate(walls)}
+    return runs.ModelRun("a", "a", "a", {"first_request": {"wall_seconds": 2.184}}, records), planned
+
+
+def test_latency_counts_late_failed_and_leaked():
+    row = latency.score(*saved([0.2, 15.0, 15.1, None]))
+    assert (row["planned"], row["passed"], row["late"], row["leaked"]) == (4, 3, 2, 0)
+    assert (row["first_request_s"], row["median_s"], row["p95_s"], row["max_s"]) == (2.18, 15.0, 15.1, 15.1)
+    assert latency.score(*saved([0.2], thinking="Hmm"))["leaked"] == 1
+    assert latency.score(*saved([0.2]), cold=False)["first_request_s"] is None
+    assert latency.score(*saved([None]))["median_s"] is None
+    twenty = latency.score(*saved([*[0.1] * 19, 9.0]))
+    assert (twenty["p95_s"], twenty["max_s"]) == (0.1, 9.0)
+
+
+def test_bench_times_the_first_request_apart(fake_ollama, tmp_path):
+    from lab.ollama import Ollama
+    base = model.load("qwen4")
+    alias, candidate = next(iter(base.candidates.items()))
+    block = dataclasses.replace(next(iter(base.suites.values())).blocks[0], cases=("omp-title", "omp-caption"),
+                                contexts=(32768,), output=1024, repeats=1, options={}, params={})
+    suite = dataclasses.replace(next(iter(base.suites.values())), blocks=(block,))
+    fake_ollama.add(candidate.tag)
+    fake_ollama.reply = lambda endpoint, payload: {"message": {"role": "assistant", "content": "none"}}
+    planned = trials.build(base, suite)
+    manifest = {"digest": fake_ollama.models[candidate.tag]["digest"]}
+    assert runner.run_model(Ollama(fake_ollama.url), candidate, {"manifest": manifest}, planned, False, tmp_path, lambda *_: None)
+    asked = [p for e, p in fake_ollama.requests if e == "chat" and p.get("keep_alive") != 0]
+    assert len(asked) == len(planned) + 1 and asked[0] == asked[1]
+
+    files = {f"{alias}/{p.name}": p.read_bytes() for p in (tmp_path / alias).iterdir()}
+    metadata = json.loads(files[f"{alias}/model.json"])
+    records = {r["trial_id"]: r for r in map(json.loads, files[f"{alias}/results.jsonl"].decode().splitlines())}
+    info = {"run_id": "r", "suite": "title", "status": "complete", "started_at": "2026-12-26T00:00:00", "models": {alias: candidate.tag}}
+    run = runs.Run("r", base.name, "title", info, planned, {alias: runs.ModelRun(alias, candidate.tag, alias, metadata, records)})
+    f = facts.compute(dataclasses.replace(base, summary_runs=()), [run])
+    title, caption = f["short_jobs"]
+    assert title["passed"] == 5 and title["planned"] == 41 and title["late"] is None and title["first_request_s"] is not None
+    assert caption["planned"] == 29 and caption["late"] == 0 and caption["first_request_s"] is None
+    text = "\n".join([*report.block_glance(f), *report.block_results(f)])
+    assert text.count("| title | 5/41 |") == 3 and "0 (over 15 s)" in text

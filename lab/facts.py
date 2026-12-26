@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections import Counter
 from statistics import median
 
-from . import compare, decisions, grading
+from . import compare, decisions, grading, latency
 from .model import Family
 from .runs import Run, trial_context
 
@@ -97,7 +97,7 @@ def compute(family: Family, runs: list[Run]) -> dict:
     labels = {a: c.label for a, c in family.candidates.items()}
     speed, quality, failures, memory, gaps = [], [], [], [], []
     run_entries = []
-    judged, misses = [], []
+    judged, misses, short_jobs = [], [], []
     digests: dict[str, set] = {}
     sizes: dict[str, int] = {}
 
@@ -139,6 +139,7 @@ def compute(family: Family, runs: list[Run]) -> dict:
         misses += decisions.misses(run, order)
         for alias, model in run.models.items():
             judged += decisions.rows(run, alias)
+            short_jobs += latency.rows(run, alias)
             if model.digest:
                 digests.setdefault(alias, set()).add(model.digest)
             if model.size_bytes:
@@ -206,6 +207,8 @@ def compute(family: Family, runs: list[Run]) -> dict:
         summary[name] |= {"aliases": aliases, "runs": ids}
         if totals := latest_decisions(pick(judged), ids):
             summary[name]["decisions"] = totals
+        if jobs := latency.latest(pick(short_jobs), ids):
+            summary[name]["short_jobs"] = jobs
     ran_on = {run.ollama_hostname.casefold() for run in runs if run.ollama_hostname}
     for serve in family.serve.values():
         if runs and serve.host not in ran_on:
@@ -220,6 +223,7 @@ def compute(family: Family, runs: list[Run]) -> dict:
         "comparisons": comparisons, "failures": failures,
         "memory": memory, "gaps": gaps,
         **({"decisions": judged, "decision_misses": misses} if judged else {}),
+        **({"short_jobs": short_jobs} if short_jobs else {}),
         **({"role": {"host": family.role.host, "needs": list(family.role.needs), "pick": family.role.pick,
                      "quants": {a: "/".join(m) for a, m in family.role.members.items()}}} if family.role else {}),
     }

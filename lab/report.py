@@ -83,6 +83,8 @@ def block_glance(f: dict) -> list[str]:
 
 
 def glance(f: dict, s: dict) -> list[str]:
+    if s.get("short_jobs"):
+        return [*short_job_table(f, s["short_jobs"]), "", SHORT_JOB_NOTE, "", *glance_speed(f, s)]
     if not s.get("decisions"):
         return glance_speed(f, s)
     lines = glance_decisions(f, s)
@@ -91,6 +93,20 @@ def glance(f: dict, s: dict) -> list[str]:
 
 DECISION_NOTE = ("**Too low** means too little thinking for the task, the worse mistake. **Off by 2+** counts answers two or "
                  "more levels from a right one, in either direction. Times cover answers that name a level.")
+
+
+SHORT_JOB_NOTE = ("Titles and captions as OMP asks its `tiny` model for them. The first request includes loading the model, which "
+                  "may still be in the disk cache; the other times are for a loaded model. **Late** counts captions with no "
+                  "reply in time, failed requests included; OMP drops them. Titles have no limit. **Leaked reasoning** counts "
+                  "replies that hold reasoning although thinking was off.")
+
+
+def short_job_table(f: dict, jobs: list[dict]) -> list[str]:
+    rows = [[f["candidates"][j["alias"]]["label"], j["kind"], f"{j['passed']}/{j['planned']}", num(j["first_request_s"]),
+             num(j["median_s"]), num(j["p95_s"]), num(j["max_s"]),
+             "—" if j["late"] is None else f"{j['late']} (over {j['limit_s']:g} s)", j["leaked"]] for j in jobs]
+    return table(["Candidate", "Job", "Passed", "First request s", "Median s", "95% within s", "Slowest s", "Late",
+                  "Leaked reasoning"], rows, "ll" + "r" * 7)
 
 
 def glance_decisions(f: dict, s: dict) -> list[str]:
@@ -173,6 +189,8 @@ def block_results(f: dict) -> list[str]:
                     ["Candidate", "Context", "Allocated", "Responses", "Input tok", "Output tok",
                      "Prefill t/s", "Decode t/s", "Load s", "Wall s", "VRAM GiB", "GPU"], rows) + [""]
         lines += decision_results(f, run["run_id"], labels)
+        if jobs := [j for j in f.get("short_jobs", []) if j["run_id"] == run["run_id"]]:
+            lines += ["**Titles and captions**, time per reply", "", *short_job_table(f, jobs), ""]
         quality = [q for q in f["quality"] if q["run_id"] == run["run_id"] and q["kind"] != "decision"]
         if quality:
             rows = [[labels.get(q["alias"], q["alias"]), q["kind"], f"{q['passed']}/{q['planned']}", q["misformatted"],
