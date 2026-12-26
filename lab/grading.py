@@ -5,7 +5,8 @@ from __future__ import annotations
 import json
 import re
 
-from . import workspace
+from . import short, workspace
+from .cases import tiny
 
 # v2: legacy benchmarks/grading.py. v3: same rules, answer_format "answer-key".
 # v4: a right value in the wrong format is "misformatted", not incorrect or malformed.
@@ -101,6 +102,8 @@ def grade(trial: dict, record: dict) -> str | None:
         return "malformed" if level is None else "passed" if level in trial["accept"] else "incorrect"
     if response.get("done_reason") == "length":
         return "truncated"
+    if trial["kind"] in ("title", "caption"):
+        return short.grade({**trial, "expected": tiny.labels(trial)}, response)
     if trial["kind"] == "agent":
         return grade_agent(trial, record)
     if trial["kind"] == "tool":

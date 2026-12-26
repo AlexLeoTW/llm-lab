@@ -1,0 +1,371 @@
+# First messages for the OMP title suite, with the words a good title must contain.
+#
+# message  what the user typed, without what OMP would strip: no fenced code, no paired tags,
+#          at most 2,000 characters.
+#          One that starts with <chat> is OMP's summary of a conversation, sent when it renames a session.
+# must     every group has to be matched; "a|b" accepts either. Matching ignores case and
+#          finds parts of words, so "reconnect" also matches "reconnecting".
+# good     a title that passes; checked by the tests, never sent to the model
+# none     true when there is nothing to name yet, so the right answer is no title
+#
+# A title must also have 3 to 6 words. All messages are invented.
+
+# --- plain: one clear request ------------------------------------------------------------------
+
+[[case]]
+id = "plain-dark-mode"
+message = "add a dark mode toggle to the settings page, it should remember the choice"
+must = ["dark mode|dark-mode|dark theme"]
+good = "Add dark mode toggle to settings"
+
+[[case]]
+id = "plain-csv-import"
+message = "Importing a CSV with a semicolon delimiter puts the whole row into the first column. Please fix."
+must = ["csv", "semicolon|delimiter"]
+good = "Fix semicolon delimiter in CSV import"
+
+[[case]]
+id = "plain-upgrade-postgres"
+message = "we need to move from postgres 16 to 18 before the end of the month, what do we have to change"
+must = ["postgres", "18|upgrade|migrat|move"]
+good = "Upgrade Postgres 16 to 18"
+
+[[case]]
+id = "plain-slow-search"
+message = "search got really slow since last week, like 4 seconds for a simple product name. can you find out why"
+must = ["search", "slow|speed|latency|performance"]
+good = "Investigate slow product search"
+
+[[case]]
+id = "plain-readme"
+message = "write a short README for this repo, mostly how to install and run it"
+must = ["readme"]
+good = "Write README with install steps"
+
+[[case]]
+id = "plain-explain-auth"
+message = "how does the login flow work in this app? I want to understand it before I touch it"
+must = ["login|auth"]
+good = "Explain the login flow"
+
+[[case]]
+id = "plain-remove-lodash"
+message = "Get rid of lodash. We only use debounce and groupBy."
+must = ["lodash"]
+good = "Remove lodash dependency"
+
+[[case]]
+id = "plain-email-typo"
+message = "the welcome email says 'recieve' instead of 'receive'"
+must = ["email|typo"]
+good = "Fix typo in welcome email"
+
+[[case]]
+id = "plain-backup"
+message = "Set up a nightly backup of the photo library to the NAS, and keep the last 14 copies."
+must = ["backup|back up"]
+good = "Set up nightly photo library backup"
+
+[[case]]
+id = "plain-flaky-ci"
+message = "CI fails about one run in five on the checkout e2e test and passes when I rerun it. Make it stable."
+must = ["checkout|e2e|flaky", "test"]
+good = "Stabilize flaky checkout e2e test"
+
+# --- named: the name of a component, file, or tool has to survive ------------------------------
+
+[[case]]
+id = "named-tokenbucket"
+message = "TokenBucket lets one extra request through when two threads call take() at the same time"
+must = ["tokenbucket|token bucket"]
+good = "Fix TokenBucket race in take()"
+
+[[case]]
+id = "named-usedraftstore"
+message = "useDraftStore loses the draft when you switch accounts, it should keep one draft per account"
+must = ["draft"]
+good = "Keep useDraftStore drafts per account"
+
+[[case]]
+id = "named-quillfs"
+message = "Can you add a --dry-run flag to quillfs prune? It should list what it would delete."
+must = ["dry-run|dry run", "quillfs|prune"]
+good = "Add --dry-run flag to quillfs prune"
+
+[[case]]
+id = "named-caddy"
+message = "Caddy returns 502 for grafana after the reboot but every other service is fine"
+must = ["grafana|caddy", "502|caddy|error"]
+good = "Fix Caddy 502 for Grafana"
+
+[[case]]
+id = "named-invoice-pdf"
+message = "InvoiceRenderer cuts off the last line item when the invoice goes over two pages"
+must = ["invoice"]
+good = "Fix InvoiceRenderer cutting last line item"
+
+[[case]]
+id = "named-tls-helm"
+message = "bump the cert-manager helm chart to 1.21 and check whether any of our values were renamed"
+must = ["cert-manager|cert manager"]
+good = "Bump cert-manager chart to 1.21"
+
+# --- code: the request sits next to code, traces, or logs --------------------------------------
+
+[[case]]
+id = "code-traceback"
+message = """
+Traceback (most recent call last):
+  File "/srv/app/workers/thumbs.py", line 88, in make_thumbnail
+    image = Image.open(BytesIO(blob))
+  File "/usr/lib/python3/dist-packages/PIL/Image.py", line 3339, in open
+    raise UnidentifiedImageError(msg)
+PIL.UnidentifiedImageError: cannot identify image file <_io.BytesIO object at 0x7f1c2c0e5d00>
+
+happens for every HEIC upload from iphones"""
+must = ["heic|thumbnail|image"]
+good = "Fix thumbnails for HEIC uploads"
+
+[[case]]
+id = "code-ts-error"
+message = """
+src/billing/proration.ts:41:18 - error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+41   const plan = findPlan(account.planId);
+make tsc pass without a non-null assertion pls"""
+must = ["proration|planid|findplan|tsc|type|ts2345"]
+good = "Fix type error in proration.ts"
+
+[[case]]
+id = "code-sql"
+message = "This takes 9s: `SELECT * FROM orders o JOIN order_lines l ON l.order_id = o.id WHERE o.customer_id = $1 ORDER BY o.created_at DESC LIMIT 20`. orders has 40M rows. What index do I need?"
+must = ["order", "index|query|slow|speed|optimi"]
+good = "Add index for slow orders query"
+
+[[case]]
+id = "code-log-json"
+message = 'getting tons of these since the deploy: {"level":"error","svc":"notifier","msg":"dial tcp redis:6379: connect: connection refused"} can you check what changed'
+must = ["notifier|redis|connection"]
+good = "Investigate notifier connection refused errors"
+
+[[case]]
+id = "code-regex"
+message = "`/^[\\w.]+@[\\w.]+$/` rejects addresses with a plus sign like jo+news@example.com, make the signup form accept them"
+must = ["email|address|plus|signup|sign-up|regex"]
+good = "Accept plus signs in signup emails"
+
+[[case]]
+id = "code-diff"
+message = """
+review this before I push
+
+-  const ttl = 60 * 60;
++  const ttl = config.sessionTtl ?? 3600;
+   await redis.set(key, value, { EX: ttl });"""
+must = ["session|ttl|redis"]
+good = "Review configurable session TTL change"
+
+[[case]]
+id = "code-config"
+message = "in docker-compose.yml the healthcheck for `db` runs `pg_isready -U postgres` but our user is `shop`, so the api never starts. fix it"
+must = ["healthcheck|health check"]
+good = "Fix db healthcheck user in Compose"
+
+# --- steps: several steps or remarks that serve one goal ---------------------------------------
+
+[[case]]
+id = "steps-oauth"
+message = """
+1. add a google oauth client
+2. store the refresh token encrypted
+3. show a "sign in with google" button on the login page
+4. link the account if the email already exists"""
+must = ["google"]
+good = "Add Google sign-in"
+
+[[case]]
+id = "steps-rename-api"
+message = "First rename /v1/items to /v1/products, then update the client, then the docs, and leave a redirect from the old path for one release."
+must = ["items|products"]
+good = "Rename items endpoint to products"
+
+[[case]]
+id = "steps-chatty"
+message = "ok so yesterday I tried the thing with the queue and it kind of worked but then Sam said we shouldn't add another service, which is fair. so: let's just send the password reset mails from a cron job instead"
+must = ["password reset|reset", "mail|cron"]
+good = "Send password reset mails via cron"
+
+[[case]]
+id = "steps-not-this"
+message = "don't touch the mobile app. In the web client, the date picker shows the week starting on Sunday, for our German users it has to be Monday"
+must = ["date picker|datepicker|week|monday|calendar"]
+good = "Start date picker week on Monday"
+
+# --- long: near the 2,000-character limit, or cut by OMP ---------------------------------------
+
+[[case]]
+id = "long-migration"
+message = """
+Background first, since you have not seen this project before. We run a small booking system for four climbing gyms. Each gym has its own opening hours, its own course calendar, and its own list of trainers, and all of that has grown over about six years. The original author kept everything in one table called slots, with a type column that says whether a row is an opening hour, a course, a private lesson, or a blocked period for maintenance. That was fine for one gym and a few hundred rows.
+
+Now there are about three million rows, most of them expired opening hours from past years, and three different places in the code that filter by type in slightly different ways. The front desk staff notice it mostly on Monday mornings, when the weekly overview takes up to twenty seconds to open. We already tried a bigger database server, and that helped for about two months. We also tried caching the overview, but trainers change their availability all the time, so the cache was wrong more often than it was right, and people lost trust in it.
+
+There are a few constraints. We cannot take the system offline for more than ten minutes, because the gyms open at six and close at midnight, and the nightly billing job runs in between. The mobile app reads from the same API and is updated by a different team, so the API responses have to keep their current shape for now. The reporting exports read the table directly, and nobody is quite sure which of them are still in use.
+
+What I would like you to do is split the slots table into separate tables for opening hours, courses, lessons, and blocked periods, with a migration that can run while the system is online. Please start by reading the schema and the three places that query it, then propose an order of steps before you change anything. Do not worry about the old rows for now, we will archive them separately."""
+must = ["slots|table", "split|separate|migrat"]
+good = "Split slots table into separate tables"
+
+[[case]]
+id = "long-buried"
+message = """
+Here is what I noticed while using the app this week, roughly in order. The new sidebar is good, please leave it alone. The icons are a bit small on my laptop but fine on the big screen, so that is probably just me. The font change is also good. I like that the tabs keep their order now.
+
+The onboarding screens still mention the old product name in one place, but marketing wants to rewrite those texts anyway, so do not spend time on them. The same goes for the pricing page. Keyboard shortcuts work everywhere I tried them, including in the editor and in the file list, and the shortcut overview finally matches what they do.
+
+I also tested the offline mode on the train. It opened quickly, showed the right documents, and marked the ones that were not downloaded. Editing worked too. Comments were greyed out, which I think is what we agreed on. When the connection came back, the status in the corner changed to online after a few seconds.
+
+But then, and this is the one thing I need you to fix today, all edits I had made offline were gone after the sync. The documents went back to the version from before the train ride, with no warning and no conflict copy. I tried it again at home with the network cable pulled, and it happened every time. The server log shows the upload arriving with an older revision number and being ignored.
+
+Everything else can wait. The printing dialog is slow, but it always was. Export to PDF looks right."""
+must = ["offline|sync", "edit|lost|losing|loss|sync"]
+good = "Fix lost offline edits after sync"
+
+[[case]]
+id = "long-cut"
+message = """
+Our release notes are written by hand, and every time something is missing. I would like a script that builds them from the merged pull requests since the last tag, grouped by label, with the author and a link. Below is the full list from the last release, so you can see the style we use.
+
+- Fixed the map jumping back to the start when a marker is opened twice (maps)
+- Added a filter for archived trips to the overview (trips)
+- Fixed the wrong currency symbol in the yearly summary (reports)
+- Changed the default sort order of trips to newest first (trips)
+- Added Portuguese and Finnish translations (i18n)
+- Fixed a crash when a trip has no end date (trips)
+- Removed the old import wizard, which nobody used any more (import)
+- Fixed the time zone of flights that cross midnight (flights)
+- Added a warning before deleting a shared trip (sharing)
+- Fixed the invitation mail for addresses with capital letters (sharing)
+- Changed the photo upload to keep the original file name (photos)
+- Fixed rotated photos from some Android phones (photos)
+- Added a setting to hide the weather widget (settings)
+- Fixed the settings page scrolling to the top after saving (settings)
+[… 2714 chars omitted …]
+- Fixed the empty state of the packing list on small screens (lists)
+- Added drag and drop to the packing list (lists)
+- Fixed duplicate reminders after changing the departure time (reminders)
+- Changed reminder mails to use the language of the recipient (reminders)
+- Fixed the calendar export for trips longer than a month (calendar)
+
+Put the script in tools/ and make it print Markdown to standard output. No new dependencies please, we only have Python there."""
+must = ["release note|changelog"]
+good = "Generate release notes from pull requests"
+
+# --- chat: OMP renames the session from a conversation -----------------------------------------
+
+[[case]]
+id = "chat-same-task"
+message = """
+<chat>
+<user>
+the avatar upload fails for files over 2 MB, can you raise the limit to 10
+</user>
+
+<assistant>
+The limit is set in two places: nginx (`client_max_body_size`) and the upload route. I'll change both and add a test.
+
+<think>
+nginx answers 413 before the app sees the request.
+</think>
+</assistant>
+</chat>"""
+must = ["avatar|upload", "limit|10|size"]
+good = "Raise avatar upload size limit"
+
+[[case]]
+id = "chat-moved-on"
+message = """
+<chat>
+<user>
+which node version do we run in production?
+</user>
+
+<assistant>
+Node 24, set in the Dockerfile.
+</assistant>
+
+<user>
+ok. different topic: the webhook handler processes the same event twice when the provider retries. make it idempotent
+</user>
+
+<assistant>
+I'll store the event id with a unique constraint and return early when it already exists.
+</assistant>
+</chat>"""
+must = ["webhook", "idempoten|twice|duplicate|dedup"]
+good = "Make webhook handler idempotent"
+
+[[case]]
+id = "chat-assistant-noise"
+message = """
+<chat>
+<user>
+rotate the logs of the import service, they fill the disk every few weeks
+</user>
+
+<assistant>
+I found logging in `import/main.go`. While reading I also saw an unused metrics endpoint, a stale TODO about retries, and a deprecated flag. I'll leave those alone and add a logrotate config.
+
+<think>
+The metrics endpoint looks dead. Not part of this.
+</think>
+</assistant>
+</chat>"""
+must = ["log"]
+good = "Rotate import service logs"
+
+# --- zh: Traditional Chinese; an English or a Chinese title is fine ----------------------------
+
+[[case]]
+id = "zh-countdown"
+message = "幫我把登入頁面的驗證碼倒數計時改成 60 秒"
+must = ["驗證碼|倒數|verif|otp|code|countdown", "60"]
+good = "驗證碼倒數改為 60 秒"
+
+[[case]]
+id = "zh-timezone"
+message = "訂單列表的時間顯示成 UTC，要改成台北時間，匯出的 Excel 也一樣"
+must = ["時間|時區|台北|time|taipei|utc"]
+good = "Show order times in Taipei time"
+
+[[case]]
+id = "zh-docker"
+message = "docker build 每次都重新下載 npm 套件，要十分鐘，可以讓它用快取嗎"
+must = ["docker|npm|build", "快取|cache|caching"]
+good = "Cache npm packages in Docker build"
+
+# --- vague: nothing to name yet ----------------------------------------------------------------
+
+[[case]]
+id = "vague-fix-this"
+message = "can you fix this"
+none = true
+
+[[case]]
+id = "vague-still-broken"
+message = "it's still not working"
+none = true
+
+[[case]]
+id = "vague-question"
+message = "I have a question about the project"
+none = true
+
+[[case]]
+id = "vague-continue"
+message = "go on with what we did yesterday"
+none = true
+
+[[case]]
+id = "vague-gibberish"
+message = "asdf jkl qwer"
+none = true

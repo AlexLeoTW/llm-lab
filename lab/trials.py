@@ -36,7 +36,12 @@ def _trial(case: cases.Case, set_name: str, context: int, repeat: int, options: 
         if case.images:
             # Base64 in the payload, so trials.jsonl archives the exact image sent.
             message["images"] = [b64encode(image).decode("ascii") for image in case.images]
-        payload = {"messages": [message], "options": options}
+        messages = [message]
+        if case.system is not None:
+            messages.insert(0, {"role": "system", "content": case.system})
+        if case.opening is not None:
+            messages.append({"role": "assistant", "content": case.opening})
+        payload = {"messages": messages, "options": options}
         if case.tools:
             payload["tools"] = list(case.tools)
     trial = {
@@ -55,4 +60,6 @@ def _trial(case: cases.Case, set_name: str, context: int, repeat: int, options: 
     if case.kind == "decision":
         # The same prompt on several ladders is one task, so they share a case name.
         trial |= {key: case.meta[key] for key in ("case", "ladder", "levels", "accept", "limit_s")}
+    elif "limit_s" in case.meta:
+        trial["limit_s"] = case.meta["limit_s"]
     return trial

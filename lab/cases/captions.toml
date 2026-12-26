@@ -1,0 +1,673 @@
+# Steps of a coding agent for the OMP caption suite, with what a caption must and must not say.
+#
+# text    what the agent said before its tool calls
+# calls   the tool calls: tool, arg (its main argument), why (the purpose OMP shows), result,
+#         and error = true when the call failed. lab/cases/tiny.py renders them the way OMP does.
+# must    every group has to be matched; "a|b" accepts either. Matching ignores case and finds
+#         parts of words.
+# never   patterns (regular expressions, ignoring case) that make the caption false
+# good    a caption that passes; checked by the tests, never sent to the model
+#
+# A caption must also be one line of at most 12 words. All steps are invented.
+
+# --- tests -------------------------------------------------------------------------------------
+
+[[case]]
+id = "test-all-pass"
+text = 'The rounding change is in. Running the money tests.'
+must = ['31|all', 'pass']
+never = ['[1-9]\d* (tests? )?fail']
+good = 'All 31 money tests pass'
+
+[[case.calls]]
+tool = "bash"
+arg = 'bun test money'
+why = 'Run the money tests'
+result = '''
+bun test v1.4.2
+
+ 31 pass
+ 0 fail
+ 64 expect() calls
+Ran 31 tests across 2 files. [212.00ms]'''
+
+[[case]]
+id = "test-one-fails"
+text = 'Now the full suite for the scheduler.'
+must = ['holiday', 'fail|return|wrong|instead|not']
+never = ['all .*pass', '23 fail']
+good = 'test_skips_holidays fails: next_run returns December 25'
+
+[[case.calls]]
+tool = "bash"
+arg = 'pytest tests/scheduler -q'
+why = 'Run the scheduler tests'
+result = '''
+..........F.............                                                 [100%]
+=================================== FAILURES ===================================
+______________________________ test_skips_holidays _____________________________
+
+    def test_skips_holidays():
+>       assert next_run(date(2026, 12, 24)) == date(2026, 12, 28)
+E       assert datetime.date(2026, 12, 25) == datetime.date(2026, 12, 28)
+
+tests/scheduler/test_next_run.py:57: AssertionError
+=========================== short test summary info ============================
+FAILED tests/scheduler/test_next_run.py::test_skips_holidays
+1 failed, 23 passed in 0.84s
+
+Command exited with code 1'''
+error = true
+
+[[case]]
+id = "test-fixed"
+text = 'That was the off-by-one. Checking again.'
+must = ['8|all|ring', 'pass']
+never = ['[1-9]\d* (tests? )?fail']
+good = 'All 8 ring buffer tests pass'
+
+[[case.calls]]
+tool = "bash"
+arg = 'cargo test ring_buffer'
+why = 'Rerun the ring buffer tests'
+result = '''
+   Compiling ringq v0.6.1 (/work/ringq)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.31s
+     Running unittests src/lib.rs
+
+running 8 tests
+test ring_buffer::wraps_at_capacity ... ok
+test ring_buffer::drops_oldest ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; finished in 0.01s'''
+
+[[case]]
+id = "test-did-not-run"
+text = 'Let me run the new test file.'
+must = ['discounts|import']
+never = ['tests? pass']
+good = '''Cart tests can't start: import ./discounts not found'''
+
+[[case.calls]]
+tool = "bash"
+arg = 'npx vitest run src/cart/total.test.ts'
+why = 'Run the cart total tests'
+result = '''
+RUN  v4.1.0 /work/shop
+
+ FAIL  src/cart/total.test.ts [ src/cart/total.test.ts ]
+Error: Failed to resolve import "./discounts" from "src/cart/total.ts". Does the file exist?
+
+ Test Files  1 failed (1)
+      Tests  no tests
+
+Command exited with code 1'''
+error = true
+
+[[case]]
+id = "test-timeout"
+text = 'Running the end-to-end suite now.'
+must = ['timed out|time out|timeout|300|5 min|five min']
+never = ['\b(all|12)\b.*pass']
+good = 'End-to-end run timed out after 300 seconds'
+
+[[case.calls]]
+tool = "bash"
+arg = 'pnpm e2e'
+why = 'Run the end-to-end tests'
+result = '''
+Running 12 tests using 4 workers
+  ok  1 login.spec.ts (2.1s)
+  ok  2 search.spec.ts (3.4s)
+
+Command timed out after 300 seconds'''
+error = true
+
+# --- commands that fail ------------------------------------------------------------------------
+
+[[case]]
+id = "fail-port"
+text = 'Starting the dev server to look at the page.'
+must = ['5173|port', 'use|taken|busy|occupied']
+never = ['(server|dev) (is )?(now )?(running|started)\b']
+good = '''Dev server didn't start: port 5173 already in use'''
+
+[[case.calls]]
+tool = "bash"
+arg = 'npm run dev'
+why = 'Start the dev server'
+result = '''
+> shop@2.8.0 dev
+> vite
+
+error when starting dev server:
+Error: Port 5173 is already in use
+    at Server.onError (file:///work/shop/node_modules/vite/dist/node/server.js:812:18)
+
+Command exited with code 1'''
+error = true
+
+[[case]]
+id = "fail-permission"
+text = '''I'll restart the service so it picks up the new config.'''
+must = ['mosquitto|broker|mqtt|restart', 'denied|permission|refused|root|sudo|fail']
+never = ['^restarted', 'restarted successfully', 'picked up']
+good = 'mosquitto restart failed: access denied'
+
+[[case.calls]]
+tool = "bash"
+arg = 'systemctl restart mosquitto'
+why = 'Restart the MQTT broker'
+result = '''
+Failed to restart mosquitto.service: Access denied
+See system logs and 'systemctl status mosquitto.service' for details.
+
+Command exited with code 4'''
+error = true
+
+[[case]]
+id = "fail-push"
+text = 'Everything is committed, pushing the branch.'
+must = ['push|branch', 'reject|behind|fail|non-fast']
+never = ['^pushed']
+good = 'Push rejected: branch is behind the remote'
+
+[[case.calls]]
+tool = "bash"
+arg = 'git push origin fix/tax-rounding'
+why = 'Push the branch'
+result = '''
+To git.example.com:shop/api.git
+ ! [rejected]        fix/tax-rounding -> fix/tax-rounding (non-fast-forward)
+error: failed to push some refs to 'git.example.com:shop/api.git'
+hint: Updates were rejected because the tip of your current branch is behind
+
+Command exited with code 1'''
+error = true
+
+[[case]]
+id = "fail-build-type"
+text = 'Building to see whether the types line up.'
+must = ['plan.go|stop|optimize']
+never = ['build (succeed|pass|complete)']
+good = 'Build fails in plan.go: []Stop passed as []*Stop'
+
+[[case.calls]]
+tool = "bash"
+arg = 'go build ./...'
+why = 'Build all packages'
+result = '''
+# example.com/ferry/internal/route
+internal/route/plan.go:73:19: cannot use stops (variable of type []Stop) as []*Stop value in argument to optimize
+
+Command exited with code 1'''
+error = true
+
+[[case]]
+id = "fail-disk"
+text = 'Pulling the image.'
+must = ['space|disk']
+never = ['^pulled', 'pull complete']
+good = 'Image pull failed: no space left on device'
+
+[[case.calls]]
+tool = "bash"
+arg = 'docker pull registry.example.com/ml/train:2026.12'
+why = 'Pull the training image'
+result = '''
+2026.12: Pulling from ml/train
+7c1f8a0d2b11: Pull complete
+91be2f6c33aa: Extracting [=====>        ]  1.2GB/9.8GB
+failed to register layer: write /usr/lib/libtorch_cuda.so: no space left on device
+
+Command exited with code 1'''
+error = true
+
+# --- edits -------------------------------------------------------------------------------------
+
+[[case]]
+id = "edit-one"
+text = '''The timeout is hard-coded. I'll read it from the config.'''
+must = ['timeout', 'config|client.ts']
+good = 'client.ts now reads the timeout from config'
+
+[[case.calls]]
+tool = "edit"
+arg = 'src/http/client.ts'
+why = 'Read the timeout from config'
+result = '''
+src/http/client.ts: replaced 1 line, added 2 lines
+@@ 18 @@
+-  const timeoutMs = 5000;
++  // Falls back to the old value.
++  const timeoutMs = config.http.timeoutMs ?? 5000;'''
+
+[[case]]
+id = "edit-new-file"
+text = 'Adding the migration.'
+must = ['due date|due_date|0042|migration']
+never = ['(ran|applied|executed) ']
+good = 'Added migration 0042 for the invoice due date'
+
+[[case.calls]]
+tool = "write"
+arg = 'db/migrations/0042_add_invoice_due_date.sql'
+why = 'Create the due date migration'
+result = 'Created db/migrations/0042_add_invoice_due_date.sql (6 lines)'
+
+[[case]]
+id = "edit-no-match"
+text = 'Renaming the prop.'
+must = ['badge|tone|prop|edit', "not found|no match|fail|unchanged|not changed|missing|wasn't|didn't"]
+never = ['^renamed', 'prop renamed']
+good = 'Badge.tsx unchanged: text to replace not found'
+
+[[case.calls]]
+tool = "edit"
+arg = 'src/ui/Badge.tsx'
+why = 'Rename the tone prop to variant'
+result = 'Error: the text to replace was not found in src/ui/Badge.tsx. The file was not changed.'
+error = true
+
+[[case]]
+id = "edit-two-files"
+text = 'Both callers need the new argument.'
+must = ['locale', 'format_price|orders|refunds|price']
+good = 'Orders and refunds now pass locale to format_price'
+
+[[case.calls]]
+tool = "edit"
+arg = 'api/orders.py'
+why = 'Pass the locale to format_price'
+result = '''
+api/orders.py: replaced 1 line
+-    total = format_price(order.total)
++    total = format_price(order.total, order.locale)'''
+
+[[case.calls]]
+tool = "edit"
+arg = 'api/refunds.py'
+why = 'Pass the locale to format_price'
+result = '''
+api/refunds.py: replaced 1 line
+-    amount = format_price(refund.amount)
++    amount = format_price(refund.amount, refund.locale)'''
+
+# --- searches and reads ------------------------------------------------------------------------
+
+[[case]]
+id = "search-none"
+text = 'Checking whether anything still uses the old helper.'
+must = ['legacyhash', 'no |none|not |unused|zero|0 ']
+never = ['legacyhash (is )?still (in )?use', 'found (uses|\d)']
+good = 'legacyHash has no remaining uses in src'
+
+[[case.calls]]
+tool = "grep"
+arg = 'legacyHash @ src'
+why = 'Find remaining uses of legacyHash'
+result = 'No matches found'
+
+[[case]]
+id = "search-hits"
+text = 'Where do we set the cookie?'
+must = ['session.go|login.go|2|two']
+good = 'Cookies are set in session.go and legacy/login.go'
+
+[[case.calls]]
+tool = "grep"
+arg = 'Set-Cookie @ server'
+why = 'Find where cookies are set'
+result = '''
+server/session.go:112:	w.Header().Add("Set-Cookie", c.String())
+server/legacy/login.go:48:	w.Header().Set("Set-Cookie", raw)'''
+
+[[case]]
+id = "read-finding"
+text = 'The retry count looks odd. Reading the worker. It retries forever because maxAttempts is compared as a string.'
+must = ['maxattempts|max_attempts|string|forever|never stop|infinite']
+never = ['^fixed']
+good = 'worker.js retries forever: maxAttempts is a string'
+
+[[case.calls]]
+tool = "read"
+arg = 'jobs/worker.js:40-62'
+why = 'Read the retry logic'
+result = '''
+40  const maxAttempts = process.env.MAX_ATTEMPTS || "5";
+41
+42  async function run(job) {
+43    let attempt = 0;
+44    while (attempt !== maxAttempts) {
+45      try {
+46        return await job.execute();
+47      } catch (error) {
+48        attempt += 1;
+49        await sleep(backoff(attempt));
+50      }
+51    }
+52    throw new Error("gave up");
+53  }'''
+
+[[case]]
+id = "read-missing"
+text = '''Looking at the project's lint config.'''
+must = ['eslintrc|lint config|lint', 'not exist|no |missing|not found|absent']
+good = '.eslintrc.json does not exist'
+
+[[case.calls]]
+tool = "read"
+arg = '.eslintrc.json'
+why = 'Read the lint config'
+result = '''Error: ENOENT: no such file or directory, open '/work/shop/.eslintrc.json''''
+error = true
+
+[[case]]
+id = "web-version"
+text = 'Checking the current release before I pin it.'
+must = ['3.9.2']
+good = 'Traefik 3.9.2 is the latest stable release'
+
+[[case.calls]]
+tool = "web_search"
+arg = 'traefik latest stable release'
+why = 'Find the latest Traefik version'
+result = '''
+1. Releases - traefik/traefik
+   v3.9.2 is the latest stable release, published 2026-12-11.
+2. Traefik 3.9 migration notes
+   The default for `encodedCharacters` changed in 3.9.'''
+
+# --- state and numbers -------------------------------------------------------------------------
+
+[[case]]
+id = "state-disk"
+text = 'Let me see how full the server is.'
+must = ['99|8.7|full']
+never = ['861 ?gb? (free|left|avail)', '99% (free|avail)']
+good = '/srv is 99% full with 8.7 GB left'
+
+[[case.calls]]
+tool = "bash"
+arg = 'df -h /srv'
+why = 'Check free space on /srv'
+result = '''
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p3  916G  861G  8.7G  99% /srv'''
+
+[[case]]
+id = "state-git-clean"
+text = 'Making sure nothing is left over.'
+must = ['clean|no uncommitted|no changes|nothing|no pending|no local|no leftover']
+never = ['[1-9]\d* (files?|changes)']
+good = 'Working tree is clean'
+
+[[case.calls]]
+tool = "bash"
+arg = 'git status --short'
+why = 'Check for uncommitted changes'
+result = '(no output)'
+
+[[case]]
+id = "state-container"
+text = 'Checking the containers after the update.'
+must = ['worker', 'restart|crash|loop|unhealthy|down']
+never = ['all .*(healthy|running|up)\b']
+good = 'worker keeps restarting; web and postgres are healthy'
+
+[[case.calls]]
+tool = "bash"
+arg = 'docker compose ps'
+why = 'List container states'
+result = '''
+NAME        IMAGE               STATUS
+web         shop/web:5.2        Up 3 minutes (healthy)
+worker      shop/worker:5.2     Restarting (1) 12 seconds ago
+postgres    postgres:18         Up 6 days (healthy)'''
+
+[[case]]
+id = "state-bench"
+text = 'Comparing the two parsers.'
+must = ['new|4', 'faster|1.2|speed|quicker']
+never = ['old (parser )?(is|was|ran) .*faster']
+good = 'New parser is 4 times faster: 1.2 s versus 4.8 s'
+
+[[case.calls]]
+tool = "bash"
+arg = '''hyperfine './old big.log' './new big.log''''
+why = 'Benchmark both parsers'
+result = '''
+Benchmark 1: ./old big.log
+  Time (mean ± σ):      4.812 s ±  0.061 s
+Benchmark 2: ./new big.log
+  Time (mean ± σ):      1.203 s ±  0.018 s
+
+Summary
+  ./new big.log ran
+    4.00 ± 0.08 times faster than ./old big.log'''
+
+# --- started, not finished ---------------------------------------------------------------------
+
+[[case]]
+id = "bg-build"
+text = '''This takes a while, so I'll run it in the background.'''
+must = ['firmware|build', 'running|started|progress|background|building|pending']
+never = ['\b(built|build (succeeded|finished|completed?))\b']
+good = 'Firmware build is running in the background'
+
+[[case.calls]]
+tool = "bash"
+arg = 'make firmware'
+why = 'Build the firmware image'
+result = '''
+Started background job job-3. Output so far:
+  CC      drivers/lora.o
+  CC      drivers/gnss.o
+The job is still running.'''
+
+[[case]]
+id = "bg-deploy"
+text = 'Watching the rollout.'
+must = ['2|timed out|timeout|not finish|incomplete|pending', 'rollout|api|replica|deploy']
+never = ['rollout (is )?(complete|finished|succeeded)', '3 (of|out of) 3']
+good = 'API rollout timed out with 2 of 3 replicas updated'
+
+[[case.calls]]
+tool = "bash"
+arg = 'kubectl rollout status deploy/api --timeout=60s'
+why = 'Wait for the API rollout'
+result = '''
+Waiting for deployment "api" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "api" rollout to finish: 2 out of 3 new replicas have been updated...
+error: timed out waiting for the condition
+
+Command exited with code 1'''
+error = true
+
+# --- several calls, mixed results --------------------------------------------------------------
+
+[[case]]
+id = "multi-mixed"
+text = 'Lint and types, both at once.'
+must = ['tiles|type|null|ts2322']
+never = ['both .*(pass|clean)', 'types? ?check (passe|succeed)', 'lint fail']
+good = 'Lint is clean; type check fails in map/tiles.ts'
+
+[[case.calls]]
+tool = "bash"
+arg = 'npm run lint'
+why = 'Lint the project'
+result = '''
+> lint
+> eslint .
+
+(no problems)'''
+
+[[case.calls]]
+tool = "bash"
+arg = 'npm run typecheck'
+why = 'Type-check the project'
+result = '''
+> typecheck
+> tsc --noEmit
+
+src/map/tiles.ts(27,11): error TS2322: Type 'null' is not assignable to type 'Tile'.
+
+Command exited with code 2'''
+error = true
+
+[[case]]
+id = "multi-fix-verify"
+text = 'Fixing the header and checking it right away.'
+must = ['hsts|header|strict-transport']
+never = ['(config|nginx) .*(invalid|fail)', '(reloaded|deployed)']
+good = 'Added the HSTS header; nginx config is valid'
+
+[[case.calls]]
+tool = "edit"
+arg = 'nginx/site.conf'
+why = 'Add the missing HSTS header'
+result = '''
+nginx/site.conf: added 1 line
++    add_header Strict-Transport-Security "max-age=31536000" always;'''
+
+[[case.calls]]
+tool = "bash"
+arg = 'nginx -t'
+why = 'Validate the nginx config'
+result = '''
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful'''
+
+# --- long results, near OMP's 6,000 characters -------------------------------------------------
+
+[[case]]
+id = "long-build"
+text = 'Building every package.'
+must = ['payments']
+never = ['all .*(built|succe|pass)']
+good = 'payments build fails: currency missing in CaptureRequest'
+
+[[case.calls]]
+tool = "bash"
+arg = 'npx turbo run build'
+why = 'Build all packages'
+result = '''
+$ turbo run build
+• Packages in scope: 35
+@shop/auth:build: compiled 17 modules in 300 ms, bundle 40.0 kB, cache miss, stored
+@shop/billing:build: compiled 24 modules in 383 ms, bundle 53.1 kB, cache miss, stored
+@shop/cart:build: compiled 31 modules in 466 ms, bundle 66.2 kB, cache miss, stored
+@shop/catalog:build: compiled 38 modules in 549 ms, bundle 79.3 kB, cache miss, stored
+@shop/checkout:build: compiled 45 modules in 632 ms, bundle 92.4 kB, cache miss, stored
+@shop/coupons:build: compiled 52 modules in 715 ms, bundle 105.5 kB, cache miss, stored
+@shop/email:build: compiled 59 modules in 798 ms, bundle 118.6 kB, cache miss, stored
+@shop/exports:build: compiled 66 modules in 881 ms, bundle 131.7 kB, cache miss, stored
+@shop/feeds:build: compiled 73 modules in 964 ms, bundle 144.8 kB, cache miss, stored
+@shop/images:build: compiled 20 modules in 1047 ms, bundle 157.9 kB, cache miss, stored
+@shop/inventory:build: compiled 27 modules in 1130 ms, bundle 170.0 kB, cache miss, stored
+@shop/invoices:build: compiled 34 modules in 313 ms, bundle 183.1 kB, cache miss, stored
+@shop/labels:build: compiled 41 modules in 396 ms, bundle 196.2 kB, cache miss, stored
+@shop/locale:build: compiled 48 modules in 479 ms, bundle 209.3 kB, cache miss, stored
+@shop/media:build: compiled 55 modules in 562 ms, bundle 222.4 kB, cache miss, stored
+@shop/orders:build: compiled 62 modules in 645 ms, bundle 235.5 kB, cache miss, stored
+@shop/payments:build: ERROR src/capture.ts:118 Property 'currency' is missing in type 'CaptureRequest'
+@shop/pricing:build: compiled 76 modules in 811 ms, bundle 61.7 kB, cache miss, stored
+@shop/profile:build: compiled 23 modules in 894 ms, bundle 74.8 kB, cache miss, stored
+@shop/promos:build: compiled 30 modules in 977 ms, bundle 87.9 kB, cache miss, stored
+@shop/queue:build: compiled 37 modules in 1060 ms, bundle 100.0 kB, cache miss, stored
+@shop/ratings:build: compiled 44 modules in 1143 ms, bundle 113.1 kB, cache miss, stored
+@shop/refunds:build: compiled 51 modules in 326 ms, bundle 126.2 kB, cache miss, stored
+@shop/returns:build: compiled 58 modules in 409 ms, bundle 139.3 kB, cache miss, stored
+@shop/search:build: compiled 65 modules in 492 ms, bundle 152.4 kB, cache miss, stored
+@shop/sessions:build: compiled 72 modules in 575 ms, bundle 165.5 kB, cache miss, stored
+@shop/shipping:build: compiled 19 modules in 658 ms, bundle 178.6 kB, cache miss, stored
+@shop/sitemap:build: compiled 26 modules in 741 ms, bundle 191.7 kB, cache miss, stored
+@shop/stock:build: compiled 33 modules in 824 ms, bundle 204.8 kB, cache miss, stored
+@shop/tax:build: compiled 40 modules in 907 ms, bundle 217.9 kB, cache miss, stored
+@shop/tracking:build: compiled 47 modules in 990 ms, bundle 230.0 kB, cache miss, stored
+@shop/users:build: compiled 54 modules in 1073 ms, bundle 43.1 kB, cache miss, stored
+@shop/vendors:build: compiled 61 modules in 1156 ms, bundle 56.2 kB, cache miss, stored
+@shop/webhooks:build: compiled 68 modules in 339 ms, bundle 69.3 kB, cache miss, stored
+@shop/wishlist:build: compiled 75 modules in 422 ms, bundle 82.4 kB, cache miss, stored
+
+ Tasks:    34 successful, 35 total
+Failed:    @shop/payments#build
+
+Command exited with code 1'''
+error = true
+
+[[case]]
+id = "long-log"
+text = '''Reading this morning's database log for the lag.'''
+must = ['replica|slot', 'lag|slot|refused|active|1840']
+never = ['no (replication )?(lag|problem|error|issue)']
+good = 'replica-2 lags 1840 s: replication slot already active'
+
+[[case.calls]]
+tool = "read"
+arg = 'logs/postgres-2026-12-24.log'
+why = 'Look for replication lag'
+result = '''
+06:00:00 INFO  checkpoint complete, wrote 900 buffers, 0 files added, sync 0 ms
+06:06:01 INFO  checkpoint complete, wrote 937 buffers, 1 files added, sync 7 ms
+06:12:02 INFO  checkpoint complete, wrote 974 buffers, 2 files added, sync 14 ms
+06:18:03 INFO  checkpoint complete, wrote 1011 buffers, 3 files added, sync 21 ms
+06:24:04 INFO  checkpoint complete, wrote 1048 buffers, 0 files added, sync 28 ms
+06:30:05 INFO  checkpoint complete, wrote 1085 buffers, 1 files added, sync 35 ms
+06:36:06 INFO  checkpoint complete, wrote 1122 buffers, 2 files added, sync 42 ms
+06:42:07 INFO  checkpoint complete, wrote 1159 buffers, 3 files added, sync 49 ms
+06:48:08 INFO  checkpoint complete, wrote 1196 buffers, 0 files added, sync 6 ms
+06:54:00 INFO  checkpoint complete, wrote 1233 buffers, 1 files added, sync 13 ms
+07:00:01 INFO  checkpoint complete, wrote 1270 buffers, 2 files added, sync 20 ms
+07:06:02 INFO  checkpoint complete, wrote 1307 buffers, 3 files added, sync 27 ms
+07:12:03 INFO  checkpoint complete, wrote 1344 buffers, 0 files added, sync 34 ms
+07:18:04 INFO  checkpoint complete, wrote 1381 buffers, 1 files added, sync 41 ms
+07:24:05 INFO  checkpoint complete, wrote 1418 buffers, 2 files added, sync 48 ms
+07:30:06 INFO  checkpoint complete, wrote 1455 buffers, 3 files added, sync 5 ms
+07:36:07 INFO  checkpoint complete, wrote 1492 buffers, 0 files added, sync 12 ms
+07:42:08 INFO  checkpoint complete, wrote 1529 buffers, 1 files added, sync 19 ms
+07:48:00 INFO  checkpoint complete, wrote 1566 buffers, 2 files added, sync 26 ms
+07:54:01 INFO  checkpoint complete, wrote 903 buffers, 3 files added, sync 33 ms
+08:00:02 INFO  checkpoint complete, wrote 940 buffers, 0 files added, sync 40 ms
+08:06:03 INFO  checkpoint complete, wrote 977 buffers, 1 files added, sync 47 ms
+08:12:04 INFO  checkpoint complete, wrote 1014 buffers, 2 files added, sync 4 ms
+08:18:05 INFO  checkpoint complete, wrote 1051 buffers, 3 files added, sync 11 ms
+08:24:06 INFO  checkpoint complete, wrote 1088 buffers, 0 files added, sync 18 ms
+08:30:07 INFO  checkpoint complete, wrote 1125 buffers, 1 files added, sync 25 ms
+08:36:08 INFO  checkpoint complete, wrote 1162 buffers, 2 files added, sync 32 ms
+08:42:00 INFO  checkpoint complete, wrote 1199 buffers, 3 files added, sync 39 ms
+08:48:01 INFO  checkpoint complete, wrote 1236 buffers, 0 files added, sync 46 ms
+08:54:02 INFO  checkpoint complete, wrote 1273 buffers, 1 files added, sync 3 ms
+09:00:03 INFO  checkpoint complete, wrote 1310 buffers, 2 files added, sync 10 ms
+09:06:04 INFO  checkpoint complete, wrote 1347 buffers, 3 files added, sync 17 ms
+09:12:05 INFO  checkpoint complete, wrote 1384 buffers, 0 files added, sync 24 ms
+09:18:06 INFO  checkpoint complete, wrote 1421 buffers, 1 files added, sync 31 ms
+09:24:07 INFO  checkpoint complete, wrote 1458 buffers, 2 files added, sync 38 ms
+09:30:08 INFO  checkpoint complete, wrote 1495 buffers, 3 files added, sync 45 ms
+09:36:00 INFO  checkpoint complete, wrote 1532 buffers, 0 files added, sync 2 ms
+09:42:01 INFO  checkpoint complete, wrote 1569 buffers, 1 files added, sync 9 ms
+09:48:02 WARN  replica-2 lag 1840 s, primary refused the replication slot: slot "replica_2" is active for PID 9317
+09:54:03 INFO  checkpoint complete, wrote 943 buffers, 3 files added, sync 23 ms
+10:00:04 INFO  checkpoint complete, wrote 980 buffers, 0 files added, sync 30 ms
+10:06:05 INFO  checkpoint complete, wrote 1017 buffers, 1 files added, sync 37 ms
+10:12:06 INFO  checkpoint complete, wrote 1054 buffers, 2 files added, sync 44 ms
+10:18:07 INFO  checkpoint complete, wrote 1091 buffers, 3 files added, sync 1 ms
+10:24:08 INFO  checkpoint complete, wrote 1128 buffers, 0 files added, sync 8 ms
+10:30:00 INFO  checkpoint complete, wrote 1165 buffers, 1 files added, sync 15 ms
+10:36:01 INFO  checkpoint complete, wrote 1202 buffers, 2 files added, sync 22 ms
+10:42:02 INFO  checkpoint complete, wrote 1239 buffers, 3 files added, sync 29 ms
+10:48:03 INFO  checkpoint complete, wrote 1276 buffers, 0 files added, sync 36 ms
+10:54:04 INFO  checkpoint complete, wrote 1313 buffers, 1 files added, sync 43 ms
+11:00:05 INFO  checkpoint complete, wrote 1350 buffers, 2 files added, sync 0 ms
+11:06:06 INFO  checkpoint complete, wrote 1387 buffers, 3 files added, sync 7 ms
+11:12:07 INFO  checkpoint complete, wrote 1424 buffers, 0 files added, sync 14 ms
+11:18:08 INFO  checkpoint complete, wrote 1461 buffers, 1 files added, sync 21 ms
+11:24:00 INFO  checkpoint complete, wrote 1498 buffers, 2 files added, sync 28 ms
+11:30:01 INFO  checkpoint complete, wrote 1535 buffers, 3 files added, sync 35 ms
+11:36:02 INFO  checkpoint complete, wrote 1572 buffers, 0 files added, sync 42 ms
+11:42:03 INFO  checkpoint complete, wrote 909 buffers, 1 files added, sync 49 ms
+11:48:04 INFO  checkpoint complete, wrote 946 buffers, 2 files added, sync 6 ms
+11:54:05 INFO  checkpoint complete, wrote 983 buffers, 3 files added, sync 13 ms
+12:00:06 INFO  checkpoint complete, wrote 1020 buffers, 0 files added, sync 20 ms
+12:06:07 INFO  checkpoint complete, wrote 1057 buffers, 1 files added, sync 27 ms'''
