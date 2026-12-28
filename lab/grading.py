@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import re
 
-from . import short, workspace
+from . import short, translation, workspace
 from .cases import tiny
 
 # v2: legacy benchmarks/grading.py. v3: same rules, answer_format "answer-key".
@@ -102,6 +102,8 @@ def grade(trial: dict, record: dict) -> str | None:
         return "malformed" if level is None else "passed" if level in trial["accept"] else "incorrect"
     if trial["kind"] in ("title", "caption"):
         return short.grade({**trial, "expected": tiny.labels(trial)}, response)
+    if trial["kind"] == "translation":
+        return translation.grade(trial, response)
     if response.get("done_reason") == "length":
         return "truncated"
     if trial["kind"] == "agent":

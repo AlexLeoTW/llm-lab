@@ -7,6 +7,7 @@ The usual cycle, run on the Ollama host:
   lab setup FAMILY        install candidates (dry run; add --yes)
   lab bench FAMILY SUITE  preflight, then run a suite into runs/
   lab publish RUN         archive the run, commit it, and git push
+  lab review RUN          rate a run's translations without seeing the model names
   lab report FAMILY       regenerate facts, tables, and charts (agent: write verdict)
   lab select FAMILY ALIAS install a tuned served tag such as *-agent (pins its weights)
   lab cleanup FAMILY      remove unpicked tags, imports, and published runs
@@ -29,7 +30,7 @@ import re
 import subprocess
 import sys
 
-from . import adopt, check, cleanup, hosts, model, pin, preflight, publish, quants, registry, report, runner, scaffold, updates
+from . import adopt, check, cleanup, hosts, model, pin, preflight, publish, quants, registry, report, review, runner, scaffold, updates
 from . import trials as trial_builder
 from .model import ConfigError
 from .ollama import Ollama, OllamaError
@@ -322,6 +323,30 @@ def cmd_report(args) -> int:
                      f"then run: lab report {family.name} --check")
     emit(args, {"changed": [rel(p) for p in changed], "facts": rel(family.path / "facts.json"),
                 "editorial_todo": bool(todo)}, "\n".join(lines))
+    return 0
+
+
+# --- review -----------------------------------------------------------------
+
+def cmd_review(args) -> int:
+    run = review.find(args.run)
+    rel = lambda p: str(p.relative_to(ROOT) if p.is_relative_to(ROOT) else p)  # noqa: E731
+    if not args.ratings:
+        path = review.PAGES / f"{run.run_id}.html"
+        content = review.page(run)
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+        emit(args, {"page": rel(path)}, f"Wrote {rel(path)}. Open it in a browser, rate the scenes, save the ratings, then run: "
+             f"lab review {run.run_id} --ratings FILE")
+        return 0
+    path = review.home(run)
+    if path.exists() and not args.replace:
+        raise Exit(f"{rel(path)} already exists; pass --replace to overwrite it")
+    ratings = review.read_ratings(run, json.loads(args.ratings.read_text(encoding="utf-8")))
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps({"run_id": run.run_id, "ratings": ratings}, indent=2) + "\n", encoding="utf-8")
+    emit(args, {"ratings": rel(path), "scenes": len(ratings)},
+         f"Wrote {rel(path)} with {len(ratings)} rated scenes. Next: lab report {run.family}")
     return 0
 
 
@@ -698,6 +723,12 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--check", action="store_true",
                    help="fail if generated output is stale, editorial sections are unfinished, or prose cites unknown numbers or runs")
 
+    p = command("review", cmd_review, "Write a page that shows a run's translations under letters, to rate them blind. With --ratings, "
+                "store the scores saved from that page for lab report.")
+    p.add_argument("run", help="run id, raw or published")
+    p.add_argument("--ratings", type=Path, metavar="FILE", help="ratings saved from the page")
+    p.add_argument("--replace", action="store_true", help="overwrite the stored ratings of this run")
+
     p = command("publish", cmd_publish, "Archive a run into its model or role folder, commit it, and push. Dry run unless --yes.")
     p.add_argument("run", nargs="?", help="run id under runs/ (default: pick an unpublished one)")
     p.add_argument("--yes", action="store_true", help="write, commit, and push")
@@ -721,7 +752,7 @@ def main(argv=None) -> int:
         return 2
     try:
         return args.func(args)
-    except (ConfigError, ValueError) as error:
+    except (ConfigError, ValueError, FileNotFoundError) as error:
         print(f"lab: {error}", file=sys.stderr)
         return 2
     except Exit as error:

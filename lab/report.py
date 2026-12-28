@@ -17,7 +17,7 @@ import json
 from pathlib import Path
 import re
 
-from . import charts, facts as facts_module, grading, hosts
+from . import charts, facts as facts_module, grading, hosts, translation
 from .model import Family
 from .paths import ROOT
 from .runs import Run, family_runs
@@ -85,6 +85,9 @@ def block_glance(f: dict) -> list[str]:
 def glance(f: dict, s: dict) -> list[str]:
     if s.get("short_jobs"):
         return [*short_job_table(f, s["short_jobs"]), "", SHORT_JOB_NOTE, "", *glance_speed(f, s)]
+    if s.get("translations"):
+        return [*translation_table(f, s["translations"]), "", TRANSLATION_NOTE, "",
+                *review_table(f, s.get("reviews", [])), *glance_speed(f, s)]
     if not s.get("decisions"):
         return glance_speed(f, s)
     lines = glance_decisions(f, s)
@@ -100,6 +103,37 @@ SHORT_JOB_NOTE = ("Titles and captions as OMP asks its `tiny` model for them. **
                   "may still be in the disk cache; the other times are for a loaded model. **Late** counts captions with no "
                   "reply in time, failed requests included; OMP drops them. Titles have no limit. **Leaked reasoning** counts "
                   "replies that hold reasoning although thinking was off.")
+
+
+TRANSLATION_NOTE = ("Rule checks passed, by kind of mistake and by direction. **Clean scenes** passed every check. **Meaning** covers "
+                    "idioms, false friends, and dropped subjects; **Script and wording** covers Simplified characters, leftover "
+                    "source text, and Mainland or British wording; **Form** covers numbering, extra text, tags, and subtitle "
+                    "length. The rules do not judge style.")
+
+
+def share(passed: int, planned: int) -> str:
+    return f"{passed}/{planned}" if planned else "—"
+
+
+def translation_table(f: dict, rows: list[dict]) -> list[str]:
+    totals = [r for r in rows if r["direction"] == translation.ALL]
+    directions = [d for d in dict.fromkeys(r["direction"] for r in rows) if d != translation.ALL]
+    cells = {(r["alias"], r["direction"]): share(r["passed"], r["planned"]) for r in rows}
+    return table(["Candidate", "Clean scenes", "All checks", *translation.KINDS.values(), *directions],
+                 [[f["candidates"][r["alias"]]["label"], share(r["clean_scenes"], r["scenes"]), share(r["passed"], r["planned"]),
+                   *(share(*r["kinds"][kind]) for kind in translation.KINDS),
+                   *(cells.get((r["alias"], d), "—") for d in directions)] for r in totals])
+
+
+def review_table(f: dict, rows: list[dict]) -> list[str]:
+    if not rows:
+        return []
+    directions = list(dict.fromkeys(d for r in rows for d in r["by_direction"]))
+    return ["**Blind review**: mean score from 1 to 5, given without seeing the model names. **Top score** counts scenes where "
+            "no other candidate scored higher.", "",
+            *table(["Candidate", "Scenes rated", "Mean score", "Top score", *directions],
+                   [[f["candidates"][r["alias"]]["label"], r["rated"], num(r["mean"]), share(r["top"], r["rated"]),
+                     *(num(r["by_direction"].get(d)) for d in directions)] for r in rows]), ""]
 
 
 def short_job_table(f: dict, jobs: list[dict]) -> list[str]:
@@ -192,6 +226,7 @@ def block_results(f: dict) -> list[str]:
         lines += decision_results(f, run["run_id"], labels)
         if jobs := [j for j in f.get("short_jobs", []) if j["run_id"] == run["run_id"]]:
             lines += ["**Titles and captions**, time per reply", "", *short_job_table(f, jobs), ""]
+        lines += translation_results(f, run["run_id"], labels)
         quality = [q for q in f["quality"] if q["run_id"] == run["run_id"] and q["kind"] != "decision"]
         if quality:
             rows = [[labels.get(q["alias"], q["alias"]), q["kind"], f"{q['passed']}/{q['planned']}", q["misformatted"],
@@ -214,7 +249,7 @@ def block_results(f: dict) -> list[str]:
                       "(repeats averaged per task; differences in percentage points)", ""] + table(
                 ["Candidate", "Tasks", "Passed", "Reference passed", "Tasks better", "Tasks worse", "Difference",
                  "95% interval", "Verdict"], rows, "lrrrrrrrl") + [""]
-        failures = [x for x in f["failures"] if x["run_id"] == run["run_id"] and x["kind"] != "decision"]
+        failures = [x for x in f["failures"] if x["run_id"] == run["run_id"] and x["kind"] not in ("decision", "translation")]
         if failures:
             rows = [[labels.get(x["alias"], x["alias"]), f"`{x['trial']}`", x["outcome"],
                      f"`{x['excerpt'][:100]}`" if x["excerpt"] else "—"] for x in failures]
@@ -227,6 +262,20 @@ def block_results(f: dict) -> list[str]:
             lines += ["**Host memory** (sampled every 0.5 s on the Ollama host)", ""] + table(
                 ["Candidate", "Free RAM before (GiB)", "Min. free RAM (GiB)", "Peak swap used (GiB)"], rows) + [""]
     return lines or ["No archived runs yet. Run `lab bench`, then `lab publish`."]
+
+
+def translation_results(f: dict, run_id: str, labels: dict) -> list[str]:
+    scenes = [r for r in f.get("translations", []) if r["run_id"] == run_id]
+    if not scenes:
+        return []
+    lines = ["**Translated scenes**", "", *translation_table(f, scenes), ""]
+    lines += review_table(f, [r for r in f.get("reviews", []) if r["run_id"] == run_id])
+    if failed := [m for m in f["translation_misses"] if m["run_id"] == run_id]:
+        rows = [[labels.get(m["alias"], m["alias"]), f"`{m['trial']}`", m["line"] or "—", translation.KINDS[m["kind"]], m["why"],
+                 m["reply"].replace("<", "&lt;") or "—"] for m in failed]
+        lines += ["**Translation checks that failed** ([scenes and checks](../../lab/cases/scenes.toml))", ""]
+        lines += table(["Candidate", "Trial", "Line", "Kind", "Check", "Translated line"], rows, "llrlll") + [""]
+    return lines
 
 
 def decision_results(f: dict, run_id: str, labels: dict) -> list[str]:

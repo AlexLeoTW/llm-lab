@@ -4,5 +4,6 @@
 /benchmark-runs/
 __pycache__/
 /runs/
+/reviews/
 .venv/
 .pytest_cache/

@@ -101,7 +101,7 @@ def run(api: Ollama, family: Family, suite: Suite, candidates: list[Candidate], 
 
     # Report outputs and archived runs cannot change what a benchmark sends.
     folders = [str(p.relative_to(ROOT)) for p in family.sources]
-    generated = [f":(exclude){folder}/{name}" for folder in folders for name in ("report.md", "facts.json", "charts", "runs")]
+    generated = [f":(exclude){folder}/{name}" for folder in folders for name in ("report.md", "facts.json", "charts", "runs", "reviews")]
     dirty = git("status", "--porcelain", "--", "lab", "scripts", *folders, *generated)
     info["git_commit"] = git("rev-parse", "HEAD")
     if dirty is None:
