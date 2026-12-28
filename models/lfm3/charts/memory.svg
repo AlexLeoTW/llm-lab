@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="194" viewBox="0 0 720 194" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img">
+<rect x="0.5" y="0.5" width="719" height="193" rx="8" fill="#ffffff" stroke="rgba(11,11,11,0.10)"/>
+<text x="24" y="32" font-size="15" font-weight="600" fill="#191919">Host memory headroom</text>
+<text x="24" y="52" font-size="12" fill="#666666">Lowest available RAM sampled while each model ran. Longer bars leave more room.</text>
+<text x="168.0" y="92.0" font-size="12" text-anchor="end" fill="#191919">LFM3 1.7B Q4_K_M</text>
+<path d="M180.0,76.0 H603.1 Q607.1,76.0 607.1,80.0 V94.0 Q607.1,98.0 603.1,98.0 H180.0 Z" fill="#257de0"/>
+<text x="615.1" y="92.0" font-size="12" text-anchor="start" fill="#191919">118.6 GiB</text>
+<text x="168.0" y="126.0" font-size="12" text-anchor="end" fill="#191919">LFM3 1.7B Q4_0 (QAD)</text>
+<path d="M180.0,110.0 H602.0 Q606.0,110.0 606.0,114.0 V128.0 Q606.0,132.0 602.0,132.0 H180.0 Z" fill="#257de0"/>
+<text x="614.0" y="126.0" font-size="12" text-anchor="start" fill="#191919">118.3 GiB</text>
+<text x="168.0" y="160.0" font-size="12" text-anchor="end" fill="#191919">LFM3 1.7B Q8_0</text>
+<path d="M180.0,144.0 H599.6 Q603.6,144.0 603.6,148.0 V162.0 Q603.6,166.0 599.6,166.0 H180.0 Z" fill="#257de0"/>
+<text x="611.6" y="160.0" font-size="12" text-anchor="start" fill="#191919">117.7 GiB</text>
+<line x1="180" y1="72" x2="180" y2="170" stroke="#c2c2c2"/>
+</svg>

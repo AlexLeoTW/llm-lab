@@ -14,10 +14,12 @@ from typing import Callable
 @dataclass(frozen=True)
 class Case:
     id: str
-    kind: str  # throughput | coding | reasoning | retrieval | tool | vision | decision
+    kind: str  # throughput | coding | reasoning | retrieval | tool | vision | decision | title | caption
     prompt: str
     expected: object = None
     endpoint: str = "chat"  # chat | generate | decision
+    system: str | None = None  # chat endpoint only, like opening
+    opening: str | None = None  # start of the reply, which the model continues
     tools: tuple = ()
     images: tuple[bytes, ...] = ()  # raw image files, chat endpoint only
     # json: the reply is the JSON value. answer-key: {"answer": value}.
@@ -49,4 +51,4 @@ def tool(name: str, description: str, properties: dict, strict: bool = True) -> 
 
 
 # Register the sets.
-from . import chat, coding, hard, judge, throughput, vision  # noqa: E402,F401
+from . import chat, coding, hard, judge, throughput, tiny, vision  # noqa: E402,F401

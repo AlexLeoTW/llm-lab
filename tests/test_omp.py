@@ -24,4 +24,7 @@ def test_omp_models_match_the_served_tags():
         limit = int(params.get("num_predict", -1))
         assert limit < 0 or int(field(body, "maxTokens")) <= limit, tag
         think = {suite.think for suite in family.suites.values() if serve.candidate in suite.candidates}
-        assert (field(body, "defaultLevel") or "auto") in think, tag
+        level = field(body, "defaultLevel")
+        # Without a level, the model's default counts, or thinking that is only switched on or off.
+        assert level in think if level else think & {"auto", "on", "off"}, tag
+        assert field(body, "reasoning") == "true", tag  # OMP only sends a thinking setting to these

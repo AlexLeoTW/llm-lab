@@ -40,6 +40,12 @@ providers:
         input: [text, image]
         contextWindow: 262144
         maxTokens: 32768
+      "lfm3:1.7b-qad-q4_0-omp":
+        api: openai-completions
+        reasoning: true # else OMP does not turn thinking off for titles
+        input: [text]
+        contextWindow: 32768
+        maxTokens: 1024
       "muse-glimmer-1.5:30b-q4_k-agent":
         api: openai-completions
         reasoning: true

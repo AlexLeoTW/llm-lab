@@ -18,7 +18,7 @@ import platform
 import sys
 from time import monotonic
 
-from . import grading, host
+from . import grading, host, latency
 from .model import Candidate, Family, Suite
 from .ollama import Ollama, OllamaError, is_native_judge, think_value
 from .paths import ROOT, RUNS
@@ -125,13 +125,13 @@ def run_model(api: Ollama, c: Candidate, checked: dict, trials: list[dict], thin
             raise OllamaError("Ollama is no longer idle; another client loaded a model")
         with host.memory_sampler(api.is_local) as memory:
             metadata["host_memory"] = memory
-            if trials[0]["kind"] == "decision":
+            if trials[0]["kind"] in ("decision", *latency.KINDS):
                 # Time the first answer after loading apart, so every trial measures a loaded model.
                 log(f"{c.alias}: first request, model not loaded")
                 attempted = True
                 metadata["first_request"] = first = {}
                 started = monotonic()
-                first["response"] = api.decide(c.tag, trials[0]["payload"], native, think=think)
+                first["response"] = ask(api, c.tag, trials[0], think, native)
                 first["wall_seconds"] = monotonic() - started
             with (model_dir / "results.jsonl").open("x", encoding="utf-8") as stream:
                 for index, trial in enumerate(trials, 1):
@@ -169,6 +169,12 @@ def run_model(api: Ollama, c: Candidate, checked: dict, trials: list[dict], thin
     return metadata["status"] == "complete"
 
 
+def ask(api: Ollama, tag: str, trial: dict, think, native: bool) -> dict:
+    if trial["kind"] == "decision":
+        return api.decide(tag, trial["payload"], native, think=think)
+    return api.infer(trial["endpoint"], tag, trial["payload"], think=think)
+
+
 def run_trial(api: Ollama, tag: str, trial: dict, think, record: dict, native: bool = False) -> None:
     options = trial["payload"]["options"]
     if trial["kind"] == "throughput":
@@ -177,10 +183,7 @@ def run_trial(api: Ollama, tag: str, trial: dict, think, record: dict, native: b
                                               think=think)
         record["warmup_wall_seconds"] = monotonic() - started
     started = monotonic()
-    if trial["kind"] == "decision":
-        record["response"] = api.decide(tag, trial["payload"], native, think=think)
-    else:
-        record["response"] = api.infer(trial["endpoint"], tag, trial["payload"], think=think)
+    record["response"] = ask(api, tag, trial, think, native)
     record["wall_seconds"] = monotonic() - started
     try:
         record["running_model"] = next((m for m in api.running() if m.get("digest") == record["digest"]), None)
