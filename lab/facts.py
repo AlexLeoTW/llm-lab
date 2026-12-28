@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections import Counter
 from statistics import median
 
-from . import compare, decisions, grading, latency
+from . import compare, decisions, grading, latency, review, translation
 from .model import Family
 from .runs import Run, trial_context
 
@@ -98,6 +98,7 @@ def compute(family: Family, runs: list[Run]) -> dict:
     speed, quality, failures, memory, gaps = [], [], [], [], []
     run_entries = []
     judged, misses, short_jobs = [], [], []
+    translated, translation_misses, reviews = [], [], []
     digests: dict[str, set] = {}
     sizes: dict[str, int] = {}
 
@@ -137,9 +138,12 @@ def compute(family: Family, runs: list[Run]) -> dict:
             gaps.append(f"{run.run_id}: server settings (OLLAMA_* such as KV cache type) unrecorded")
 
         misses += decisions.misses(run, order)
+        reviews += review.rows(family.path, run)
         for alias, model in run.models.items():
             judged += decisions.rows(run, alias)
             short_jobs += latency.rows(run, alias)
+            translated += translation.rows(run, alias)
+            translation_misses += translation.misses(run, alias)
             if model.digest:
                 digests.setdefault(alias, set()).add(model.digest)
             if model.size_bytes:
@@ -209,6 +213,10 @@ def compute(family: Family, runs: list[Run]) -> dict:
             summary[name]["decisions"] = totals
         if jobs := latency.latest(pick(short_jobs), ids):
             summary[name]["short_jobs"] = jobs
+        if scenes := translation.latest(pick(translated), ids):
+            summary[name]["translations"] = scenes
+        if rated := review.latest(pick(reviews), ids):
+            summary[name]["reviews"] = rated
     ran_on = {run.ollama_hostname.casefold() for run in runs if run.ollama_hostname}
     for serve in family.serve.values():
         if runs and serve.host not in ran_on:
@@ -224,6 +232,8 @@ def compute(family: Family, runs: list[Run]) -> dict:
         "memory": memory, "gaps": gaps,
         **({"decisions": judged, "decision_misses": misses} if judged else {}),
         **({"short_jobs": short_jobs} if short_jobs else {}),
+        **({"translations": translated, "translation_misses": translation_misses} if translated else {}),
+        **({"reviews": reviews} if reviews else {}),
         **({"role": {"host": family.role.host, "needs": list(family.role.needs), "pick": family.role.pick,
                      "quants": {a: "/".join(m) for a, m in family.role.members.items()}}} if family.role else {}),
     }

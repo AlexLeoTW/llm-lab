@@ -212,10 +212,10 @@ def _parse_role(name: str, path: Path, data: dict) -> Family:
     for alias, item in data["candidates"].items():
         if not ALIAS.fullmatch(alias):
             raise ConfigError(f"invalid candidate alias {alias!r}")
-        if extra := item.keys() - {"model", "quant"}:
+        if extra := item.keys() - {"model", "quant", "label"}:
             raise ConfigError(f"candidate {alias!r}: {', '.join(sorted(extra))} belongs in the model folder")
         source, = load(item["model"]).pick([item["quant"]])
-        candidates[alias] = replace(source, alias=alias, default=True)
+        candidates[alias] = replace(source, alias=alias, default=True, label=item.get("label", source.label))
         members[alias] = (item["model"], item["quant"])
     pick = data.get("pick")
     if pick is not None and pick not in candidates:

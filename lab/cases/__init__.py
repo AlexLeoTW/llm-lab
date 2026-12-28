@@ -14,7 +14,7 @@ from typing import Callable
 @dataclass(frozen=True)
 class Case:
     id: str
-    kind: str  # throughput | coding | reasoning | retrieval | tool | vision | decision | title | caption
+    kind: str  # throughput | coding | reasoning | retrieval | tool | vision | decision | title | caption | translation
     prompt: str
     expected: object = None
     endpoint: str = "chat"  # chat | generate | decision
@@ -51,4 +51,4 @@ def tool(name: str, description: str, properties: dict, strict: bool = True) -> 
 
 
 # Register the sets.
-from . import chat, coding, hard, judge, throughput, tiny, vision  # noqa: E402,F401
+from . import chat, coding, hard, judge, throughput, tiny, translate, vision  # noqa: E402,F401

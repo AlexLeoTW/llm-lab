@@ -68,13 +68,24 @@ models/<family>/
 
 Setup scripts call a handful of helpers from [scripts/lib.sh](../scripts/lib.sh): `pull`, `create`, `create_from`, and `hf_download`. `pull` skips installed tags, so re-running a script never swaps in newer weights than the ones benchmarked. Declare any `ollama_data/imports/…` folder a script creates in the candidate's `imports` list, so cleanup can remove it.
 
-Suites pick case sets from the shared library in [lab/cases](../lab/cases): `throughput`, `coding-answer`, `tool-call`, `chat-quick`, `chat-extra`, `coding-hard`, `retrieval`, `vision`, `omp-judge`, `omp-title`, and `omp-caption`. Families that use the same sets can be compared.
+Suites pick case sets from the shared library in [lab/cases](../lab/cases): `throughput`, `coding-answer`, `tool-call`, `chat-quick`, `chat-extra`, `coding-hard`, `retrieval`, `vision`, `omp-judge`, `omp-title`, `omp-caption`, and `translate`. Families that use the same sets can be compared.
 
 The chat sets saturate on current models, so use them to catch broken builds, not to rank quants. `coding-hard` generates tasks with computed answers: `params = { count = 2, levels = [1, 2, 3] }` gives 30, two per template and level. Levels 1 to 3 proved too easy in trial runs; levels 4 to 6 are the same tasks at greater length, and need at least 32K output tokens in a 64K context. Raise `count` for more distinct tasks (earlier ones stay the same), and drop levels the best quant always passes or always fails. `repeats` asks the same tasks again.
 
 `omp-judge` is for models that pick a reasoning level for [Oh My Pi](https://github.com/can1357/oh-my-pi), not for coding models. It asks OMP's own question about the 60 prompts in [judge.toml](../lab/cases/judge.toml), with the `low` to `xhigh` levels, without `high`, and without `medium`. Models with Ollama's `decision` capability answer through `/v1/systemone`, all others through `/api/chat`. The labels are opinions, so review them before you trust a ranking. Use it in a model folder to compare quants of one judge, and in [roles/omp-judge](../roles/omp-judge) to compare judges.
 
 `omp-title` and `omp-caption` ask for session titles and one-line captions of agent steps, the way OMP asks its `tiny` model. The inputs are in [titles.toml](../lab/cases/titles.toml) and [captions.toml](../lab/cases/captions.toml). Replies are cleaned up as OMP does it, then checked for key facts and listed false claims. A caption with the right facts that OMP would cut at 120 characters is `misformatted`; a reply that OMP would discard is `malformed`. OMP's prompts ask for 3 to 6 words in a title and at most 12 in a caption; replies outside that can pass, and the report counts them. Key words cannot judge style or catch every invented fact, so also read the replies. If a label turns out wrong, correct it in the TOML file and run `lab report` again: saved runs are graded by the current labels as long as the input is unchanged. Each run first times one extra request while the model loads. The report then gives the median and slowest times for a loaded model, captions that miss OMP's 15-second limit, and replies that leak reasoning.
+
+`translate` is for fan translation between Traditional Chinese (Taiwan), Japanese, and English. It sends the 12 scenes in [scenes.toml](../lab/cases/scenes.toml), one for each source language in manga, subtitles, novels, and games, whole and with a glossary, once per target language. That gives 24 requests, four per direction. Rules then check each line: known traps such as false friends and idioms, glossary terms, script and local wording, tags, subtitle length, and numbering. A scene passes only if every check does, so compare the check counts in the report, not only the scenes. If a fair translation fails a check, widen the check in `scenes.toml` and run `lab report` again: saved runs are graded by the current checks as long as the scene's input is unchanged. The scenes are invented; never add text from published works, because this repository is public.
+
+The rules cannot judge style, so rate the run yourself as well:
+
+1. `lab review RUN_ID` writes `reviews/RUN_ID.html`, which works for a raw or a published run, so you can do it on the laptop after `git pull`. The page shows each scene's translations under letters, reshuffled for every scene, and never names the models.
+2. Score them from 1 to 5, and use **Save ratings**. You can stop at any time; the browser keeps the scores.
+3. `lab review RUN_ID --ratings FILE` stores the scores as `reviews/RUN_ID.json` in the model folder or role. Commit it: the file is public and holds only scores.
+4. `lab report NAME` adds them to the report. Rate before you read the report, which names the models.
+
+Use it in a model folder to compare quants, and in [roles/fan-translation](../roles/fan-translation) to compare models.
 
 The archived `hard` runs also used an `agent-tasks` set of multi-turn tool work. It was dropped because no model missed more than one of its 18 tasks; `lab/workspace.py` is there to grade those runs. The set and its earlier trial runs are at the git tag `archive/coding-hard`.
 
@@ -88,9 +99,10 @@ Two decisions are kept apart. A model folder answers which quant of this model t
 roles/<role>/
   role.toml                  the job, its host and needs, one quant per model, suites, the pick
   runs/, report.md, facts.json, charts/   as in a model folder
+  reviews/<run-id>.json      scores from lab review, for translation runs; model folders can have them too
 ```
 
-A role's candidates only point at quants, as `model = "gemma4-e4b"` and `quant = "q4"`; tags, setup scripts, and pinned weights stay in the model folder. `setup`, `preflight`, `bench`, `publish`, `report`, and `cleanup` take a role name wherever they take a family.
+A role's candidates only point at quants, as `model = "gemma4-e4b"` and `quant = "q4"`, with an optional `label` when the quant's own label does not name the model; tags, setup scripts, and pinned weights stay in the model folder. `setup`, `preflight`, `bench`, `publish`, `report`, and `cleanup` take a role name wherever they take a family.
 
 1. Compare quants in each model's folder, and choose one. Skip this for a model with one usable quant, or one that is clearly unsuitable at a good quant.
 2. Name the chosen quants in `role.toml`, and run the role's suite on its host.

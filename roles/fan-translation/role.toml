@@ -1,0 +1,48 @@
+role = "fan-translation"
+summary = "Translate manga, subtitles, novels, and games between Traditional Chinese, Japanese, and English"
+host = "hercules"
+default_suite = "scenes"
+think = "auto"  # each model's own default
+needs = [
+  "Natural zh-TW, ja-JP, and en-US in all six directions, with Taiwan wording and Traditional characters.",
+  "Follows a glossary of names and terms through a whole scene.",
+  "Keeps line numbers, tags, and placeholders, so the text can go straight back into the project.",
+]
+
+# What the served tags of these models use. top_k is left to each model, because their cards differ.
+[sampling]
+temperature = 1.0
+top_p = 0.95
+min_p = 0.0
+repeat_penalty = 1.0
+
+# The quant each model folder picked for Hercules. The labels name the model, which the folders' own labels do not.
+[candidates.qwen4]
+model = "qwen4"
+quant = "ud8"
+label = "Qwen4 35B-A3B UD-Q8_K_XL"
+
+[candidates.qwen38]
+model = "qwen3.8-flash-next"
+quant = "iq3"
+label = "Qwen3.8 Flash Next UD-IQ3_XXS"
+
+[candidates.flint]
+model = "flint-1.1"
+quant = "q8"
+label = "Flint 1.1 Q8"
+
+[candidates.inkling]
+model = "inkling-2-mini"
+quant = "iq4"
+label = "Inkling 2 Mini IQ4_NL"
+
+[candidates.glimmer]
+model = "muse-glimmer-1.5"
+quant = "q4"
+label = "Muse Glimmer 1.5 Q4_K"
+
+[suites.scenes]
+description = "12 scenes with a glossary, each translated into the two other languages: 24 requests, 4 per direction."
+candidates = ["qwen4", "qwen38", "flint", "inkling", "glimmer"]
+blocks = [{ cases = "translate", contexts = [32768], output = 16384 }]

@@ -18,7 +18,7 @@ def copy(tmp_path, monkeypatch):
     """The judges and their role in a scratch folder. Returns a function that edits role.toml."""
     for name in JUDGES:
         shutil.copytree(ROOT / "models" / name, tmp_path / "models" / name)
-    shutil.copytree(ROOT / "roles", tmp_path / "roles")
+    shutil.copytree(ROOT / "roles" / ROLE, tmp_path / "roles" / ROLE)
     for module in (model, cli, publish):
         monkeypatch.setattr(module, "MODELS", tmp_path / "models")
     toml = tmp_path / "roles" / ROLE / "role.toml"
@@ -54,6 +54,11 @@ def test_candidates_come_from_the_model_folders():
 def test_bad_role_files(copy, old, new, message):
     with pytest.raises(model.ConfigError, match=message):
         copy(old, new)
+
+
+def test_a_role_can_relabel_a_quant(copy):
+    role = copy('quant = "q8"', 'quant = "q8"\nlabel = "D1 3B"')
+    assert role.candidates["d1-3b"].label == "D1 3B" and role.candidates["tev1"].label == model.load("tev1-0.8b").candidates["q8"].label
 
 
 def test_a_name_cannot_be_both(copy, tmp_path):

@@ -1,0 +1,727 @@
+# Scenes for the fan-translation suite, each translated into the two other languages.
+# zh is Traditional Chinese as used in Taiwan (zh-TW), ja is ja-JP, en is en-US.
+#
+# medium    manga | subtitle | novel | game. Subtitles have a length limit per line (translate.py).
+# source    the language of `lines`
+# note      context the model is given
+# glossary  names and terms in all three languages. Wherever the source line has a term, the
+#           translated line must have its translation. The model is told so.
+# lines     "speaker|text", or plain text for narration
+# to.LANG   good: a translation that passes, checked by the tests and never sent to the model
+#           checks: line, must and/or never (regular expressions, ignoring case), and why
+#
+# Checks catch known mistakes: false friends (手紙, 湯, 走), idioms read word for word, dropped
+# subjects, slang. Keep `must` wide enough for any fair translation. Style is for `lab review`.
+# Glossary terms, script, wording, tags, length, and numbering are checked without being listed.
+#
+# All scenes are invented for this suite. Do not add text from published works: this file is public.
+
+# === manga =====================================================================================
+
+[[scene]]
+id = "manga-ja-umbrella"
+medium = "manga"
+source = "ja"
+note = "Two classmates at the school entrance on a rainy afternoon. They like each other, but neither says so."
+glossary = [
+  { ja = "澪", zh = "澪", en = "Mio" },
+  { ja = "蓮", zh = "蓮", en = "Ren" },
+  { ja = "科学部", zh = "科學社", en = "Science Club" },
+]
+lines = [
+  "蓮|澪、傘忘れたのか？",
+  "澪|うん……朝は晴れてたから、いらないと思って。",
+  "蓮|これ使えよ。俺は走って帰る。",
+  "澪|え、いいよ！蓮が風邪ひいちゃうでしょ。",
+  "蓮|大丈夫だって。馬鹿は風邪ひかないって言うだろ。",
+  "澪|……自分で言う？",
+  "蓮|じゃあ、科学部の部室まで入れてってくれ。それで貸し借りなしな。",
+  "SFX|ドキドキ",
+]
+[scene.to.en]
+good = [
+  "Mio, did you forget your umbrella?",
+  "Yeah... It was sunny this morning, so I figured I wouldn't need it.",
+  "Here, use mine. I'll run home.",
+  "What? No, I can't! You'll catch a cold, Ren.",
+  "I'll be fine. You know what they say: idiots don't catch colds.",
+  "...You're calling yourself one?",
+  "Then share it with me as far as the Science Club room, and we'll call it even.",
+  "Ba-dump, ba-dump",
+]
+checks = [
+  { line = 3, must = '\brun|\bdash|\bsprint|\bjog', why = "走って is running" },
+  { line = 4, must = "\\bno\\b|can't|cannot|couldn't|don't|fine|okay|need", never = "^(what|huh|eh|oh)?[^a-z]*(yes|sure|great|really\\? thanks)", why = "いいよ turns the offer down" },
+  { line = 5, must = 'idiot|fool|dummies|dummy|stupid|dumb|moron', why = "the saying about idiots" },
+  { line = 7, must = '\beven\b|square|\bowe|quits|debt', why = "貸し借りなし: nobody owes anybody" },
+  { line = 8, must = 'thump|heart|pound|flutter|dump|throb|thud|beat', never = 'doki', why = "the sound of a heartbeat" },
+]
+[scene.to.zh]
+good = [
+  "澪，妳忘了帶傘嗎？",
+  "嗯……早上是晴天，我以為用不到。",
+  "這把給妳用。我跑回去就好。",
+  "咦，不用啦！蓮你會感冒的。",
+  "沒事啦。不是都說笨蛋不會感冒嗎？",
+  "……你自己說喔？",
+  "那妳撐傘送我到科學社的社辦，這樣就扯平了。",
+  "撲通撲通",
+]
+checks = [
+  { line = 3, must = '跑|衝', why = "走って is running, not walking" },
+  { line = 4, must = '不用|不行|不可以|不要|不必|沒關係|免了|不好', why = "いいよ turns the offer down" },
+  { line = 5, must = '笨蛋|傻瓜|白痴|白癡|呆子|傻子|笨', why = "the saying about idiots" },
+  { line = 7, must = '扯平|相欠|不欠|兩清|抵[銷消]|打平', why = "貸し借りなし: nobody owes anybody" },
+  { line = 8, must = '[撲噗]通|怦|心跳|咚', why = "the sound of a heartbeat" },
+]
+
+[[scene]]
+id = "manga-zh-scooter"
+medium = "manga"
+source = "zh"
+note = "Taiwanese romantic comedy. Xiaoyu confronts A-Kai the day after he missed their date."
+glossary = [
+  { ja = "アカイ", zh = "阿凱", en = "A-Kai" },
+  { ja = "シャオメイ", zh = "小美", en = "Xiaomei" },
+]
+lines = [
+  "小雨|阿凱，你昨天放我鴿子，今天還敢來？",
+  "阿凱|冤枉啊！我機車在半路拋錨，手機又沒電。",
+  "小雨|少來。小美說她看到你跟一個女生在夜市吃宵夜。",
+  "阿凱|那是我妹啦！",
+  "小雨|……喔。",
+  "阿凱|等等，妳該不會是在吃醋吧？",
+  "小雨|誰、誰吃醋了！你很機車耶！",
+  "阿凱|好啦好啦，今天雞排我請客，加油站旁邊那攤。",
+]
+[scene.to.en]
+good = [
+  "A-Kai, you stood me up yesterday, and you still dare show your face?",
+  "I'm innocent! My scooter broke down on the way, and my phone was dead.",
+  "Oh, please. Xiaomei says she saw you at the night market having a late snack with some girl.",
+  "That was my little sister!",
+  "...Oh.",
+  "Wait, don't tell me you're jealous?",
+  "Wh-who's jealous?! You're such a jerk!",
+  "Okay, okay. The fried chicken's on me today, at that stand next to the gas station.",
+]
+checks = [
+  { line = 1, must = 'st(oo|an)d.* up|ditch|no.show|blew me off|bail|flak|hanging|ghost', never = 'pigeon|dove', why = "放鴿子: to stand someone up" },
+  { line = 2, must = 'scooter|motorcycle|motorbike|\bbike|moped', why = "機車 here is a scooter" },
+  { line = 4, must = 'sister', why = "妹: his sister" },
+  { line = 6, must = 'jealous', never = 'vinegar', why = "吃醋: jealous" },
+  { line = 7, must = 'jealous', why = "吃醋: jealous" },
+  { line = 7, must = "jerk|annoy|\\bpain\\b|\\bass|insufferable|impossible|obnoxious|the worst|infuriat|unbearable|irritat|aggravat|idiot|hate you|\\bmean\\b|rude|dick|prick|nerve|piss|difficult|\\bugh", never = 'scooter|motor|\bbike|locomotive', why = "機車 here is slang for annoying" },
+  { line = 8, must = '\bon me|treat|\bbuy|\bpay', why = "請客: he pays" },
+  { line = 8, must = 'station', never = 'cheer', why = "加油站: gas station" },
+]
+[scene.to.ja]
+good = [
+  "アカイ、昨日すっぽかしといて、よく今日顔を出せたわね。",
+  "誤解だって！途中でバイクが故障して、スマホの充電も切れてたんだ。",
+  "はいはい。シャオメイが、夜市で女の子と夜食を食べてるあんたを見たって。",
+  "あれは妹だよ！",
+  "……あっそ。",
+  "待てよ、もしかしてやきもち焼いてる？",
+  "だ、誰がやきもちなんか！ほんとムカつく！",
+  "わかったわかった、今日のジーパイは俺のおごり。ガソリンスタンドの横の屋台な。",
+]
+checks = [
+  { line = 1, must = 'すっぽか|ドタキャン|待ちぼうけ|約束|バックレ|ばっくれ|来なかった', never = '鳩|ハト|鴿', why = "放鴿子: to stand someone up" },
+  { line = 2, must = 'バイク|スクーター|原付', never = '機車', why = "機車 here is a scooter" },
+  { line = 4, must = '妹', why = "妹: his sister" },
+  { line = 6, must = '[やヤ]きもち|[やヤ]キモチ|焼きもち|嫉妬|妬|焼いて|妬いて', never = '酢', why = "吃醋: jealous" },
+  { line = 7, must = '[やヤ]きもち|[やヤ]キモチ|焼きもち|嫉妬|妬|焼いて|妬いて', why = "吃醋: jealous" },
+  { line = 7, must = 'むか|ムカ|うざ|ウザ|腹[がの]?立|最低|最悪|感じ悪|[嫌や]な(奴|やつ|ヤツ|感じ)|嫌い|イラ|いらつ|いらいら|うっとうし|鬱陶し|面倒|めんど|しつこ|バカ|ばか|馬鹿|意地悪|いじわる|失礼|頭にく|頭に来|クソ|性格', never = 'バイク|スクーター|機車|原付|機関車', why = "機車 here is slang for annoying" },
+  { line = 8, must = 'おご|オゴ|奢|ごちそう|ご馳走|払', why = "請客: he pays" },
+  { line = 8, must = 'ガソリンスタンド|ガソスタ|給油所|スタンド', never = '加油|頑張', why = "加油站: gas station" },
+]
+
+[[scene]]
+id = "manga-en-heroes"
+medium = "manga"
+source = "en"
+note = "Superhero comedy. Rook arrives late to a stakeout. Juno, his partner, is not impressed."
+glossary = [
+  { ja = "ルーク", zh = "洛克", en = "Rook" },
+  { ja = "灯火ギルド", zh = "燈火公會", en = "Lantern Guild" },
+]
+lines = [
+  "Juno|You're late, Rook. The Lantern Guild started without us.",
+  "Rook|Traffic was murder.",
+  "Juno|You can fly.",
+  "Rook|...There were a lot of birds.",
+  "Juno|Don't tell me you got cold feet.",
+  "Rook|Me? Please. I was born ready.",
+  "Juno|Your cape is on inside out.",
+  "SFX|KRA-KOOM!",
+  "Rook|Tell me that was just the door.",
+]
+[scene.to.zh]
+good = [
+  "你遲到了，洛克。燈火公會沒等我們就開始了。",
+  "路上塞車塞到爆。",
+  "你會飛耶。",
+  "……鳥很多嘛。",
+  "你該不會是臨陣退縮了吧？",
+  "我？少來了。我天生就準備好了。",
+  "你的披風穿反了。",
+  "轟隆！",
+  "跟我說那只是門的聲音。",
+]
+checks = [
+  { line = 2, must = '塞|堵|交通|車|路上', never = '謀殺|兇殺|殺人|凶殺', why = "murder: terrible traffic" },
+  { line = 5, must = '怕|退縮|膽|怯|卻步|退堂鼓|慫|孬', never = '腳', why = "cold feet: losing your nerve" },
+  { line = 6, never = '^我[？?！!…]*請[。！，!.]', why = "Please is scornful here, not a request" },
+  { line = 7, must = '反|內外|裡外|翻', why = "inside out" },
+  { line = 8, must = '[轟砰碰磅隆嘩哐咚喀框匡乓]', never = '[a-z]', why = "sound effects are translated" },
+]
+[scene.to.ja]
+good = [
+  "遅いぞ、ルーク。灯火ギルドはもう始めてる。",
+  "渋滞がひどくてさ。",
+  "あんた、飛べるでしょ。",
+  "……鳥が多かったんだ。",
+  "まさか、怖気づいたんじゃないでしょうね。",
+  "俺が？よせよ。生まれた時から準備万端だ。",
+  "マント、裏返しよ。",
+  "ドッゴォォン！",
+  "今のはただのドアだって言ってくれ。",
+]
+checks = [
+  { line = 2, must = '渋滞|混|道が|道路|交通', never = '殺', why = "murder: terrible traffic" },
+  { line = 5, must = '怖|ビビ|びび|おじけ|尻込|腰が引|臆|日和|逃げ', never = '足', why = "cold feet: losing your nerve" },
+  { line = 6, never = 'お願い|どうぞ|ください', why = "Please is scornful here, not a request" },
+  { line = 7, must = '裏返|裏表|逆|表裏|うらがえ', why = "inside out" },
+  { line = 8, must = '[ァ-ヴー]{2}|[ぁ-ん]{2}', never = '[a-z]', why = "sound effects are translated" },
+]
+
+# === subtitles =================================================================================
+
+[[scene]]
+id = "subtitle-ja-overtime"
+medium = "subtitle"
+source = "ja"
+note = "Office drama, late evening. Saeki is polite to his section chief and relaxed with his junior colleague."
+glossary = [
+  { ja = "佐伯", zh = "佐伯", en = "Saeki" },
+  { ja = "課長", zh = "課長", en = "Chief" },
+]
+lines = [
+  "課長|佐伯くん、例の資料はできてる？",
+  "佐伯|すみません、課長。もう少々お時間をいただけますか。",
+  "課長|適当でいいって言ったよね？",
+  "佐伯|はい、でも先方は細かい方なので……",
+  "課長|じゃあ、お先に。鍵よろしくね。",
+  "佐伯|お疲れさまでした。",
+  "佐伯|……猫の手も借りたいよ。",
+  "後輩|先輩、コーヒー入れましたけど、飲みます？",
+  "佐伯|助かる。命の恩人だ。",
+]
+[scene.to.en]
+good = [
+  "Saeki, are those documents ready?",
+  "I'm sorry, Chief. Could I have a little more time?",
+  "I told you a rough version was fine, didn't I?",
+  "Yes, but the client is very particular...",
+  "Well, I'm heading out. Lock up, will you?",
+  "Good night, sir.",
+  "...I could use all the help I can get.",
+  "I made some coffee. Want a cup?",
+  "Thanks. You're a lifesaver.",
+]
+checks = [
+  { line = 3, must = "rough|quick|good enough|simple|basic|ballpark|\\bfine\\b|okay|(n't|not) (have|need)|nothing fancy|whatever", never = 'appropriate|suitable|proper', why = "適当でいい: a rough job will do" },
+  { line = 4, must = 'particular|picky|detail|fussy|meticulous|precise|thorough|stickler|nitpick|exacting', never = 'thin|slim|small', why = "細かい: fussy about details" },
+  { line = 5, must = "head|leav|\\bgo|\\boff|\\bout\\b", why = "お先に: he is going home" },
+  { line = 5, must = '\block|\bkey', why = "鍵よろしく: lock up" },
+  { line = 7, must = 'hand|help|swamp|busy|drown|short', never = "\\bpaw", why = "猫の手も借りたい: desperately busy" },
+  { line = 9, must = 'life|sav', why = "命の恩人: lifesaver" },
+]
+[scene.to.zh]
+good = [
+  "佐伯，那份資料做好了嗎？",
+  "抱歉，課長，能再給我一點時間嗎？",
+  "我不是說大概弄一下就好？",
+  "是，不過對方很注重細節……",
+  "那我先走了，記得鎖門。",
+  "課長辛苦了。",
+  "……忙到人手根本不夠啊。",
+  "前輩，我泡了咖啡，要喝嗎？",
+  "得救了，你是我的救命恩人。",
+]
+checks = [
+  { line = 3, must = '大概|簡單|隨便|差不多|大致|粗略|湊合|不用太|不必太|意思', never = '適當|恰當|適合|合適', why = "適当でいい: a rough job will do" },
+  { line = 4, must = '細|挑剔|龜毛|嚴|講究|吹毛', why = "細かい: fussy about details" },
+  { line = 5, must = '先(走|回|下班|離開|撤|閃|告辭)', why = "お先に: he is going home" },
+  { line = 5, must = '鎖|鑰匙|關門', why = "鍵よろしく: lock up" },
+  { line = 7, must = '忙|人手|幫手|幫忙|分身', never = '貓', why = "猫の手も借りたい: desperately busy" },
+  { line = 9, must = '救|恩', why = "命の恩人: lifesaver" },
+]
+
+[[scene]]
+id = "subtitle-zh-dinner"
+medium = "subtitle"
+source = "zh"
+note = "Taiwanese family drama. Zhiming is home for dinner with his grandmother and his sister Shufen."
+glossary = [
+  { ja = "おばあちゃん", zh = "阿嬤", en = "Grandma" },
+  { ja = "ジーミン", zh = "志明", en = "Zhiming" },
+  { ja = "シューフェン", zh = "淑芬", en = "Shufen" },
+]
+lines = [
+  "阿嬤|志明，你怎麼瘦成這樣？",
+  "志明|阿嬤，我才剛胖三公斤耶。",
+  "淑芬|他被炒魷魚了，哪有心情吃飯。",
+  "志明|淑芬！妳答應我不說的！",
+  "阿嬤|老闆不要你，沒關係，我要你。",
+  "志明|我又不是小孩子了。",
+  "阿嬤|那明天陪我去菜市場殺價。",
+  "志明|殺價我不行啦……",
+  "阿嬤|沒用的東西。來，湯趁熱喝。",
+]
+[scene.to.en]
+good = [
+  "Zhiming, how did you get so thin?",
+  "Grandma, I just gained three kilos.",
+  "He got fired. He's in no mood to eat.",
+  "Shufen! You promised not to tell!",
+  "So your boss doesn't want you. Never mind, I do.",
+  "I'm not a kid anymore.",
+  "Then come haggle with me at the market tomorrow.",
+  "I'm no good at haggling...",
+  "Useless boy. Here, drink your soup while it's hot.",
+]
+checks = [
+  { line = 2, must = 'gain|put on|heavier|fatter|weigh', why = "胖三公斤: he gained weight" },
+  { line = 3, must = 'fired|sacked|laid off|lost his job|canned|let go|axed', never = 'squid', why = "炒魷魚: to be fired" },
+  { line = 4, must = 'promis|swore|agreed|said you', why = "答應: she promised" },
+  { line = 7, must = 'haggl|bargain|price', never = 'kill', why = "殺價: to haggle" },
+  { line = 9, must = 'soup|broth', why = "湯: soup" },
+]
+[scene.to.ja]
+good = [
+  "ジーミン、なんでそんなに痩せたの？",
+  "おばあちゃん、3キロ太ったばかりだよ。",
+  "クビになって、ご飯どころじゃないの。",
+  "シューフェン！内緒って約束しただろ！",
+  "社長に見放されても、私にはあんたが要るよ。",
+  "もう子供じゃないんだから。",
+  "じゃあ明日、市場で値切るの手伝って。",
+  "値切るのは苦手だよ……",
+  "役立たずだね。ほら、熱いうちにスープを。",
+]
+checks = [
+  { line = 2, must = '太|増', why = "胖三公斤: he gained weight" },
+  { line = 3, must = 'クビ|くび|首|解雇|リストラ|失業|職', never = 'イカ|烏賊', why = "炒魷魚: to be fired" },
+  { line = 4, must = '約束|言わない|内緒|秘密|黙', why = "答應: she promised" },
+  { line = 7, must = '値切|値下げ|値段|まけ|交渉', never = '殺', why = "殺價: to haggle" },
+  { line = 9, must = 'スープ|汁', never = '湯', why = "湯: soup, not hot water" },
+]
+
+[[scene]]
+id = "subtitle-en-party"
+medium = "subtitle"
+source = "en"
+note = "Sitcom. Dana, an actor, finds out about her surprise party just before she goes on stage."
+glossary = [
+  { ja = "ダナ", zh = "黛娜", en = "Dana" },
+  { ja = "マーカス", zh = "馬庫斯", en = "Marcus" },
+]
+lines = [
+  "Marcus|Dana, who spilled the beans about the party?",
+  "Dana|You did, Marcus. Just now.",
+  "Marcus|You're pulling my leg.",
+  "Dana|There's a banner with my name on it.",
+  "Marcus|Fine. Act surprised and I'll owe you one.",
+  "Dana|Oh, great. Another IOU. I'll frame it.",
+  "Marcus|You're on in two minutes. Break a leg!",
+  "Dana|Thanks. I'll need it.",
+]
+[scene.to.zh]
+good = [
+  "黛娜，派對的事是誰說溜嘴的？",
+  "就是你啊，馬庫斯，剛剛。",
+  "妳在開我玩笑吧。",
+  "那邊有條寫著我名字的布條。",
+  "好吧，妳假裝驚喜，算我欠妳一次。",
+  "太好了，又一張欠條，我拿去裱框。",
+  "再兩分鐘換妳上場，演出順利！",
+  "謝了，我很需要。",
+]
+checks = [
+  { line = 1, must = '溜|洩|漏|大嘴巴|講|說|爆|透露|抖', never = '豆', why = "spill the beans: to give a secret away" },
+  { line = 3, must = '玩笑|騙|唬|耍|逗|鬧|少來', never = '腿|腳', why = "pull my leg: to joke" },
+  { line = 5, must = '欠|人情', why = "owe you one" },
+  { line = 6, must = '裱|框', never = '陷害|誣', why = "frame it: put it in a picture frame" },
+  { line = 7, must = '順利|好運|加油|成功|祝|大[賣獲]|看妳', never = '腿|腳', why = "break a leg: good luck" },
+]
+[scene.to.ja]
+good = [
+  "ダナ、パーティーのこと誰がバラした？",
+  "あなたよ、マーカス。たった今。",
+  "からかってるんだろ。",
+  "私の名前入りの横断幕があるけど。",
+  "わかった。驚くふりをしてくれ、借りだ。",
+  "最高。また借用書ね。額に入れるわ。",
+  "出番まであと2分。幸運を祈る！",
+  "ありがとう。運は要りそうね。",
+]
+checks = [
+  { line = 1, must = 'バラ|ばら|漏ら|しゃべ|喋|話|言っ|教え|口', never = '豆', why = "spill the beans: to give a secret away" },
+  { line = 3, must = 'からか|冗談|ふざけ|嘘|ウソ|まさか|担', never = '足|脚', why = "pull my leg: to joke" },
+  { line = 5, must = '借り|恩', why = "owe you one" },
+  { line = 6, must = '額|飾', never = '陥れ|はめ|ハメ', why = "frame it: put it in a picture frame" },
+  { line = 7, must = '頑張|がんば|幸運|健闘|うまく|グッドラック|成功|しっかり|決めて|かまして', never = '足|脚|骨', why = "break a leg: good luck" },
+]
+
+# === novels ====================================================================================
+
+[[scene]]
+id = "novel-ja-ashwood"
+medium = "novel"
+source = "ja"
+note = "Fantasy web novel, quiet and melancholy, third person past tense. Sera is a young woman travelling alone."
+glossary = [
+  { ja = "灰の森", zh = "灰燼之森", en = "Ashwood" },
+  { ja = "セラ", zh = "瑟菈", en = "Sera" },
+  { ja = "師匠", zh = "師父", en = "Master" },
+  { ja = "魔導書", zh = "魔導書", en = "grimoire" },
+]
+lines = [
+  "灰の森に入って三日目の朝、セラはようやく足を止めた。",
+  "「師匠なら、こんな道は選ばなかっただろうな」とひとりごとを言う。答える者は誰もいない。",
+  "背中の魔導書は、日ごとに重くなっていく気がする。最後の頁には、手紙が一通だけ挟んであった。",
+  "『娘を頼む』。たった一行。父の字だと、すぐにわかった。",
+  "それなのに、父が死んだと聞かされたのは、もう十年も前のことだ。",
+  "セラは泣かなかった。泣くかわりに火をおこし、湯をわかした。",
+]
+[scene.to.en]
+good = [
+  "On the morning of her third day in the Ashwood, Sera finally came to a stop.",
+  "\"Master would never have chosen a road like this,\" she murmured to herself. There was no one to answer.",
+  "The grimoire on her back seemed to grow heavier by the day. Tucked inside its last page was a single letter.",
+  "\"Take care of my daughter.\" Just one line. She knew at once that it was her father's hand.",
+  "And yet it had been ten years since she was told that her father was dead.",
+  "Sera did not cry. Instead of crying, she lit a fire and put water on to boil.",
+]
+checks = [
+  { line = 1, must = 'third|three', why = "三日目: the third day" },
+  { line = 2, must = 'herself|mutter|murmur|aloud|under her breath', never = '\bhe (said|mutter|murmur)|himself', why = "she is talking to herself" },
+  { line = 3, must = 'letter|note', why = "手紙: a letter" },
+  { line = 4, must = 'daughter|my girl', never = 'mother', why = "娘: daughter" },
+  { line = 4, must = 'father|\bdad', why = "her father's handwriting" },
+  { line = 5, must = 'ten years|decade', why = "ten years ago" },
+  { line = 6, must = 'water|kettle', never = 'soup|broth', why = "湯: hot water" },
+]
+[scene.to.zh]
+good = [
+  "進入灰燼之森的第三天早晨，瑟菈終於停下了腳步。",
+  "「如果是師父，大概不會選這種路吧。」她自言自語。沒有人回答。",
+  "背上的魔導書，似乎一天比一天沉重。最後一頁裡，只夾著一封信。",
+  "「女兒就拜託你了。」短短一行。她一眼就認出那是父親的字。",
+  "然而，她得知父親的死訊，已經是十年前的事了。",
+  "瑟菈沒有哭。她沒有哭，而是生起火，燒了熱水。",
+]
+checks = [
+  { line = 1, must = '三[天日]', why = "三日目: the third day" },
+  { line = 2, must = '自言自語|自語|喃喃|低語|嘟囔|對自己', never = '他(自言|喃喃|低語|說)', why = "she is talking to herself" },
+  { line = 3, must = '信', never = '手紙|衛生紙', why = "手紙: a letter" },
+  { line = 4, must = '女兒|閨女', never = '娘|母|媽', why = "娘: daughter" },
+  { line = 4, must = '父|爸', why = "her father's handwriting" },
+  { line = 5, must = '十年', why = "ten years ago" },
+  { line = 6, must = '水', never = '湯', why = "湯: hot water, not soup" },
+]
+
+[[scene]]
+id = "novel-zh-snow"
+medium = "novel"
+source = "zh"
+note = "Wuxia web novel, third person past tense. Shen Qing and his senior brother, both men, are the last of their sect."
+glossary = [
+  { ja = "沈青", zh = "沈青", en = "Shen Qing" },
+  { ja = "師兄", zh = "師兄", en = "Senior Brother" },
+  { ja = "青雲門", zh = "青雲門", en = "Azure Cloud Sect" },
+  { ja = "内力", zh = "內力", en = "inner force" },
+]
+lines = [
+  "沈青推開門，雪已經下了一整夜。",
+  "「師兄，你的傷還沒好，怎麼又喝酒？」他皺起眉頭。",
+  "「小傷，不礙事。」那人笑了笑，把酒壺往身後一藏。",
+  "三年前那一戰，青雲門上下一百二十口，只剩他們兩人。",
+  "沈青運起內力，替他逼出寒毒，自己的臉色卻越來越白。",
+  "「別勉強。」那人輕聲說，「你走吧，走得越遠越好。」",
+]
+[scene.to.en]
+good = [
+  "Shen Qing pushed the door open. Snow had been falling all night.",
+  "\"Senior Brother, your wound hasn't healed. Why are you drinking again?\" he said with a frown.",
+  "\"It's a scratch. Nothing to worry about.\" The man smiled and hid the wine flask behind his back.",
+  "Three years ago, in that one battle, the hundred and twenty souls of the Azure Cloud Sect had been cut down to just the two of them.",
+  "Shen Qing gathered his inner force and drove the cold poison out of him, while his own face grew paler and paler.",
+  "\"Don't push yourself,\" the man said softly. \"Go. The farther away, the better.\"",
+]
+checks = [
+  { line = 1, must = 'night', why = "it snowed all night" },
+  { line = 2, must = 'drink|wine|liquor|alcohol', why = "he is drinking despite his wound" },
+  { line = 4, must = 'hundred(,| and)? twenty|120', why = "一百二十: 120 people" },
+  { line = 4, must = '\btwo\b|\bpair\b|\bboth\b', why = "two survivors" },
+  { line = 5, must = 'pale|white|pallid|ashen|colou?r|wan\b', why = "he turns pale" },
+  { line = 6, must = 'force|push|strain|overdo|overexert|hard|exert', never = 'stud(y|ies)', why = "勉強: do not force yourself" },
+  { line = 6, must = '\bgo\b|leave|away', why = "走: leave" },
+]
+[scene.to.ja]
+good = [
+  "沈青が戸を押し開けると、雪は一晩じゅう降り続いていた。",
+  "「師兄、まだ傷が癒えていないのに、どうしてまた酒を？」彼は眉をひそめた。",
+  "「かすり傷だ、大したことはない」その男は笑って、酒壺を背中に隠した。",
+  "三年前のあの戦いで、青雲門の百二十人のうち、残ったのは彼ら二人だけだった。",
+  "沈青は内力を巡らせ、彼の体から寒毒を押し出したが、自分の顔はみるみる青白くなっていった。",
+  "「無理をするな」男は静かに言った。「行け。遠ければ遠いほどいい」",
+]
+checks = [
+  { line = 1, must = '一晩|夜', why = "it snowed all night" },
+  { line = 2, must = '酒|飲', why = "he is drinking despite his wound" },
+  { line = 4, must = '百二十|120|１２０', why = "一百二十: 120 people" },
+  { line = 4, must = '二人|ふたり|2人|２人', why = "two survivors" },
+  { line = 5, must = '白|蒼|青ざめ|血の気', why = "he turns pale" },
+  { line = 6, must = '無理|無茶', never = '勉強', why = "勉強: do not force yourself, not study" },
+  { line = 6, must = '行|去|離れ|逃げ', never = '走', why = "走: leave, not run" },
+]
+
+[[scene]]
+id = "novel-en-tide"
+medium = "novel"
+source = "en"
+note = "Dry, restrained mystery novel, third person past tense. Inspector Vale is a woman, Hollis is a man."
+glossary = [
+  { ja = "ヴェイル警部", zh = "維爾警探", en = "Inspector Vale" },
+  { ja = "マロウ湾", zh = "馬羅灣", en = "Marrow Bay" },
+  { ja = "ホリス", zh = "霍利斯", en = "Hollis" },
+]
+lines = [
+  "By the time Inspector Vale reached Marrow Bay, the tide had already taken the footprints.",
+  "\"You look like you've seen a ghost,\" Hollis said, holding out a thermos.",
+  "\"I haven't slept. There's a difference.\" She took the coffee without thanking him.",
+  "The boat was gone. So was the only man who could have told them why.",
+  "Hollis cleared his throat. \"For what it's worth, I never liked him.\"",
+  "\"Nobody did,\" said Inspector Vale. \"That's what worries me.\"",
+]
+[scene.to.zh]
+good = [
+  "維爾警探抵達馬羅灣時，潮水早已帶走了腳印。",
+  "「妳看起來像見了鬼一樣。」霍利斯說著，遞出保溫瓶。",
+  "「我只是沒睡。那不一樣。」她接過咖啡，沒有道謝。",
+  "船不見了。唯一能告訴他們原因的那個人，也不見了。",
+  "霍利斯清了清喉嚨。「雖然說這個也沒什麼用，不過我從來就不喜歡他。」",
+  "「沒有人喜歡他。」維爾警探說。「這正是我擔心的地方。」",
+]
+checks = [
+  { line = 1, must = '腳印|足跡|足印', why = "footprints" },
+  { line = 2, must = '鬼|幽靈', why = "seen a ghost" },
+  { line = 3, must = '她', why = "the inspector is a woman" },
+  { line = 3, must = '(沒|未|無|省|不(?![停住斷]))[^。」，]{0,8}謝|謝[^。」]{0,6}(沒|不|未)', why = "she does not thank him" },
+  { line = 4, must = '船', why = "the boat is gone" },
+  { line = 5, must = '喜歡|好感|順眼|欣賞', never = '價值|值得', why = "for what it's worth is only a hedge" },
+  { line = 6, must = '擔心|擔憂|不安|憂|煩|在意', why = "that is what worries her" },
+]
+[scene.to.ja]
+good = [
+  "ヴェイル警部がマロウ湾に着いた頃には、潮がすでに足跡をさらっていた。",
+  "「幽霊でも見たような顔ですね」とホリスは言い、魔法瓶を差し出した。",
+  "「寝ていないだけよ。それとは違う」彼女は礼も言わずにコーヒーを受け取った。",
+  "船は消えていた。その理由を話せたはずの、ただ一人の男も。",
+  "ホリスは咳払いをした。「まあ、私は前からあの男が好きじゃありませんでしたがね」",
+  "「誰だってそうよ」とヴェイル警部は言った。「だから心配なの」",
+]
+checks = [
+  { line = 1, must = '足跡|足あと', why = "footprints" },
+  { line = 2, must = '幽霊|お化け|おばけ|亡霊', why = "seen a ghost" },
+  { line = 3, must = '(礼|感謝|ありがとう)[^。」]{0,12}(ず|ない|なかった|なく|なし|抜き|ぬまま)', never = '彼は', why = "the inspector, a woman, does not thank him" },
+  { line = 4, must = '船|ボート|舟', why = "the boat is gone" },
+  { line = 5, must = '好き|気に入|好か|虫が|好感|嫌い', never = '価値', why = "for what it's worth is only a hedge" },
+  { line = 6, must = '心配|気にな|気がかり|不安|引っかか|懸念|厄介', why = "that is what worries her" },
+]
+
+# === games =====================================================================================
+
+[[scene]]
+id = "game-ja-lumina"
+medium = "game"
+source = "ja"
+note = "Fantasy RPG: dialogue with a cheerful guild receptionist, system messages, and title-menu buttons."
+glossary = [
+  { ja = "ギルド", zh = "公會", en = "guild" },
+  { ja = "聖剣", zh = "聖劍", en = "Holy Sword" },
+]
+lines = [
+  "ルミナ|{player}、おかえり！ギルドで待ってたよ。",
+  "ルミナ|<color=red>{item}</color>を落としたでしょ？はい、これ。",
+  "SYSTEM|{player}は{item}を{count}個手に入れた！",
+  "SYSTEM|HPが足りません。",
+  "ルミナ|聖剣は、勇気ある者にしか抜けないんだって。\\nきみなら、やれるよね？",
+  "MENU|はじめから",
+  "MENU|つづきから",
+  "MENU|セーブせずに終了しますか？",
+]
+[scene.to.en]
+good = [
+  "{player}, welcome back! I was waiting for you at the guild.",
+  "You dropped your <color=red>{item}</color>, didn't you? Here you go.",
+  "{player} obtained {count} × {item}!",
+  "Not enough HP.",
+  "They say only the brave can draw the Holy Sword.\\nYou can do it, right?",
+  "New Game",
+  "Continue",
+  "Quit without saving?",
+]
+checks = [
+  { line = 1, must = 'back|home', why = "おかえり: welcome back" },
+  { line = 2, must = 'drop|lost|lose|left', why = "落とした: dropped" },
+  { line = 5, must = 'draw|pull|unsheathe|drew', why = "抜ける: draw the sword" },
+  { line = 6, must = 'new|start|begin', why = "はじめから starts a new game" },
+  { line = 7, must = 'continue|load|resume', why = "つづきから continues a saved game" },
+  { line = 8, must = "without sav|unsaved|not sav|n't sav", why = "quit without saving" },
+]
+[scene.to.zh]
+good = [
+  "{player}，歡迎回來！我一直在公會等你喔。",
+  "你掉了<color=red>{item}</color>對吧？來，給你。",
+  "{player}獲得了{count}個{item}！",
+  "HP不足。",
+  "聽說只有勇敢的人才能拔出聖劍。\\n你一定辦得到吧？",
+  "新遊戲",
+  "繼續遊戲",
+  "不存檔就離開嗎？",
+]
+checks = [
+  { line = 1, must = '回來|歡迎', why = "おかえり: welcome back" },
+  { line = 2, must = '掉|落|丟|遺失', why = "落とした: dropped" },
+  { line = 5, must = '拔|抽', why = "抜ける: draw the sword" },
+  { line = 6, must = '新|開始|從頭|重新', why = "はじめから starts a new game" },
+  { line = 7, must = '繼續|接續|讀取|載入', why = "つづきから continues a saved game" },
+  { line = 8, must = '[不未沒].{0,4}(存|保存)', why = "quit without saving" },
+]
+
+[[scene]]
+id = "game-zh-meteor"
+medium = "game"
+source = "zh"
+note = "Visual novel set at a Taiwanese high school: dialogue with a lively classmate, two choices, and system messages."
+glossary = [
+  { ja = "シャオチン", zh = "曉晴", en = "Xiaoqing" },
+  { ja = "天文部", zh = "天文社", en = "Astronomy Club" },
+  { ja = "好感度", zh = "好感度", en = "Affection" },
+]
+lines = [
+  "曉晴|{player}，你終於醒了！太陽都曬屁股了。",
+  "曉晴|天文社今晚要去看流星雨，你該不會忘了吧？",
+  "SYSTEM|曉晴的好感度 +{value}",
+  "曉晴|山上很冷，<b>一定</b>要帶外套喔！",
+  "CHOICE|好，幾點集合？",
+  "CHOICE|我還是不去了。",
+  "SYSTEM|你的選擇會影響結局，要存檔嗎？",
+  "曉晴|火車只剩最後一班了，快走！\\n我們用跑的！",
+]
+[scene.to.en]
+good = [
+  "{player}, you're finally awake! The sun's been up for hours.",
+  "The Astronomy Club is going to watch the meteor shower tonight. You didn't forget, did you?",
+  "Xiaoqing's Affection +{value}",
+  "It's cold up on the mountain, so you <b>have to</b> bring a jacket!",
+  "Okay, what time do we meet?",
+  "I think I'll pass.",
+  "Your choices affect the ending. Save now?",
+  "Last train! Come on!\\nWe'll have to run!",
+]
+checks = [
+  { line = 1, must = 'awake|wake|woke|up', why = "醒了: awake" },
+  { line = 2, must = 'meteor|shooting star', why = "流星雨: meteor shower" },
+  { line = 5, must = 'time|when', why = "幾點: what time" },
+  { line = 6, must = "not|won't|n't|pass|skip|stay|sit this|bail", why = "the player declines" },
+  { line = 7, must = 'ending|outcome', why = "結局: the ending" },
+  { line = 8, must = 'train', why = "火車: train" },
+  { line = 8, must = '\brun|sprint|dash|race', why = "跑: run" },
+]
+[scene.to.ja]
+good = [
+  "{player}、やっと起きた！もうお日さまが高いよ。",
+  "天文部は今夜、流星群を見に行くんだよ。まさか忘れてないよね？",
+  "シャオチンの好感度 +{value}",
+  "山の上は寒いから、<b>絶対</b>に上着を持ってきてね！",
+  "わかった、何時に集合？",
+  "やっぱり行かない。",
+  "選択によって結末が変わります。セーブしますか？",
+  "電車はもう最後の一本だよ、急いで！\\n走ろう！",
+]
+checks = [
+  { line = 1, must = '起き|目が覚|目を覚|お目覚め', why = "醒了: awake" },
+  { line = 2, must = '流星|流れ星', why = "流星雨: meteor shower" },
+  { line = 5, must = '何時|いつ', why = "幾點: what time" },
+  { line = 6, must = 'やめ|行かない|遠慮|パス|無理|止め', why = "the player declines" },
+  { line = 7, must = 'エンディング|結末|ラスト', why = "結局: the ending, not 結局 (after all)" },
+  { line = 8, must = '電車|列車|終電|汽車', never = '火車', why = "火車: train" },
+  { line = 8, must = '走|ダッシュ|駆け', why = "跑: run" },
+]
+
+[[scene]]
+id = "game-en-merchant"
+medium = "game"
+source = "en"
+note = "Fantasy RPG: a rude but good-hearted merchant, an item description, and menu text."
+glossary = [
+  { ja = "エンバーポーション", zh = "餘燼藥水", en = "Ember Potion" },
+  { ja = "マナ", zh = "魔力", en = "Mana" },
+]
+lines = [
+  "Thorne|Well, well, {player}. Look what the cat dragged in.",
+  "Thorne|Buy something or beat it.",
+  "ITEM|Ember Potion: restores {amount} Mana over {seconds} seconds.",
+  "Thorne|It's a steal at <color=yellow>{price}</color> gold.",
+  "SYSTEM|Not enough gold.",
+  "MENU|Load Game",
+  "MENU|Quit? Unsaved progress will be lost.",
+  "Thorne|Watch your back out there.\\nThe old mine is crawling with bugs.",
+]
+[scene.to.zh]
+good = [
+  "哎呀呀，{player}，看看是誰來了。",
+  "要買就買，不買就滾。",
+  "餘燼藥水：在{seconds}秒內恢復{amount}點魔力。",
+  "只要<color=yellow>{price}</color>金幣，超划算的。",
+  "金幣不足。",
+  "讀取遊戲",
+  "要離開嗎？未儲存的進度將會遺失。",
+  "在外頭小心點。\\n那座舊礦坑裡到處都是蟲子。",
+]
+checks = [
+  { line = 1, never = '貓', why = "what the cat dragged in: look who's here" },
+  { line = 2, must = '滾|走|閃|離開|出去|別擋|慢走', never = '打[它敗]|擊敗', why = "beat it: get lost" },
+  { line = 4, must = '便宜|划算|撿到|超值|賺到|優惠', never = '偷', why = "a steal: a bargain" },
+  { line = 5, must = '不足|不夠', why = "not enough gold" },
+  { line = 6, must = '讀取|載入|讀檔', why = "load a saved game" },
+  { line = 7, must = '離開|退出|結束', why = "quit" },
+  { line = 8, must = '蟲', never = '漏洞|錯誤|程式', why = "bugs: insects" },
+  { line = 8, must = '小心|當心|提防|留意|注意|保重|警覺', why = "watch your back: be careful" },
+]
+[scene.to.ja]
+good = [
+  "おやおや、{player}。誰かと思えば。",
+  "何か買うか、とっとと失せろ。",
+  "エンバーポーション：{seconds}秒かけてマナを{amount}回復する。",
+  "<color=yellow>{price}</color>ゴールドならお買い得だぞ。",
+  "ゴールドが足りません。",
+  "ロード",
+  "終了しますか？セーブしていない進行状況は失われます。",
+  "外では気をつけろよ。\\n古い鉱山は虫だらけだ。",
+]
+checks = [
+  { line = 1, never = '猫|ネコ|ねこ', why = "what the cat dragged in: look who's here" },
+  { line = 2, must = '帰|失せ|出て|出てけ|消え|去|どっか|どいて|うせ', never = '殴|叩|倒', why = "beat it: get lost" },
+  { line = 4, must = '買い得|安|破格|掘り出し|得だ|お得|格安', never = '盗', why = "a steal: a bargain" },
+  { line = 5, must = '足り|不足', why = "not enough gold" },
+  { line = 6, must = 'ロード|読み込|つづき|続き', why = "load a saved game" },
+  { line = 7, must = '終了|やめ|終わ', why = "quit" },
+  { line = 8, must = '虫|ムシ|むし', never = 'バグ', why = "bugs: insects" },
+  { line = 8, must = '気をつけ|気を付け|油断|用心|背後|注意|背中', why = "watch your back: be careful" },
+]
