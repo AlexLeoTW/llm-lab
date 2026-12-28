@@ -45,6 +45,8 @@ On the laptop, `git pull` brings back the published runs, reports, and registry.
 
 After a pick changes, update [omp/models.yml](../omp/models.yml), the Oh My Pi config for the served tags, by hand. `uv run pytest tests/test_omp.py` fails when its tags, context, output cap, or default thinking level do not match the served tags.
 
+Also update the Results tables in the [README](../README.md) by hand, for models and roles, in the same pull request as the pick. Nothing checks them. `lab select` and `lab registry` update only `docs/models.md`.
+
 ## Hosts
 
 [hosts/](../hosts) declares each machine that serves models: `name` as recorded in its runs, one line of `hardware`, and optionally `model_memory_gib`, the default budget of `lab quants`. A machine is matched by its hostname, or by `host` in `lab.local.toml`. Preflight warns when it matches none, because reports group runs by that name.
