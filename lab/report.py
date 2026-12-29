@@ -129,11 +129,15 @@ def review_table(f: dict, rows: list[dict]) -> list[str]:
     if not rows:
         return []
     directions = list(dict.fromkeys(d for r in rows for d in r["by_direction"]))
-    return ["**Blind review**: mean score from 1 to 5, given without seeing the model names. **Top score** counts scenes where "
-            "no other candidate scored higher.", "",
-            *table(["Candidate", "Scenes rated", "Mean score", "Top score", *directions],
+    judges = list(dict.fromkeys(name for r in rows for name in r["judges"]))
+    how = (" Language models scored every line first. Where a person scored a line too, that score counts, otherwise the mean of the "
+           "judges. The last columns hold each judge's own mean, and the lines scored by hand." if judges else "")
+    return ["**Blind review**: mean score from 1 to 5. Every line was scored without seeing the model names, and a scene scores the "
+            f"average of its lines. **Top score** counts scenes where no other candidate scored higher.{how}", "",
+            *table(["Candidate", "Scenes rated", "Mean score", "Top score", *directions, *judges, *(["By hand"] if judges else [])],
                    [[f["candidates"][r["alias"]]["label"], r["rated"], num(r["mean"]), share(r["top"], r["rated"]),
-                     *(num(r["by_direction"].get(d)) for d in directions)] for r in rows]), ""]
+                     *(num(r["by_direction"].get(d)) for d in directions), *(num(r["judges"].get(j)) for j in judges),
+                     *([share(r["by_hand"], r["lines"])] if judges else [])] for r in rows]), ""]
 
 
 def short_job_table(f: dict, jobs: list[dict]) -> list[str]:

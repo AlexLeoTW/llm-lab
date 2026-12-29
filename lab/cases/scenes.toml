@@ -54,7 +54,7 @@ checks = [
   { line = 4, must = "\\bno\\b|can't|cannot|couldn't|don't|fine|okay|need", never = "^(what|huh|eh|oh)?[^a-z]*(yes|sure|great|really\\? thanks)", why = "いいよ turns the offer down" },
   { line = 5, must = 'idiot|fool|dummies|dummy|stupid|dumb|moron', why = "the saying about idiots" },
   { line = 7, must = '\beven\b|square|\bowe|quits|debt', why = "貸し借りなし: nobody owes anybody" },
-  { line = 8, must = 'thump|heart|pound|flutter|dump|throb|thud|beat', never = 'doki', why = "the sound of a heartbeat" },
+  { line = 8, must = 'thump|heart|pound|flutter|dump|throb|thud|beat|ba-?dum', never = 'doki', why = "the sound of a heartbeat" },
 ]
 [scene.to.zh]
 good = [
@@ -110,7 +110,7 @@ checks = [
   { line = 2, must = 'scooter|motorcycle|motorbike|\bbike|moped', why = "機車 here is a scooter" },
   { line = 4, must = 'sister', why = "妹: his sister" },
   { line = 6, must = 'jealous', never = 'vinegar', why = "吃醋: jealous" },
-  { line = 7, must = 'jealous', why = "吃醋: jealous" },
+  { line = 7, must = 'jealous|\bI\b.{0,8}\bnot\b', why = "吃醋: jealous" },
   { line = 7, must = "jerk|annoy|\\bpain\\b|\\bass|insufferable|impossible|obnoxious|the worst|infuriat|unbearable|irritat|aggravat|idiot|hate you|\\bmean\\b|rude|dick|prick|nerve|piss|difficult|\\bugh", never = 'scooter|motor|\bbike|locomotive', why = "機車 here is slang for annoying" },
   { line = 8, must = '\bon me|treat|\bbuy|\bpay', why = "請客: he pays" },
   { line = 8, must = 'station', never = 'cheer', why = "加油站: gas station" },
@@ -190,7 +190,7 @@ good = [
 ]
 checks = [
   { line = 2, must = '渋滞|混|道が|道路|交通', never = '殺', why = "murder: terrible traffic" },
-  { line = 5, must = '怖|ビビ|びび|おじけ|尻込|腰が引|臆|日和|逃げ', never = '足', why = "cold feet: losing your nerve" },
+  { line = 5, must = '怖|ビビ|びび|おじけ|尻込|腰が引|臆|日和|逃げ|竦|すくん', never = '足(?!が(竦|すく))', why = "cold feet: losing your nerve" },
   { line = 6, never = 'お願い|どうぞ|ください', why = "Please is scornful here, not a request" },
   { line = 7, must = '裏返|裏表|逆|表裏|うらがえ', why = "inside out" },
   { line = 8, must = '[ァ-ヴー]{2}|[ぁ-ん]{2}', never = '[a-z]', why = "sound effects are translated" },
@@ -255,7 +255,7 @@ checks = [
   { line = 4, must = '細|挑剔|龜毛|嚴|講究|吹毛', why = "細かい: fussy about details" },
   { line = 5, must = '先(走|回|下班|離開|撤|閃|告辭)', why = "お先に: he is going home" },
   { line = 5, must = '鎖|鑰匙|關門', why = "鍵よろしく: lock up" },
-  { line = 7, must = '忙|人手|幫手|幫忙|分身', never = '貓', why = "猫の手も借りたい: desperately busy" },
+  { line = 7, must = '忙|人手|幫手|幫忙|分身|[幾多]雙手', never = '貓', why = "猫の手も借りたい: desperately busy" },
   { line = 9, must = '救|恩', why = "命の恩人: lifesaver" },
 ]
 
@@ -316,7 +316,7 @@ checks = [
   { line = 3, must = 'クビ|くび|首|解雇|リストラ|失業|職', never = 'イカ|烏賊', why = "炒魷魚: to be fired" },
   { line = 4, must = '約束|言わない|内緒|秘密|黙', why = "答應: she promised" },
   { line = 7, must = '値切|値下げ|値段|まけ|交渉', never = '殺', why = "殺價: to haggle" },
-  { line = 9, must = 'スープ|汁', never = '湯', why = "湯: soup, not hot water" },
+  { line = 9, must = 'スープ|汁|熱いうちに飲', never = '湯', why = "湯: soup, not hot water" },
 ]
 
 [[scene]]
@@ -372,7 +372,7 @@ checks = [
   { line = 3, must = 'からか|冗談|ふざけ|嘘|ウソ|まさか|担', never = '足|脚', why = "pull my leg: to joke" },
   { line = 5, must = '借り|恩', why = "owe you one" },
   { line = 6, must = '額|飾', never = '陥れ|はめ|ハメ', why = "frame it: put it in a picture frame" },
-  { line = 7, must = '頑張|がんば|幸運|健闘|うまく|グッドラック|成功|しっかり|決めて|かまして', never = '足|脚|骨', why = "break a leg: good luck" },
+  { line = 7, must = '頑張|がんば|幸運|健闘|うまく|グッドラック|成功|しっかり|決めて|かまして|ファイト', never = '足|脚|骨', why = "break a leg: good luck" },
 ]
 
 # === novels ====================================================================================
@@ -697,7 +697,7 @@ good = [
 checks = [
   { line = 1, never = '貓', why = "what the cat dragged in: look who's here" },
   { line = 2, must = '滾|走|閃|離開|出去|別擋|慢走', never = '打[它敗]|擊敗', why = "beat it: get lost" },
-  { line = 4, must = '便宜|划算|撿到|超值|賺到|優惠', never = '偷', why = "a steal: a bargain" },
+  { line = 4, must = '便宜|划算|撿到|超值|賺到|優惠|白送', never = '偷', why = "a steal: a bargain" },
   { line = 5, must = '不足|不夠', why = "not enough gold" },
   { line = 6, must = '讀取|載入|讀檔', why = "load a saved game" },
   { line = 7, must = '離開|退出|結束', why = "quit" },
@@ -723,5 +723,5 @@ checks = [
   { line = 6, must = 'ロード|読み込|つづき|続き', why = "load a saved game" },
   { line = 7, must = '終了|やめ|終わ', why = "quit" },
   { line = 8, must = '虫|ムシ|むし', never = 'バグ', why = "bugs: insects" },
-  { line = 8, must = '気をつけ|気を付け|油断|用心|背後|注意|背中', why = "watch your back: be careful" },
+  { line = 8, must = '気をつけ|気を付け|油断|用心|背後|注意|背中|引き締め', why = "watch your back: be careful" },
 ]

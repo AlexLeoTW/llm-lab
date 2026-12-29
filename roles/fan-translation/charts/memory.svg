@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="262" viewBox="0 0 720 262" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img">
+<rect x="0.5" y="0.5" width="719" height="261" rx="8" fill="#ffffff" stroke="rgba(11,11,11,0.10)"/>
+<text x="24" y="32" font-size="15" font-weight="600" fill="#191919">Host memory headroom</text>
+<text x="24" y="52" font-size="12" fill="#666666">Lowest available RAM sampled while each model ran. Longer bars leave more room.</text>
+<text x="168.0" y="92.0" font-size="12" text-anchor="end" fill="#191919">Qwen4 35B-A3B UD-Q8_K_XL</text>
+<path d="M180.0,76.0 H534.4 Q538.4,76.0 538.4,80.0 V94.0 Q538.4,98.0 534.4,98.0 H180.0 Z" fill="#257de0"/>
+<text x="546.4" y="92.0" font-size="12" text-anchor="start" fill="#191919">79.6 GiB</text>
+<text x="168.0" y="126.0" font-size="12" text-anchor="end" fill="#191919">Qwen3.8 Flash Next UD-IQ3_XXS</text>
+<path d="M180.0,110.0 H458.3 Q462.3,110.0 462.3,114.0 V128.0 Q462.3,132.0 458.3,132.0 H180.0 Z" fill="#257de0"/>
+<text x="470.3" y="126.0" font-size="12" text-anchor="start" fill="#191919">62.7 GiB</text>
+<text x="168.0" y="160.0" font-size="12" text-anchor="end" fill="#191919">Flint 1.1 Q8</text>
+<path d="M180.0,144.0 H518.7 Q522.7,144.0 522.7,148.0 V162.0 Q522.7,166.0 518.7,166.0 H180.0 Z" fill="#257de0"/>
+<text x="530.7" y="160.0" font-size="12" text-anchor="start" fill="#191919">76.2 GiB</text>
+<text x="168.0" y="194.0" font-size="12" text-anchor="end" fill="#191919">Inkling 2 Mini IQ4_NL</text>
+<path d="M180.0,178.0 H602.0 Q606.0,178.0 606.0,182.0 V196.0 Q606.0,200.0 602.0,200.0 H180.0 Z" fill="#257de0"/>
+<text x="614.0" y="194.0" font-size="12" text-anchor="start" fill="#191919">94.7 GiB</text>
+<text x="168.0" y="228.0" font-size="12" text-anchor="end" fill="#191919">Muse Glimmer 1.5 Q4_K</text>
+<path d="M180.0,212.0 H619.6 Q623.6,212.0 623.6,216.0 V230.0 Q623.6,234.0 619.6,234.0 H180.0 Z" fill="#257de0"/>
+<text x="631.6" y="228.0" font-size="12" text-anchor="start" fill="#191919">98.6 GiB</text>
+<line x1="180" y1="72" x2="180" y2="238" stroke="#c2c2c2"/>
+</svg>

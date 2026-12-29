@@ -30,4 +30,5 @@ One model per job, compared in the role's own report.
 
 | Role | Host | Model | Job | Evidence |
 | --- | --- | --- | --- | --- |
+| fan-translation | Hercules | `qwen3.8-flash-next:ud-iq3-xxs` | Translate manga, subtitles, novels, and games between Traditional Chinese, Japanese, and English | [report](../roles/fan-translation/report.md) |
 | omp-judge | Mini | `d1:3b-q8_0` | Pick Oh My Pi's reasoning level for each prompt | [report](../roles/omp-judge/report.md) |
