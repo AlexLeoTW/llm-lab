@@ -5,7 +5,7 @@ import re
 
 import pytest
 
-from lab import cli, facts, grading, model, report, review, runs, translation, trials
+from lab import cli, facts, grading, judge, model, report, review, runs, translation, trials
 from lab.cases import SETS, translate
 
 SCENES = {s["id"]: s for s in translate.scenes()}
@@ -248,7 +248,7 @@ def test_ratings_come_back_under_the_model_names(run, scratch, capsys):
     saved = scratch / "ratings.json"
     saved.write_text(json.dumps({"run_id": run.run_id, "ratings": scores}))
     assert cli.main(["review", run.run_id, "--ratings", str(saved)]) == 0
-    assert "23 rated scenes; left out 1 with" in capsys.readouterr().out
+    assert "23 of 24 scenes have a score for every line" in capsys.readouterr().out
     assert cli.main(["review", run.run_id, "--ratings", str(saved)]) == 2 and "--replace" in capsys.readouterr().err
 
     rows = {r["alias"]: r for r in review.rows(scratch / ROLE, run)}
@@ -261,7 +261,8 @@ def test_ratings_come_back_under_the_model_names(run, scratch, capsys):
 
 
 def test_reviews_reach_the_report(run, monkeypatch):
-    row = {"run_id": run.run_id, "alias": "qwen4", "rated": 2, "mean": 4.5, "top": 1, "by_direction": {"ja→zh": 4.5}}
+    row = {"run_id": run.run_id, "alias": "qwen4", "rated": 2, "mean": 4.5, "top": 1, "by_direction": {"ja→zh": 4.5},
+           "by_hand": 16, "lines": 16, "judges": {}}
     monkeypatch.setattr(review, "rows", lambda folder, run: [row])
     f, blocks = compute(run)
     assert f["reviews"] == [row] and "| 2 | 4.50 | 1/2 | 4.50 |" in blocks["glance"]
@@ -270,7 +271,7 @@ def test_reviews_reach_the_report(run, monkeypatch):
 @pytest.mark.parametrize("change", [{"run_id": "other"}, {"ratings": {}}, {"ratings": {"nope": {"A": 1}}},
                                     {"ratings": {"FIRST": {"A": 4}}}, {"ratings": {"FIRST": {"Z": [1] * 8}}}, {"ratings": {"FIRST": {"A": [6] * 8}}},
                                     {"ratings": {"FIRST": {"A": [True] * 8}}}, {"ratings": {"FIRST": {"A": [5] * 7}}},
-                                    {"ratings": {"FIRST": {"A": [5] * 8}}}])  # the last one is fine but not finished
+                                    {"ratings": {"FIRST": {"A": [None] * 8}}}])
 def test_bad_ratings_are_refused(run, change):
     data = {"run_id": run.run_id, "ratings": {}, **change}
     data["ratings"] = {run.trials[0]["id"] if k == "FIRST" else k: v for k, v in data["ratings"].items()}
@@ -283,8 +284,62 @@ def test_a_left_out_line_scores_one(run):
     message = run.models["flint"].records[trial["id"]]["response"]["message"]
     message["content"] = message["content"].replace("[2]", "[99]")
     scores = {letter: [None if alias == "flint" and n == 1 else 4 for n in range(8)] for letter, alias in review.letters(run, trial).items()}
-    found = review.read_ratings(run, {"run_id": run.run_id, "ratings": {trial["id"]: scores}})
-    assert found[trial["id"]] == {"flint": [4, 1, 4, 4, 4, 4, 4, 4], "qwen4": [4] * 8}
+    ratings = review.read_ratings(run, {"run_id": run.run_id, "ratings": {trial["id"]: scores}})
+    assert review.combine(run, {"ratings": ratings})[trial["id"]] == {"flint": [4, 1, 4, 4, 4, 4, 4, 4], "qwen4": [4] * 8}
+
+
+# --- judges -----------------------------------------------------------------------
+
+def judge_reply(item, score, note=False):
+    scores = {letter: [score] * len(item["lines"]) for letter in item["versions"]}
+    return "Here it is:\n```json\n" + json.dumps({"scores": scores, "notes": {"A1": "too stiff"} if note else {}}) + "\n```"
+
+
+def test_judges_score_first_and_your_scores_win(run, scratch, monkeypatch, capsys):
+    items = {judge.prompt(i): i for i in review.items(run)}
+    assert not any(name in text for text in items for name in ("qwen", "flint"))
+    monkeypatch.setattr(judge, "ask", lambda model, text: judge_reply(items[text], {"x/one": 2, "x/two": 5}[model], note=True))
+    for name in ("x/one", "x/two"):
+        assert cli.main(["review", run.run_id, "--judge", name]) == 0
+    assert cli.main(["review", run.run_id, "--judge", "x/one"]) == 2 and "scores from one" in capsys.readouterr().err
+
+    trial = run.trials[0]
+    letter = next(k for k, alias in review.letters(run, trial).items() if alias == "qwen4")
+    saved = scratch / "ratings.json"
+    saved.write_text(json.dumps({"run_id": run.run_id, "ratings": {trial["id"]: {letter: [4, *[None] * 7]}}}))
+    assert cli.main(["review", run.run_id, "--ratings", str(saved)]) == 0
+    stored = review.load(scratch / ROLE / "reviews" / f"{run.run_id}.json")
+    assert set(stored["judges"]) == {"one", "two"}
+    assert review.combine(run, stored)[trial["id"]] == {"qwen4": [4, *[3.5] * 7], "flint": [3.5] * 8}
+    rows = {r["alias"]: r for r in review.rows(scratch / ROLE, run)}
+    assert rows["qwen4"]["by_hand"] == 1 and rows["flint"]["by_hand"] == 0 and rows["flint"]["judges"] == {"one": 2, "two": 5}
+
+    html = review.page(run, stored)
+    item = json.loads(re.search(r'id="data">(.*?)</script>', html, re.DOTALL)[1])["items"][0]
+    assert item["judges"]["one"][letter] == [2] * 8 and item["notes"]["two"]["A"] == {"1": "too stiff"}
+    assert "qwen" not in html and "flint" not in html
+
+
+def test_a_judge_goes_on_where_it_stopped(run, tmp_path, monkeypatch):
+    items, asked = review.items(run)[:3], []
+
+    def ask(model, text):
+        item = next(i for i in items if judge.prompt(i) == text)
+        asked.append(item["id"])
+        return "sorry" if item is items[1] and len(asked) < 5 else judge_reply(item, 4)
+    monkeypatch.setattr(judge, "ask", ask)
+    monkeypatch.setattr(judge, "WORKERS", 1)
+    with pytest.raises(judge.JudgeError, match="1 of 3 scenes failed"):
+        judge.run("m", items, tmp_path, log=lambda m: None)
+    assert len(asked) == 4  # the bad reply was tried twice
+    assert len(judge.run("m", items, tmp_path, log=lambda m: None)["ratings"]) == 3 and asked[4:] == [items[1]["id"]]
+
+
+def test_a_judge_must_score_everything(run):
+    trial = run.trials[0]
+    scores = {letter: [4] * 8 for letter in review.letters(run, trial)}
+    with pytest.raises(review.ReviewError, match="did not score all"):
+        review.read_judge(run, {"run_id": run.run_id, "ratings": {trial["id"]: scores}})
 
 
 def test_other_runs_cannot_be_reviewed():

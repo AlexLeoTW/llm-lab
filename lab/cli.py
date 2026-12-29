@@ -30,7 +30,7 @@ import re
 import subprocess
 import sys
 
-from . import adopt, check, cleanup, hosts, model, pin, preflight, publish, quants, registry, report, review, runner, scaffold, updates
+from . import adopt, check, cleanup, hosts, judge, model, pin, preflight, publish, quants, registry, report, review, runner, scaffold, updates
 from . import trials as trial_builder
 from .model import ConfigError
 from .ollama import Ollama, OllamaError
@@ -331,25 +331,37 @@ def cmd_report(args) -> int:
 def cmd_review(args) -> int:
     run = review.find(args.run)
     rel = lambda p: str(p.relative_to(ROOT) if p.is_relative_to(ROOT) else p)  # noqa: E731
-    if not args.ratings:
-        path = review.PAGES / f"{run.run_id}.html"
-        content = review.page(run)
-        path.parent.mkdir(exist_ok=True)
-        path.write_text(content, encoding="utf-8")
-        emit(args, {"page": rel(path)}, f"Wrote {rel(path)}. Open it in a browser, score the lines, save the ratings, then run: "
+    path = review.home(run)
+    stored = review.load(path)
+    if not args.ratings and not args.judge:
+        page = review.PAGES / f"{run.run_id}.html"
+        content = review.page(run, stored)
+        page.parent.mkdir(exist_ok=True)
+        page.write_text(content, encoding="utf-8")
+        emit(args, {"page": rel(page)}, f"Wrote {rel(page)}. Open it in a browser, score the lines, save the ratings, then run: "
              f"lab review {run.run_id} --ratings FILE")
         return 0
-    path = review.home(run)
-    if path.exists() and not args.replace:
-        raise Exit(f"{rel(path)} already exists; pass --replace to overwrite it")
-    data = json.loads(args.ratings.read_text(encoding="utf-8"))
-    ratings = review.read_ratings(run, data)
-    unfinished = len(data["ratings"]) - len(ratings)
+    name = args.judge.rpartition("/")[2] if args.judge else None
+    if not args.replace and (name in stored["judges"] if name else stored["ratings"]):
+        raise Exit(f"{rel(path)} already has {f'scores from {name}' if name else 'your ratings'}; pass --replace to overwrite them")
+    if args.ratings:
+        data = json.loads(args.ratings.read_text(encoding="utf-8"))
+    else:
+        log = lambda m: print(m, file=sys.stderr)  # noqa: E731
+        data = {"run_id": run.run_id, **judge.run(args.judge, review.items(run), review.PAGES / "judges" / run.run_id / name, log)}
+    new = review.read_judge(run, data) if name else review.read_ratings(run, data)
+    stored = review.load(path)  # another judge may have finished in the meantime
+    if name:
+        stored["judges"][name] = new
+    else:
+        stored["ratings"] = new
     path.parent.mkdir(exist_ok=True)
-    path.write_text(json.dumps({"run_id": run.run_id, "ratings": ratings}) + "\n", encoding="utf-8")
-    emit(args, {"ratings": rel(path), "scenes": len(ratings), "unfinished": unfinished},
-         f"Wrote {rel(path)} with {len(ratings)} rated scenes"
-         + (f"; left out {unfinished} with lines still to score" if unfinished else "") + f". Next: lab report {run.family}")
+    path.write_text(json.dumps({"run_id": run.run_id, "ratings": stored["ratings"], "judges": stored["judges"]}, ensure_ascii=False)
+                    + "\n", encoding="utf-8")
+    scored, total = len(review.combine(run, stored)), len(review.items(run))
+    emit(args, {"ratings": rel(path), "scenes": scored, "unfinished": total - scored},
+         f"Wrote {rel(path)}: {scored} of {total} scenes have a score for every line. Next: "
+         + (f"lab review {run.run_id}" if name else f"lab report {run.family}"))
     return 0
 
 
@@ -730,7 +742,9 @@ def parser() -> argparse.ArgumentParser:
                 "store the scores saved from that page for lab report.")
     p.add_argument("run", help="run id, raw or published")
     p.add_argument("--ratings", type=Path, metavar="FILE", help="ratings saved from the page")
-    p.add_argument("--replace", action="store_true", help="overwrite the stored ratings of this run")
+    p.add_argument("--judge", metavar="MODEL", help="let this model score the run through omp, such as openai-codex/gpt-6.3-astra; "
+                   "with --ratings, store that file as this judge's scores")
+    p.add_argument("--replace", action="store_true", help="overwrite the stored scores of this judge, or your own")
 
     p = command("publish", cmd_publish, "Archive a run into its model or role folder, commit it, and push. Dry run unless --yes.")
     p.add_argument("run", nargs="?", help="run id under runs/ (default: pick an unpublished one)")

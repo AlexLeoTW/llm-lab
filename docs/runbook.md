@@ -78,12 +78,13 @@ The chat sets saturate on current models, so use them to catch broken builds, no
 
 `translate` is for fan translation between Traditional Chinese (Taiwan), Japanese, and English. It sends the 12 scenes in [scenes.toml](../lab/cases/scenes.toml), one for each source language in manga, subtitles, novels, and games, whole and with a glossary, once per target language. That gives 24 requests, four per direction. Rules then check each line: known traps such as false friends and idioms, glossary terms, script and local wording, tags, subtitle length, and numbering. A scene passes only if every check does, so compare the check counts in the report, not only the scenes. If a fair translation fails a check, widen the check in `scenes.toml` and run `lab report` again: saved runs are graded by the current checks as long as the scene's input is unchanged. The scenes are invented; never add text from published works, because this repository is public.
 
-The rules cannot judge style, so rate the run yourself as well:
+The rules cannot judge style, so language models score every line first, and you correct them where you disagree. All of them see letters, reshuffled for every scene, and never the models' names:
 
-1. `lab review RUN_ID` writes `reviews/RUN_ID.html`, which works for a raw or a published run, so you can do it on the laptop after `git pull`. The page shows each scene's translations under letters, reshuffled for every scene, and never names the models.
-2. Score every line from 1 to 5, with the mouse or the number keys, and use **Save ratings**. A scene scores the average of its lines. You can stop at any time: the browser keeps the scores, and only scenes with every line scored count.
-3. `lab review RUN_ID --ratings FILE` stores the scores as `reviews/RUN_ID.json` in the model folder or role. Commit it: the file is public and holds only scores.
-4. `lab report NAME` adds them to the report. Rate before you read the report, which names the models.
+1. `lab review RUN_ID --judge MODEL` lets a model score the run through [Oh My Pi](https://github.com/can1357/oh-my-pi), such as `openai-codex/gpt-6.3-astra` or `ollama-cloud/kimi-k3.1-pro`. This works for a raw or a published run, so you can do it on the laptop after `git pull`. Use two or three judges from different families, none of them related to a candidate. If a judge stops halfway, run the command again: finished scenes are kept. Scores from elsewhere can be added with `--judge NAME --ratings FILE`.
+2. `lab review RUN_ID` writes `reviews/RUN_ID.html`. It shows the judges' scores and notes in yellow, yours in blue, and failed rules in red. Lines that every judge scored 1 or 2 are faded. **Next to check** jumps to lines where the judges are 2 or more points apart.
+3. Score the lines where you disagree from 1 to 5, with the mouse or the number keys, and use **Save ratings**. You can stop at any time, because the browser keeps your scores.
+4. `lab review RUN_ID --ratings FILE` stores your scores in `reviews/RUN_ID.json` in the model folder or role, next to the judges'. Commit it: the file is public and holds only scores and the judges' notes.
+5. `lab report NAME` adds them to the report. Your score counts where you gave one, otherwise the mean of the judges. Score before you read the report, which names the models.
 
 Use it in a model folder to compare quants, and in [roles/fan-translation](../roles/fan-translation) to compare models.
 
