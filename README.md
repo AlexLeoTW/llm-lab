@@ -20,7 +20,7 @@ Each folder in `models/` holds the quants of one model, and its report picks a q
 | Role | Pick (host) | Report |
 | --- | --- | --- |
 | Pick Oh My Pi's reasoning level for each prompt | `d1:3b-q8_0` (mini) | [report](roles/omp-judge/report.md) |
-| Translate manga, subtitles, novels, and games between Traditional Chinese, Japanese, and English | not run yet (hercules) | [role](roles/fan-translation/role.toml) |
+| Translate manga, subtitles, novels, and games between Traditional Chinese, Japanese, and English | `qwen3.8-flash-next:ud-iq3-xxs` (hercules) | [report](roles/fan-translation/report.md) |
 
 [Served models](docs/models.md) lists every pick with its parameters. [hosts/](hosts) describes the machines. Each report links to its archived runs, which hold the exact prompts, raw responses, and server settings.
 

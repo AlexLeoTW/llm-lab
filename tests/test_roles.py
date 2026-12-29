@@ -117,7 +117,8 @@ def test_pages_list_the_pick():
     assert "| omp-judge | Mini | `d1:3b-q8_0` |" in registry.render()
     mini = registry.render_host(hosts.get("mini"), "https://x/y")
     assert "`d1:3b-q8_0`" in mini and "160/180 | 19 |" in mini and "No served tags" not in mini
-    assert "## Roles" not in registry.render_host(hosts.get("hercules"), "https://x/y")
+    hercules = registry.render_host(hosts.get("hercules"), "https://x/y")
+    assert "## Roles" in hercules and "| 4.43 | 361/363 |" in hercules and "Too low" not in hercules
 
 
 def test_a_run_published_before_its_folder_moved_still_verifies(copy, tmp_path, monkeypatch):

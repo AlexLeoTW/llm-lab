@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="396" viewBox="0 0 720 396" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img">
+<rect x="0.5" y="0.5" width="719" height="395" rx="8" fill="#ffffff" stroke="rgba(11,11,11,0.10)"/>
+<text x="24" y="32" font-size="15" font-weight="600" fill="#191919">Prompt processing by context size</text>
+<text x="24" y="52" font-size="12" fill="#666666">Median of scored trials per allocation. Higher is better.</text>
+<line x1="24" y1="76" x2="38" y2="76" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<text x="44.0" y="80.0" font-size="12" text-anchor="start" fill="#666666">Qwen4 35B-A3B UD-Q8_K_XL</text>
+<line x1="215.60000000000002" y1="76" x2="229.60000000000002" y2="76" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<text x="235.6" y="80.0" font-size="12" text-anchor="start" fill="#666666">Qwen3.8 Flash Next UD-IQ3_XXS</text>
+<line x1="439.20000000000005" y1="76" x2="453.20000000000005" y2="76" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<text x="459.2" y="80.0" font-size="12" text-anchor="start" fill="#666666">Flint 1.1 Q8</text>
+<line x1="24" y1="96" x2="38" y2="96" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
+<text x="44.0" y="100.0" font-size="12" text-anchor="start" fill="#666666">Inkling 2 Mini IQ4_NL</text>
+<line x1="196.4" y1="96" x2="210.4" y2="96" stroke="#ee7fac" stroke-width="2" stroke-linecap="round"/>
+<text x="216.4" y="100.0" font-size="12" text-anchor="start" fill="#666666">Muse Glimmer 1.5 Q4_K</text>
+<line x1="72" y1="336.0" x2="680" y2="336.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="64.0" y="340.0" font-size="12" text-anchor="end" fill="#666666">0</text>
+<line x1="72" y1="269.3" x2="680" y2="269.3" stroke="#e7e7e7" stroke-width="1"/>
+<text x="64.0" y="273.3" font-size="12" text-anchor="end" fill="#666666">200</text>
+<line x1="72" y1="202.7" x2="680" y2="202.7" stroke="#e7e7e7" stroke-width="1"/>
+<text x="64.0" y="206.7" font-size="12" text-anchor="end" fill="#666666">400</text>
+<line x1="72" y1="136.0" x2="680" y2="136.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="64.0" y="140.0" font-size="12" text-anchor="end" fill="#666666">600</text>
+<text x="16.0" y="128.0" font-size="11" text-anchor="start" fill="#666666">tokens/s</text>
+<text x="376.0" y="356.0" font-size="12" text-anchor="middle" fill="#666666">32K</text>
+<text x="376.0" y="371.0" font-size="11" text-anchor="middle" fill="#666666">376 input tok</text>
+<text x="376.0" y="390.0" font-size="11" text-anchor="middle" fill="#666666">Allocated context (num_ctx)</text>
+<circle cx="376.0" cy="196.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="376.0" cy="231.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="376.0" cy="141.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="376.0" cy="180.7" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<circle cx="376.0" cy="231.2" r="4" fill="#ee7fac" stroke="#ffffff" stroke-width="2"/>
+</svg>

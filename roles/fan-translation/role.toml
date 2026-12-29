@@ -1,6 +1,7 @@
 role = "fan-translation"
 summary = "Translate manga, subtitles, novels, and games between Traditional Chinese, Japanese, and English"
 host = "hercules"
+pick = "qwen38"
 default_suite = "scenes"
 think = "auto"  # each model's own default
 needs = [

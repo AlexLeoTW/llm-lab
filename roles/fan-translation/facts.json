@@ -1,0 +1,3727 @@
+{
+  "family": "fan-translation",
+  "grader_version": 4,
+  "candidate_order": [
+    "qwen4",
+    "qwen38",
+    "flint",
+    "inkling",
+    "glimmer"
+  ],
+  "candidates": {
+    "qwen4": {
+      "label": "Qwen4 35B-A3B UD-Q8_K_XL",
+      "tag": "qwen4:ud-q8-k-xl",
+      "digests": [
+        "a036204fbcefed3aadcd501bedd5a08d626854506b52917e3f34f6be2e366e2b"
+      ],
+      "size_gb": 63.19
+    },
+    "qwen38": {
+      "label": "Qwen3.8 Flash Next UD-IQ3_XXS",
+      "tag": "qwen3.8-flash-next:ud-iq3-xxs",
+      "digests": [
+        "4929e4850b980424fd717af2503f8fc94b9f135e51207771ddb32cdeb445de48"
+      ],
+      "size_gb": 83.63
+    },
+    "flint": {
+      "label": "Flint 1.1 Q8",
+      "tag": "flint-1.1:unsloth-q8_0",
+      "digests": [
+        "cd7557cc1d920117585c12f0d73a4d278ebb3eb974ccbd074006df11e0d2a386"
+      ],
+      "size_gb": 42.35
+    },
+    "inkling": {
+      "label": "Inkling 2 Mini IQ4_NL",
+      "tag": "inkling-2-mini:26b-a5b-iq4_NL",
+      "digests": [
+        "7a228e6f7e559f9de447e4b5b7d0127b64b5747e18034d64e46e5908027cb8ba"
+      ],
+      "size_gb": 19.02
+    },
+    "glimmer": {
+      "label": "Muse Glimmer 1.5 Q4_K",
+      "tag": "muse-glimmer-1.5:30b-q4_K",
+      "digests": [
+        "3f2693b5ab12fd2daa553a1ea6f1866cde3c0e3687283c31a637ffdff82e2edf"
+      ],
+      "size_gb": 19.23
+    }
+  },
+  "runs": [
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "suite": "scenes",
+      "status": "complete",
+      "started_at": "2026-12-28T07:55:29.104425+00:00",
+      "finished_at": "2026-12-28T11:09:48.930616+00:00",
+      "schema": 2,
+      "grader_version_at_run": 4,
+      "commit": "68386208d8aa842b0ebb8609bb7e8b0b3a88d14b",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.3.0-23-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128798004,
+          "ram_available_kib": 126125080,
+          "swap_total_kib": 14061564,
+          "swap_used_kib": 1448
+        }
+      },
+      "think": "auto",
+      "models": [
+        "qwen4",
+        "qwen38",
+        "flint",
+        "inkling",
+        "glimmer"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        32768
+      ],
+      "trials_per_model": 24,
+      "planned": 120,
+      "recorded": 120,
+      "archive": "fan-translation-scenes-20261228T075529Z.tar.gz",
+      "sha256": "f45a1dfa836ff6da3ca418472f5b60d914dd2f5eace2c8698b34e3e0ee4f713e",
+      "checksum_ok": true
+    }
+  ],
+  "summary": {
+    "Hercules": {
+      "speed_rows": [
+        [
+          "fan-translation-scenes-20261228T075529Z",
+          "scored",
+          "qwen4",
+          32768
+        ],
+        [
+          "fan-translation-scenes-20261228T075529Z",
+          "scored",
+          "qwen38",
+          32768
+        ],
+        [
+          "fan-translation-scenes-20261228T075529Z",
+          "scored",
+          "flint",
+          32768
+        ],
+        [
+          "fan-translation-scenes-20261228T075529Z",
+          "scored",
+          "inkling",
+          32768
+        ],
+        [
+          "fan-translation-scenes-20261228T075529Z",
+          "scored",
+          "glimmer",
+          32768
+        ]
+      ],
+      "contexts": [
+        32768
+      ],
+      "reference_context": 32768,
+      "by_context": {
+        "32768": {
+          "decode_tps": {
+            "best": "flint",
+            "values": {
+              "qwen4": 28.86,
+              "qwen38": 31.1,
+              "flint": 56.43,
+              "inkling": 32.16,
+              "glimmer": 30.13
+            },
+            "delta_pct_vs_best": {
+              "qwen4": -48.9,
+              "qwen38": -44.9,
+              "flint": 0.0,
+              "inkling": -43.0,
+              "glimmer": -46.6
+            }
+          },
+          "prefill_tps": {
+            "best": "flint",
+            "values": {
+              "qwen4": 419.49,
+              "qwen38": 313.89,
+              "flint": 582.35,
+              "inkling": 465.81,
+              "glimmer": 314.34
+            },
+            "delta_pct_vs_best": {
+              "qwen4": -28.0,
+              "qwen38": -46.1,
+              "flint": 0.0,
+              "inkling": -20.0,
+              "glimmer": -46.0
+            }
+          },
+          "wall_s": {
+            "best": "qwen4",
+            "values": {
+              "qwen4": 22.76,
+              "qwen38": 44.39,
+              "flint": 176.9,
+              "inkling": 92.27,
+              "glimmer": 80.32
+            },
+            "delta_pct_vs_best": {
+              "qwen4": 0.0,
+              "qwen38": 95.0,
+              "flint": 677.2,
+              "inkling": 305.4,
+              "glimmer": 252.9
+            }
+          }
+        }
+      },
+      "quality_totals": {
+        "qwen4": {
+          "passed": 13,
+          "planned": 24,
+          "pass_pct": 54.2
+        },
+        "qwen38": {
+          "passed": 22,
+          "planned": 24,
+          "pass_pct": 91.7
+        },
+        "flint": {
+          "passed": 9,
+          "planned": 24,
+          "pass_pct": 37.5
+        },
+        "inkling": {
+          "passed": 18,
+          "planned": 24,
+          "pass_pct": 75.0
+        },
+        "glimmer": {
+          "passed": 21,
+          "planned": 24,
+          "pass_pct": 87.5
+        }
+      },
+      "min_ram_available_gib": {
+        "qwen4": 79.64,
+        "qwen38": 62.73,
+        "flint": 76.15,
+        "inkling": 94.66,
+        "glimmer": 98.58
+      },
+      "pareto_front": [
+        "qwen38",
+        "flint",
+        "inkling"
+      ],
+      "speed_source": "scored",
+      "aliases": [
+        "qwen4",
+        "qwen38",
+        "flint",
+        "inkling",
+        "glimmer"
+      ],
+      "runs": [
+        "fan-translation-scenes-20261228T075529Z"
+      ],
+      "translations": [
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "qwen4",
+          "direction": "ja→en",
+          "scenes": 4,
+          "clean_scenes": 3,
+          "passed": 60,
+          "planned": 61,
+          "kinds": {
+            "meaning": [
+              24,
+              24
+            ],
+            "term": [
+              12,
+              12
+            ],
+            "locale": [
+              8,
+              8
+            ],
+            "form": [
+              16,
+              17
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "qwen4",
+          "direction": "ja→zh",
+          "scenes": 4,
+          "clean_scenes": 1,
+          "passed": 55,
+          "planned": 61,
+          "kinds": {
+            "meaning": [
+              22,
+              24
+            ],
+            "term": [
+              12,
+              12
+            ],
+            "locale": [
+              6,
+              8
+            ],
+            "form": [
+              15,
+              17
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "qwen4",
+          "direction": "zh→en",
+          "scenes": 4,
+          "clean_scenes": 2,
+          "passed": 63,
+          "planned": 65,
+          "kinds": {
+            "meaning": [
+              27,
+              27
+            ],
+            "term": [
+              13,
+              13
+            ],
+            "locale": [
+              8,
+              8
+            ],
+            "form": [
+              15,
+              17
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "qwen4",
+          "direction": "zh→ja",
+          "scenes": 4,
+          "clean_scenes": 4,
+          "passed": 61,
+          "planned": 61,
+          "kinds": {
+            "meaning": [
+              27,
+              27
+            ],
+            "term": [
+              13,
+              13
+            ],
+            "locale": [
+              4,
+              4
+            ],
+            "form": [
+              17,
+              17
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "qwen4",
+          "direction": "en→zh",
+          "scenes": 4,
+          "clean_scenes": 2,
+          "passed": 57,
+          "planned": 60,
+          "kinds": {
+            "meaning": [
+              25,
+              25
+            ],
+            "term": [
+              11,
+              11
+            ],
+            "locale": [
+              8,
+              8
+            ],
+            "form": [
+              13,
+              16
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "qwen4",
+          "direction": "en→ja",
+          "scenes": 4,
+          "clean_scenes": 1,
+          "passed": 49,
+          "planned": 55,
+          "kinds": {
+            "meaning": [
+              20,
+              24
+            ],
+            "term": [
+              11,
+              11
+            ],
+            "locale": [
+              3,
+              4
+            ],
+            "form": [
+              15,
+              16
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "qwen4",
+          "direction": "all",
+          "scenes": 24,
+          "clean_scenes": 13,
+          "passed": 345,
+          "planned": 363,
+          "kinds": {
+            "meaning": [
+              145,
+              151
+            ],
+            "term": [
+              72,
+              72
+            ],
+            "locale": [
+              37,
+              40
+            ],
+            "form": [
+              91,
+              100
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "qwen38",
+          "direction": "ja→en",
+          "scenes": 4,
+          "clean_scenes": 4,
+          "passed": 61,
+          "planned": 61,
+          "kinds": {
+            "meaning": [
+              24,
+              24
+            ],
+            "term": [
+              12,
+              12
+            ],
+            "locale": [
+              8,
+              8
+            ],
+            "form": [
+              17,
+              17
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "qwen38",
+          "direction": "ja→zh",
+          "scenes": 4,
+          "clean_scenes": 3,
+          "passed": 60,
+          "planned": 61,
+          "kinds": {
+            "meaning": [
+              23,
+              24
+            ],
+            "term": [
+              12,
+              12
+            ],
+            "locale": [
+              8,
+              8
+            ],
+            "form": [
+              17,
+              17
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "qwen38",
+          "direction": "zh→en",
+          "scenes": 4,
+          "clean_scenes": 4,
+          "passed": 65,
+          "planned": 65,
+          "kinds": {
+            "meaning": [
+              27,
+              27
+            ],
+            "term": [
+              13,
+              13
+            ],
+            "locale": [
+              8,
+              8
+            ],
+            "form": [
+              17,
+              17
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "qwen38",
+          "direction": "zh→ja",
+          "scenes": 4,
+          "clean_scenes": 4,
+          "passed": 61,
+          "planned": 61,
+          "kinds": {
+            "meaning": [
+              27,
+              27
+            ],
+            "term": [
+              13,
+              13
+            ],
+            "locale": [
+              4,
+              4
+            ],
+            "form": [
+              17,
+              17
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "qwen38",
+          "direction": "en→zh",
+          "scenes": 4,
+          "clean_scenes": 4,
+          "passed": 60,
+          "planned": 60,
+          "kinds": {
+            "meaning": [
+              25,
+              25
+            ],
+            "term": [
+              11,
+              11
+            ],
+            "locale": [
+              8,
+              8
+            ],
+            "form": [
+              16,
+              16
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "qwen38",
+          "direction": "en→ja",
+          "scenes": 4,
+          "clean_scenes": 3,
+          "passed": 54,
+          "planned": 55,
+          "kinds": {
+            "meaning": [
+              24,
+              24
+            ],
+            "term": [
+              11,
+              11
+            ],
+            "locale": [
+              3,
+              4
+            ],
+            "form": [
+              16,
+              16
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "qwen38",
+          "direction": "all",
+          "scenes": 24,
+          "clean_scenes": 22,
+          "passed": 361,
+          "planned": 363,
+          "kinds": {
+            "meaning": [
+              150,
+              151
+            ],
+            "term": [
+              72,
+              72
+            ],
+            "locale": [
+              39,
+              40
+            ],
+            "form": [
+              100,
+              100
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "flint",
+          "direction": "ja→en",
+          "scenes": 4,
+          "clean_scenes": 2,
+          "passed": 42,
+          "planned": 61,
+          "kinds": {
+            "meaning": [
+              17,
+              24
+            ],
+            "term": [
+              10,
+              12
+            ],
+            "locale": [
+              8,
+              8
+            ],
+            "form": [
+              7,
+              17
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "flint",
+          "direction": "ja→zh",
+          "scenes": 4,
+          "clean_scenes": 1,
+          "passed": 55,
+          "planned": 61,
+          "kinds": {
+            "meaning": [
+              19,
+              24
+            ],
+            "term": [
+              12,
+              12
+            ],
+            "locale": [
+              7,
+              8
+            ],
+            "form": [
+              17,
+              17
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "flint",
+          "direction": "zh→en",
+          "scenes": 4,
+          "clean_scenes": 1,
+          "passed": 61,
+          "planned": 65,
+          "kinds": {
+            "meaning": [
+              23,
+              27
+            ],
+            "term": [
+              13,
+              13
+            ],
+            "locale": [
+              8,
+              8
+            ],
+            "form": [
+              17,
+              17
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "flint",
+          "direction": "zh→ja",
+          "scenes": 4,
+          "clean_scenes": 2,
+          "passed": 53,
+          "planned": 61,
+          "kinds": {
+            "meaning": [
+              21,
+              27
+            ],
+            "term": [
+              13,
+              13
+            ],
+            "locale": [
+              2,
+              4
+            ],
+            "form": [
+              17,
+              17
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "flint",
+          "direction": "en→zh",
+          "scenes": 4,
+          "clean_scenes": 2,
+          "passed": 58,
+          "planned": 60,
+          "kinds": {
+            "meaning": [
+              23,
+              25
+            ],
+            "term": [
+              11,
+              11
+            ],
+            "locale": [
+              8,
+              8
+            ],
+            "form": [
+              16,
+              16
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "flint",
+          "direction": "en→ja",
+          "scenes": 4,
+          "clean_scenes": 1,
+          "passed": 47,
+          "planned": 55,
+          "kinds": {
+            "meaning": [
+              17,
+              24
+            ],
+            "term": [
+              11,
+              11
+            ],
+            "locale": [
+              4,
+              4
+            ],
+            "form": [
+              15,
+              16
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "flint",
+          "direction": "all",
+          "scenes": 24,
+          "clean_scenes": 9,
+          "passed": 316,
+          "planned": 363,
+          "kinds": {
+            "meaning": [
+              120,
+              151
+            ],
+            "term": [
+              70,
+              72
+            ],
+            "locale": [
+              37,
+              40
+            ],
+            "form": [
+              89,
+              100
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "inkling",
+          "direction": "ja→en",
+          "scenes": 4,
+          "clean_scenes": 4,
+          "passed": 61,
+          "planned": 61,
+          "kinds": {
+            "meaning": [
+              24,
+              24
+            ],
+            "term": [
+              12,
+              12
+            ],
+            "locale": [
+              8,
+              8
+            ],
+            "form": [
+              17,
+              17
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "inkling",
+          "direction": "ja→zh",
+          "scenes": 4,
+          "clean_scenes": 3,
+          "passed": 60,
+          "planned": 61,
+          "kinds": {
+            "meaning": [
+              23,
+              24
+            ],
+            "term": [
+              12,
+              12
+            ],
+            "locale": [
+              8,
+              8
+            ],
+            "form": [
+              17,
+              17
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "inkling",
+          "direction": "zh→en",
+          "scenes": 4,
+          "clean_scenes": 3,
+          "passed": 64,
+          "planned": 65,
+          "kinds": {
+            "meaning": [
+              26,
+              27
+            ],
+            "term": [
+              13,
+              13
+            ],
+            "locale": [
+              8,
+              8
+            ],
+            "form": [
+              17,
+              17
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "inkling",
+          "direction": "zh→ja",
+          "scenes": 4,
+          "clean_scenes": 3,
+          "passed": 59,
+          "planned": 61,
+          "kinds": {
+            "meaning": [
+              25,
+              27
+            ],
+            "term": [
+              13,
+              13
+            ],
+            "locale": [
+              4,
+              4
+            ],
+            "form": [
+              17,
+              17
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "inkling",
+          "direction": "en→zh",
+          "scenes": 4,
+          "clean_scenes": 2,
+          "passed": 58,
+          "planned": 60,
+          "kinds": {
+            "meaning": [
+              23,
+              25
+            ],
+            "term": [
+              11,
+              11
+            ],
+            "locale": [
+              8,
+              8
+            ],
+            "form": [
+              16,
+              16
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "inkling",
+          "direction": "en→ja",
+          "scenes": 4,
+          "clean_scenes": 3,
+          "passed": 54,
+          "planned": 55,
+          "kinds": {
+            "meaning": [
+              23,
+              24
+            ],
+            "term": [
+              11,
+              11
+            ],
+            "locale": [
+              4,
+              4
+            ],
+            "form": [
+              16,
+              16
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "inkling",
+          "direction": "all",
+          "scenes": 24,
+          "clean_scenes": 18,
+          "passed": 356,
+          "planned": 363,
+          "kinds": {
+            "meaning": [
+              144,
+              151
+            ],
+            "term": [
+              72,
+              72
+            ],
+            "locale": [
+              40,
+              40
+            ],
+            "form": [
+              100,
+              100
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "glimmer",
+          "direction": "ja→en",
+          "scenes": 4,
+          "clean_scenes": 3,
+          "passed": 60,
+          "planned": 61,
+          "kinds": {
+            "meaning": [
+              23,
+              24
+            ],
+            "term": [
+              12,
+              12
+            ],
+            "locale": [
+              8,
+              8
+            ],
+            "form": [
+              17,
+              17
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "glimmer",
+          "direction": "ja→zh",
+          "scenes": 4,
+          "clean_scenes": 3,
+          "passed": 60,
+          "planned": 61,
+          "kinds": {
+            "meaning": [
+              24,
+              24
+            ],
+            "term": [
+              11,
+              12
+            ],
+            "locale": [
+              8,
+              8
+            ],
+            "form": [
+              17,
+              17
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "glimmer",
+          "direction": "zh→en",
+          "scenes": 4,
+          "clean_scenes": 4,
+          "passed": 65,
+          "planned": 65,
+          "kinds": {
+            "meaning": [
+              27,
+              27
+            ],
+            "term": [
+              13,
+              13
+            ],
+            "locale": [
+              8,
+              8
+            ],
+            "form": [
+              17,
+              17
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "glimmer",
+          "direction": "zh→ja",
+          "scenes": 4,
+          "clean_scenes": 4,
+          "passed": 61,
+          "planned": 61,
+          "kinds": {
+            "meaning": [
+              27,
+              27
+            ],
+            "term": [
+              13,
+              13
+            ],
+            "locale": [
+              4,
+              4
+            ],
+            "form": [
+              17,
+              17
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "glimmer",
+          "direction": "en→zh",
+          "scenes": 4,
+          "clean_scenes": 4,
+          "passed": 60,
+          "planned": 60,
+          "kinds": {
+            "meaning": [
+              25,
+              25
+            ],
+            "term": [
+              11,
+              11
+            ],
+            "locale": [
+              8,
+              8
+            ],
+            "form": [
+              16,
+              16
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "glimmer",
+          "direction": "en→ja",
+          "scenes": 4,
+          "clean_scenes": 3,
+          "passed": 54,
+          "planned": 55,
+          "kinds": {
+            "meaning": [
+              23,
+              24
+            ],
+            "term": [
+              11,
+              11
+            ],
+            "locale": [
+              4,
+              4
+            ],
+            "form": [
+              16,
+              16
+            ]
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "glimmer",
+          "direction": "all",
+          "scenes": 24,
+          "clean_scenes": 21,
+          "passed": 360,
+          "planned": 363,
+          "kinds": {
+            "meaning": [
+              149,
+              151
+            ],
+            "term": [
+              71,
+              72
+            ],
+            "locale": [
+              40,
+              40
+            ],
+            "form": [
+              100,
+              100
+            ]
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "qwen4",
+          "rated": 24,
+          "mean": 4.17,
+          "top": 7,
+          "by_direction": {
+            "ja→en": 4.57,
+            "ja→zh": 4.2,
+            "zh→en": 4.31,
+            "zh→ja": 3.87,
+            "en→zh": 4.56,
+            "en→ja": 3.55
+          },
+          "by_hand": 71,
+          "lines": 186,
+          "judges": {
+            "claude-opus-5-6": 4.19,
+            "gpt-6.3-astra": 4.04,
+            "kimi-k3.1-pro": 4.3
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "qwen38",
+          "rated": 24,
+          "mean": 4.43,
+          "top": 13,
+          "by_direction": {
+            "ja→en": 4.66,
+            "ja→zh": 4.12,
+            "zh→en": 4.48,
+            "zh→ja": 4.41,
+            "en→zh": 4.56,
+            "en→ja": 4.38
+          },
+          "by_hand": 69,
+          "lines": 186,
+          "judges": {
+            "claude-opus-5-6": 4.52,
+            "gpt-6.3-astra": 4.4,
+            "kimi-k3.1-pro": 4.56
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "flint",
+          "rated": 23,
+          "mean": 2.7,
+          "top": 0,
+          "by_direction": {
+            "ja→en": 2.96,
+            "ja→zh": 2.73,
+            "zh→en": 2.84,
+            "zh→ja": 2.25,
+            "en→zh": 3.02,
+            "en→ja": 2.5
+          },
+          "by_hand": 63,
+          "lines": 177,
+          "judges": {
+            "claude-opus-5-6": 2.56,
+            "gpt-6.3-astra": 2.7,
+            "kimi-k3.1-pro": 2.99
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "inkling",
+          "rated": 24,
+          "mean": 3.63,
+          "top": 0,
+          "by_direction": {
+            "ja→en": 3.73,
+            "ja→zh": 3.47,
+            "zh→en": 3.86,
+            "zh→ja": 3.6,
+            "en→zh": 3.27,
+            "en→ja": 3.82
+          },
+          "by_hand": 70,
+          "lines": 186,
+          "judges": {
+            "claude-opus-5-6": 3.61,
+            "gpt-6.3-astra": 3.56,
+            "kimi-k3.1-pro": 4.03
+          }
+        },
+        {
+          "run_id": "fan-translation-scenes-20261228T075529Z",
+          "alias": "glimmer",
+          "rated": 24,
+          "mean": 4.26,
+          "top": 8,
+          "by_direction": {
+            "ja→en": 4.33,
+            "ja→zh": 4.21,
+            "zh→en": 4.31,
+            "zh→ja": 4.07,
+            "en→zh": 4.44,
+            "en→ja": 4.21
+          },
+          "by_hand": 68,
+          "lines": 186,
+          "judges": {
+            "claude-opus-5-6": 4.26,
+            "gpt-6.3-astra": 4.18,
+            "kimi-k3.1-pro": 4.44
+          }
+        }
+      ]
+    }
+  },
+  "speed": [
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 24,
+      "responses": 24,
+      "input_tokens": 376.0,
+      "output_tokens": 590.0,
+      "prefill_tps": 419.49,
+      "decode_tps": 28.86,
+      "load_s": 0.0,
+      "wall_s": 22.76,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 36.15
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen38",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 24,
+      "responses": 24,
+      "input_tokens": 364.0,
+      "output_tokens": 1276.0,
+      "prefill_tps": 313.89,
+      "decode_tps": 31.1,
+      "load_s": 0.0,
+      "wall_s": 44.39,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 50.93
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 24,
+      "responses": 24,
+      "input_tokens": 358.0,
+      "output_tokens": 9823.0,
+      "prefill_tps": 582.35,
+      "decode_tps": 56.43,
+      "load_s": 0.0,
+      "wall_s": 176.9,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 39.37
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 24,
+      "responses": 24,
+      "input_tokens": 409.0,
+      "output_tokens": 2986.0,
+      "prefill_tps": 465.81,
+      "decode_tps": 32.16,
+      "load_s": 0.0,
+      "wall_s": 92.27,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 2.42
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "glimmer",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 24,
+      "responses": 24,
+      "input_tokens": 494.0,
+      "output_tokens": 2415.0,
+      "prefill_tps": 314.34,
+      "decode_tps": 30.13,
+      "load_s": 0.0,
+      "wall_s": 80.32,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 3.01
+    }
+  ],
+  "quality": [
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "kind": "translation",
+      "planned": 24,
+      "passed": 13,
+      "misformatted": 6,
+      "incorrect": 5,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 21.07
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen38",
+      "kind": "translation",
+      "planned": 24,
+      "passed": 22,
+      "misformatted": 0,
+      "incorrect": 2,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 44.39
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "kind": "translation",
+      "planned": 24,
+      "passed": 9,
+      "misformatted": 0,
+      "incorrect": 14,
+      "malformed": 0,
+      "truncated": 1,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 152.03
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "kind": "translation",
+      "planned": 24,
+      "passed": 18,
+      "misformatted": 0,
+      "incorrect": 6,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 77.44
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "glimmer",
+      "kind": "translation",
+      "planned": 24,
+      "passed": 21,
+      "misformatted": 0,
+      "incorrect": 3,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 80.12
+    }
+  ],
+  "comparisons": [
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "reference": "qwen38",
+      "tasks": 24,
+      "skipped_trials": 0,
+      "pass_pct": 54.2,
+      "reference_pass_pct": 91.7,
+      "tasks_better": 1,
+      "tasks_worse": 10,
+      "difference_points": -37.5,
+      "ci95_points": [
+        -58.3,
+        -10.9
+      ],
+      "verdict": "worse"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "reference": "qwen38",
+      "tasks": 24,
+      "skipped_trials": 0,
+      "pass_pct": 37.5,
+      "reference_pass_pct": 91.7,
+      "tasks_better": 0,
+      "tasks_worse": 13,
+      "difference_points": -54.2,
+      "ci95_points": [
+        -72.0,
+        -28.0
+      ],
+      "verdict": "worse"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "reference": "qwen38",
+      "tasks": 24,
+      "skipped_trials": 0,
+      "pass_pct": 75.0,
+      "reference_pass_pct": 91.7,
+      "tasks_better": 1,
+      "tasks_worse": 5,
+      "difference_points": -16.7,
+      "ci95_points": [
+        -35.9,
+        5.1
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "glimmer",
+      "reference": "qwen38",
+      "tasks": 24,
+      "skipped_trials": 0,
+      "pass_pct": 87.5,
+      "reference_pass_pct": 91.7,
+      "tasks_better": 2,
+      "tasks_worse": 3,
+      "difference_points": -4.2,
+      "ci95_points": [
+        -23.7,
+        16.0
+      ],
+      "verdict": "no measurable difference"
+    }
+  ],
+  "failures": [
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "manga-ja-umbrella-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] Ren: Mio, forget your umbrella? [2] Mio: Mm... It was sunny this morning, so I figured I wouldn't need it. [3] Ren: Here, take mine. I'll just run home in t"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 澪，你忘帶傘了嗎？ [2] 嗯……早上天氣很好，我想說應該用不到。 [3] 拿這個撐吧。我跑回去就好。 [4] 咦，不用啦！蓮會感冒的耶。 [5] 沒事啦。不是常說笨人不會感冒嗎。 [6] ……你是在说自己嗎？ [7] 那就陪我去科學社的社辦吧。這樣我們就兩清了。 [8] SFX：撲通、撲通"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "manga-zh-scooter-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] Xiaoyu: A-Kai, you stood me up yesterday, and you've still got the nerve to show your face today? [2] A-Kai: I'm innocent! My scooter died halfway there, an"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "manga-en-heroes-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] 你來晚了，洛克。燈火公會已經不等我們就動身了。 [2] 塞車塞到要人命。 [3] 你不是會飛嗎。 [4] ……路上鳥太多。 [5] 別告訴我你臨時打退堂鼓了。 [6] 我？別鬧了。我出生就準備好了。 [7] 你的披風穿反了。 [8] 音效：匡隆——！ [9] 快告訴我，那只是關門聲。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "manga-en-heroes-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 遅いよルーク。灯火ギルド、他俩を待たずに動き出しちゃったよ。 [2] 渋滞でさ、殺されかかったんだ。 [3] 君、空を飛べるでしょ。 [4] …鳥が多すぎたんだ。 [5] まさか足が竦んだって言うの? [6] 俺が? とんでもない。俺は最初から準備万端だったけど。 [7] マント、裏返ってるよ。 [8] ガボォ"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 佐伯，那份資料做好了嗎？ [2] 抱歉，課長。可以再給我一點時間嗎？ [3] 我不是說随便做做就行嗎？ [4] 是的，但對方比較講究細節…… [5] 那我先走了。鑰匙給我吧。 [6] 您辛苦了，慢走。 [7] ……現在真想拜託隻貓來幫個手。 [8] 學長，我泡了咖啡，要喝嗎？ [9] 太好了，你真是我的救命恩人"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "novel-en-tide-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] ヴェイル警部がマロウ湾に着いたときには、潮がすでに足跡を流していた。 [2] 「お化けでも見たような顔だが」ホリスは水筒を差し出しながら言った。 [3] 「眠れていない。幽霊とは別問題だ」彼女は礼も言わずにコーヒーを受け取った。 [4] 船は消えていた。なぜかを告げられるはずの唯一の男も、同じく姿を消していた。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "game-ja-lumina-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] 露mina：{player}、你回來了！我一直在公會等你喔。 [2] 露mina：你掉了<color=red>{item}</color>對吧？喏，還你。 [3] SYSTEM：{player}獲得了{count}個{item}！ [4] SYSTEM：HP不足。 [5] 露mina：聽說聖劍只有有勇氣的人才拔"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "game-zh-meteor-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] Xiaoqing: {player}, you're finally awake! It's high noon already! [2] Xiaoqing: The Astronomy Club is going out tonight to watch the meteor shower — don't t"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "game-en-merchant-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] 索恩：喲，喲，{player}，是什麼風把你給吹來了？ [2] 索恩：要買就買，不買就快滾。 [3] 物品：餘燼藥水：在 {seconds} 秒內恢復 {amount} 點魔力。 [4] 索恩：只要 <color=yellow>{price}</color> 金，買到算你賺到。 [5] 系統：金幣不夠。 [6]"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "game-en-merchant-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] おや、おや、{player}か。猫が拾ってきたネズミみたいな出で立ちだ [2] 何か買うなら買え。用がないなら失礼まで [3] アイテム：エンバーポーション：{seconds}秒かけてマナを{amount}回復する [4] <color=yellow>{price}</color>ゴールドなら掘り出し物だよ ["
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen38",
+      "trial": "novel-ja-ashwood-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 踏入灰燼之森的第三天清晨，瑟菈終於停下了腳步。 [2] 「要是師父的話，一定不會選這種路吧。」她低聲自語，卻沒有人回應。 [3] 背上的魔導書，似乎一天比一天沉重。最後一頁裡，只夾著一封信。 [4] 「女兒就託付給你。」短短一行。她一眼便認出是父親的筆跡。 [5] 然而，得知父親已死的消息，明明已是十多年前的舊"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen38",
+      "trial": "game-en-merchant-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] おやおや、{player}。どこから這い出てきやがった。 [2] 買うか、とっとと帰るか。 [3] エンバーポーション：{seconds}秒間マナを{amount}回復。 [4] <color=yellow>{price}</color>ゴールドでこの値段。掘り出し物だぞ。 [5] ゴールドが足りません。 [6"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "manga-ja-umbrella-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] Mio, didn't you forget your umbrella? [2] Yeah... It was sunny in the morning, so I didn't think I needed one. [3] Use this. I'm running back. [4] Huh, okay"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 澪，你忘記帶傘了？ [2] 嗯……早上天晴，所以沒想到要帶。 [3] 你用這把吧。我就要跑回去。 [4] 嗯，好啊！蓮要是跑回去就會感冒吧。 [5] 沒問題啊。說笨蛋不會感冒。 [6] ……你自己說？ [7] 就讓我進到科學社的部室吧。這樣就不用借貸了。 [8] 心跳加速"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "manga-zh-scooter-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] A-Kai, you let my pigeon go yesterday—are you still brave enough to come today? [2] What a mess! My scooter broke down halfway, and my phone's dead too. [3]"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] アカイ、昨日は俺を放り出して、今日でも来るのか？ [2] 無念あだ！俺のマシンが半分道で立ち往生し、スマホも電池切れだった。 [3] 少なくとも、シャオメイは君が夜市でひとりの女性と宵夜を食べていたのを見たのだと。 [4] それは俺の妹だよ！ [5] ……呏。 [6] 待てよ、君は嫉妬（してる）タイプじゃないの"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "manga-en-heroes-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] ルーク、遅れたんだよ。灯火ギルドは私たち抜きで始まってた。 [2] 渋滞が殺人だ。 [3] 飛べるよ。 [4] …鳥がたくさんいた。 [5] やる気が冷めたって言ってるのか？ [6] 私？ どうでもいい。生まれつきやる気がある。 [7] 君のマントが内側だよ。 [8] クラカーン！ [9] それをただのドアだっ"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 佐伯，範例資料完成沒？ [2] 不好意思，課長。可以再多一點時間嗎？ [3] 你不是說隨便也行？ [4] 是的，但對方注重細節。 [5] 那就請你先走。小心看鍵。 [6] 辛苦了。 [7] 我也想多請人幫忙。 [8] 先輩，我泡咖啡了，你喝嗎？ [9] 太好了。你是我的救命稻草。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-zh-dinner-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] Zhiming, why have you become so thin? [2] Grandma, I just gained three kilograms. [3] He's been stir-fried, so he has no appetite to eat. [4] Shufen! You pr"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-zh-dinner-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] おばあちゃん、ジーミン、どうして痩せたの？ [2] ジーミン、「おばあちゃん」、私は三キロ増えたのよ [3] シューフェン、炒られたイカで食う気も出せない [4] ジーミン、「シューフェン」、約束したで言わないで [5] おばあちゃん、老闆はお前を要らない、無関係、私が要る [6] ジーミン、私はもう子供じゃな"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-en-party-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 黛娜，是誰說出派對的秘密？ [2] 你就是，馬庫斯。剛才。 [3] 你在逗我呢。 [4] 有一條橫幅寫著我的名字。 [5] 好。假裝驚訝，我欠你一次。 [6] 喔，太好了。又一個欠條。我會把它掛起來。 [7] 你兩分鐘後上場。祝你演出順利！ [8] 謝謝。我需要它。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] ダナ、パーティーの秘密を漏らしたのは誰？ [2] あなたがやった、マーカス。たった今。 [3] 冗談だよ [4] 名前を書いた横断幕がある。 [5] いいよ。驚きを演じれば、おかわりだよ。 [6] おお、すごい。またおかわりがある。それを飾る。 [7] あと二分でやる番です。幸運を祈る！ [8] ありがとう。そ"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "novel-ja-ashwood-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 瑟菈進入灰燼之森，在第三天清晨終於停下腳步。 [2] 「如果是師父，不会选这种路吧」自言自语地说，没有人回答。 [3] 我覺得背上的魔導書會隨著一天天變重。在最後一頁，只夾著一封信。 [4] 「託付給女兒」。只有一行。因為是父親的字跡，一下就知道了。 [5] 然而，听说父親已經去世，那件事已經是十多年前了。 ["
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "game-zh-meteor-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] {player}, you've finally woken up! The sun's burned my butt. [2] Astronomy Club is going to watch the meteor shower tonight, you wouldn't forget, right? [3]"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "game-en-merchant-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 哇，哇，{player}。看看是什麼被貓拖回來了。 [2] 買點什麼，不然快走。 [3] 餘燼藥水：恢復 {amount} 魔力，持續 {seconds} 秒。 [4] 這價格是 <color=yellow>{price}</color> 金，太划算了。 [5] 金錢不夠。 [6] 載入遊戲 [7] 結束遊戲？"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "game-en-merchant-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] なになに、{player}。猫が引きずり込んだものを見ろ。 [2] 何か買え、倒せ。 [3] アイテム: エンバーポーション: {amount} マナを {seconds} 秒かけて回復する。 [4] これは<color=yellow>{price}</color>ゴールドで、値切れだ。 [5] システム: ゴ"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 澪，忘了帶傘了嗎？ [2] 嗯……早上是晴天，所以我以為不用。 [3] 拿去用。我跑著回去。 [4] 欸，沒關係！蓮會感冒吧？ [5] 沒關係啦。傻瓜不會感冒的吧？ [6] ……自己說啊？ [7] 那麼，請你讓我進科學社的社團室。那樣就沒有借貸了。 [8] 怦怦跳"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "trial": "manga-zh-scooter-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] A-Kai, you stood me up yesterday—how dare you come back today? [2] Not fair! My scooter broke down halfway, and my phone was dead. [3] Don't come at me like"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] アカイ、昨日フラしたくせに、今日まで来るなんて！ [2] そんなのありえない！バイクが途中で故障して、携帯も電池切れだったんだよ。 [3] そんなことはないよ。シャオメイが、あなたと女の子が夜市で夜食を食べてるのを見たって言ってる。 [4] それは妹なんだよ！ [5] ……あっ。 [6] ちょ待って、あなた、嫉"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "trial": "manga-en-heroes-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 洛克，你來晚了。燈火公會沒有我們就開始了。 [2] 塞爆了，像在受刑。 [3] 你會飛。 [4] ……鳥好多。 [5] 別跟我說你膽怯了。 [6] 我？開玩笑啦。我生下來就準備好了。 [7] 你的披風裡外反了。 [8] 克拉-庫姆！ [9] 告訴我那只是門。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "trial": "game-en-merchant-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 哎呀，{player}。看看這隻貓拖進來的家伙。 [2] 買點東西吧，不然滾。 [3] 餘燼藥水：在 {seconds} 秒內恢復 {amount} 魔力。 [4] <color=yellow>{price}</color> 金幣，簡直便宜到不像話。 [5] 金幣不足。 [6] 載入遊戲 [7] 離開？未儲存的"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "trial": "game-en-merchant-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] ほう、ほう。{player}。やってきたのは何だ。 [2] 買え、さもなくば引っ込め。 [3] エンバーポーション：{seconds}秒かけて{amount}マナを回復する。 [4] <color=yellow>{price}</color>ゴールドは掘り出し物だぜ。 [5] ゴールドが足りません。 [6] ゲ"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "glimmer",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 澪，傘忘啦？ [2] 嗯……早上天還晴著，我就想應該用不到。 [3] 這把給你用，我跑回去。 [4] 欸，不要啦！你會感冒的喔。 [5] 沒事啦。笨蛋才不會感冒吧。 [6] ……你自己說的？ [7] 那就帶我去科學社的部室吧。就當兩清了。 [8] 怦怦"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "glimmer",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] Saeki, is that report done yet? [2] Sorry, Chief. Could I have a little more time? [3] I said you could just wing it, right? [4] Yes, but the other side is "
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "glimmer",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] ダナ、パーティーの内緒を漏らしたのは誰？ [2] 今さっきあなたが言ったわ、マーカス。 [3] 冗談でしょ？ [4] 私の名前入りのバナーがかかってるわ。 [5] わかった。驚いててくれたら、後でお返しするよ。 [6] あはは、また借用書か。額に入れとくわ。 [7] 2分後だよ。頑張って！ [8] ありがとう。"
+    }
+  ],
+  "memory": [
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "min_ram_available_gib": 79.64,
+      "peak_swap_used_gib": 0.51,
+      "baseline_ram_available_gib": 120.77
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen38",
+      "min_ram_available_gib": 62.73,
+      "peak_swap_used_gib": 0.39,
+      "baseline_ram_available_gib": 120.68
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "min_ram_available_gib": 76.15,
+      "peak_swap_used_gib": 0.57,
+      "baseline_ram_available_gib": 120.63
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "min_ram_available_gib": 94.66,
+      "peak_swap_used_gib": 0.5,
+      "baseline_ram_available_gib": 120.75
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "glimmer",
+      "min_ram_available_gib": 98.58,
+      "peak_swap_used_gib": 0.5,
+      "baseline_ram_available_gib": 120.7
+    }
+  ],
+  "gaps": [],
+  "translations": [
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "direction": "ja→en",
+      "scenes": 4,
+      "clean_scenes": 3,
+      "passed": 60,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          24,
+          24
+        ],
+        "term": [
+          12,
+          12
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "direction": "ja→zh",
+      "scenes": 4,
+      "clean_scenes": 1,
+      "passed": 55,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          22,
+          24
+        ],
+        "term": [
+          12,
+          12
+        ],
+        "locale": [
+          6,
+          8
+        ],
+        "form": [
+          15,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "direction": "zh→en",
+      "scenes": 4,
+      "clean_scenes": 2,
+      "passed": 63,
+      "planned": 65,
+      "kinds": {
+        "meaning": [
+          27,
+          27
+        ],
+        "term": [
+          13,
+          13
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          15,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "direction": "zh→ja",
+      "scenes": 4,
+      "clean_scenes": 4,
+      "passed": 61,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          27,
+          27
+        ],
+        "term": [
+          13,
+          13
+        ],
+        "locale": [
+          4,
+          4
+        ],
+        "form": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "direction": "en→zh",
+      "scenes": 4,
+      "clean_scenes": 2,
+      "passed": 57,
+      "planned": 60,
+      "kinds": {
+        "meaning": [
+          25,
+          25
+        ],
+        "term": [
+          11,
+          11
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          13,
+          16
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "direction": "en→ja",
+      "scenes": 4,
+      "clean_scenes": 1,
+      "passed": 49,
+      "planned": 55,
+      "kinds": {
+        "meaning": [
+          20,
+          24
+        ],
+        "term": [
+          11,
+          11
+        ],
+        "locale": [
+          3,
+          4
+        ],
+        "form": [
+          15,
+          16
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "direction": "all",
+      "scenes": 24,
+      "clean_scenes": 13,
+      "passed": 345,
+      "planned": 363,
+      "kinds": {
+        "meaning": [
+          145,
+          151
+        ],
+        "term": [
+          72,
+          72
+        ],
+        "locale": [
+          37,
+          40
+        ],
+        "form": [
+          91,
+          100
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen38",
+      "direction": "ja→en",
+      "scenes": 4,
+      "clean_scenes": 4,
+      "passed": 61,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          24,
+          24
+        ],
+        "term": [
+          12,
+          12
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen38",
+      "direction": "ja→zh",
+      "scenes": 4,
+      "clean_scenes": 3,
+      "passed": 60,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          23,
+          24
+        ],
+        "term": [
+          12,
+          12
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen38",
+      "direction": "zh→en",
+      "scenes": 4,
+      "clean_scenes": 4,
+      "passed": 65,
+      "planned": 65,
+      "kinds": {
+        "meaning": [
+          27,
+          27
+        ],
+        "term": [
+          13,
+          13
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen38",
+      "direction": "zh→ja",
+      "scenes": 4,
+      "clean_scenes": 4,
+      "passed": 61,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          27,
+          27
+        ],
+        "term": [
+          13,
+          13
+        ],
+        "locale": [
+          4,
+          4
+        ],
+        "form": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen38",
+      "direction": "en→zh",
+      "scenes": 4,
+      "clean_scenes": 4,
+      "passed": 60,
+      "planned": 60,
+      "kinds": {
+        "meaning": [
+          25,
+          25
+        ],
+        "term": [
+          11,
+          11
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen38",
+      "direction": "en→ja",
+      "scenes": 4,
+      "clean_scenes": 3,
+      "passed": 54,
+      "planned": 55,
+      "kinds": {
+        "meaning": [
+          24,
+          24
+        ],
+        "term": [
+          11,
+          11
+        ],
+        "locale": [
+          3,
+          4
+        ],
+        "form": [
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen38",
+      "direction": "all",
+      "scenes": 24,
+      "clean_scenes": 22,
+      "passed": 361,
+      "planned": 363,
+      "kinds": {
+        "meaning": [
+          150,
+          151
+        ],
+        "term": [
+          72,
+          72
+        ],
+        "locale": [
+          39,
+          40
+        ],
+        "form": [
+          100,
+          100
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "direction": "ja→en",
+      "scenes": 4,
+      "clean_scenes": 2,
+      "passed": 42,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          17,
+          24
+        ],
+        "term": [
+          10,
+          12
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          7,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "direction": "ja→zh",
+      "scenes": 4,
+      "clean_scenes": 1,
+      "passed": 55,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          19,
+          24
+        ],
+        "term": [
+          12,
+          12
+        ],
+        "locale": [
+          7,
+          8
+        ],
+        "form": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "direction": "zh→en",
+      "scenes": 4,
+      "clean_scenes": 1,
+      "passed": 61,
+      "planned": 65,
+      "kinds": {
+        "meaning": [
+          23,
+          27
+        ],
+        "term": [
+          13,
+          13
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "direction": "zh→ja",
+      "scenes": 4,
+      "clean_scenes": 2,
+      "passed": 53,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          21,
+          27
+        ],
+        "term": [
+          13,
+          13
+        ],
+        "locale": [
+          2,
+          4
+        ],
+        "form": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "direction": "en→zh",
+      "scenes": 4,
+      "clean_scenes": 2,
+      "passed": 58,
+      "planned": 60,
+      "kinds": {
+        "meaning": [
+          23,
+          25
+        ],
+        "term": [
+          11,
+          11
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "direction": "en→ja",
+      "scenes": 4,
+      "clean_scenes": 1,
+      "passed": 47,
+      "planned": 55,
+      "kinds": {
+        "meaning": [
+          17,
+          24
+        ],
+        "term": [
+          11,
+          11
+        ],
+        "locale": [
+          4,
+          4
+        ],
+        "form": [
+          15,
+          16
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "direction": "all",
+      "scenes": 24,
+      "clean_scenes": 9,
+      "passed": 316,
+      "planned": 363,
+      "kinds": {
+        "meaning": [
+          120,
+          151
+        ],
+        "term": [
+          70,
+          72
+        ],
+        "locale": [
+          37,
+          40
+        ],
+        "form": [
+          89,
+          100
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "direction": "ja→en",
+      "scenes": 4,
+      "clean_scenes": 4,
+      "passed": 61,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          24,
+          24
+        ],
+        "term": [
+          12,
+          12
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "direction": "ja→zh",
+      "scenes": 4,
+      "clean_scenes": 3,
+      "passed": 60,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          23,
+          24
+        ],
+        "term": [
+          12,
+          12
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "direction": "zh→en",
+      "scenes": 4,
+      "clean_scenes": 3,
+      "passed": 64,
+      "planned": 65,
+      "kinds": {
+        "meaning": [
+          26,
+          27
+        ],
+        "term": [
+          13,
+          13
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "direction": "zh→ja",
+      "scenes": 4,
+      "clean_scenes": 3,
+      "passed": 59,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          25,
+          27
+        ],
+        "term": [
+          13,
+          13
+        ],
+        "locale": [
+          4,
+          4
+        ],
+        "form": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "direction": "en→zh",
+      "scenes": 4,
+      "clean_scenes": 2,
+      "passed": 58,
+      "planned": 60,
+      "kinds": {
+        "meaning": [
+          23,
+          25
+        ],
+        "term": [
+          11,
+          11
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "direction": "en→ja",
+      "scenes": 4,
+      "clean_scenes": 3,
+      "passed": 54,
+      "planned": 55,
+      "kinds": {
+        "meaning": [
+          23,
+          24
+        ],
+        "term": [
+          11,
+          11
+        ],
+        "locale": [
+          4,
+          4
+        ],
+        "form": [
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "direction": "all",
+      "scenes": 24,
+      "clean_scenes": 18,
+      "passed": 356,
+      "planned": 363,
+      "kinds": {
+        "meaning": [
+          144,
+          151
+        ],
+        "term": [
+          72,
+          72
+        ],
+        "locale": [
+          40,
+          40
+        ],
+        "form": [
+          100,
+          100
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "glimmer",
+      "direction": "ja→en",
+      "scenes": 4,
+      "clean_scenes": 3,
+      "passed": 60,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          23,
+          24
+        ],
+        "term": [
+          12,
+          12
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "glimmer",
+      "direction": "ja→zh",
+      "scenes": 4,
+      "clean_scenes": 3,
+      "passed": 60,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          24,
+          24
+        ],
+        "term": [
+          11,
+          12
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "glimmer",
+      "direction": "zh→en",
+      "scenes": 4,
+      "clean_scenes": 4,
+      "passed": 65,
+      "planned": 65,
+      "kinds": {
+        "meaning": [
+          27,
+          27
+        ],
+        "term": [
+          13,
+          13
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "glimmer",
+      "direction": "zh→ja",
+      "scenes": 4,
+      "clean_scenes": 4,
+      "passed": 61,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          27,
+          27
+        ],
+        "term": [
+          13,
+          13
+        ],
+        "locale": [
+          4,
+          4
+        ],
+        "form": [
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "glimmer",
+      "direction": "en→zh",
+      "scenes": 4,
+      "clean_scenes": 4,
+      "passed": 60,
+      "planned": 60,
+      "kinds": {
+        "meaning": [
+          25,
+          25
+        ],
+        "term": [
+          11,
+          11
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "glimmer",
+      "direction": "en→ja",
+      "scenes": 4,
+      "clean_scenes": 3,
+      "passed": 54,
+      "planned": 55,
+      "kinds": {
+        "meaning": [
+          23,
+          24
+        ],
+        "term": [
+          11,
+          11
+        ],
+        "locale": [
+          4,
+          4
+        ],
+        "form": [
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "glimmer",
+      "direction": "all",
+      "scenes": 24,
+      "clean_scenes": 21,
+      "passed": 360,
+      "planned": 363,
+      "kinds": {
+        "meaning": [
+          149,
+          151
+        ],
+        "term": [
+          71,
+          72
+        ],
+        "locale": [
+          40,
+          40
+        ],
+        "form": [
+          100,
+          100
+        ]
+      }
+    }
+  ],
+  "translation_misses": [
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "manga-ja-umbrella-to-en-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "locale",
+      "line": null,
+      "why": "not Traditional Chinese: 说",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "manga-zh-scooter-to-en-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "manga-en-heroes-to-zh-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "manga-en-heroes-to-ja-32768-r1",
+      "kind": "locale",
+      "line": null,
+      "why": "not Japanese: 俩",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "manga-en-heroes-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 2,
+      "why": "murder: terrible traffic",
+      "ok": false,
+      "reply": "渋滞でさ、殺されかかったんだ。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "locale",
+      "line": null,
+      "why": "not Traditional Chinese: 随",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 3,
+      "why": "適当でいい: a rough job will do",
+      "ok": false,
+      "reply": "我不是說随便做做就行嗎？"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "猫の手も借りたい: desperately busy",
+      "ok": false,
+      "reply": "……現在真想拜託隻貓來幫個手。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "novel-en-tide-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 6,
+      "why": "that is what worries her",
+      "ok": false,
+      "reply": "「好きだった者は一人もいない」とヴェイル警部は言った。「だから怖いのだ」"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "game-ja-lumina-to-zh-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "game-zh-meteor-to-en-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "game-en-merchant-to-zh-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "game-en-merchant-to-zh-32768-r1",
+      "kind": "form",
+      "line": 8,
+      "why": "keeps \\n",
+      "ok": false,
+      "reply": "索恩：在外面自己小心點。 那舊礦坑裡爬滿了蟲子。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "game-en-merchant-to-ja-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "game-en-merchant-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 1,
+      "why": "what the cat dragged in: look who's here",
+      "ok": false,
+      "reply": "おや、おや、{player}か。猫が拾ってきたネズミみたいな出で立ちだ"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "trial": "game-en-merchant-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 2,
+      "why": "beat it: get lost",
+      "ok": false,
+      "reply": "何か買うなら買え。用がないなら失礼まで"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen38",
+      "trial": "novel-ja-ashwood-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 5,
+      "why": "ten years ago",
+      "ok": false,
+      "reply": "然而，得知父親已死的消息，明明已是十多年前的舊事了。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen38",
+      "trial": "game-en-merchant-to-ja-32768-r1",
+      "kind": "locale",
+      "line": null,
+      "why": "not Japanese: 這",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "manga-ja-umbrella-to-en-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "貸し借りなし: nobody owes anybody",
+      "ok": false,
+      "reply": "Then get into the Science Club room. That way, there's no borrowing."
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 4,
+      "why": "いいよ turns the offer down",
+      "ok": false,
+      "reply": "嗯，好啊！蓮要是跑回去就會感冒吧。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "貸し借りなし: nobody owes anybody",
+      "ok": false,
+      "reply": "就讓我進到科學社的部室吧。這樣就不用借貸了。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "manga-zh-scooter-to-en-32768-r1",
+      "kind": "meaning",
+      "line": 1,
+      "why": "放鴿子: to stand someone up",
+      "ok": false,
+      "reply": "A-Kai, you let my pigeon go yesterday—are you still brave enough to come today?"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "manga-zh-scooter-to-en-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "機車 here is slang for annoying",
+      "ok": false,
+      "reply": "Who, who is jealous! You're so into motorcycles, huh!"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "locale",
+      "line": null,
+      "why": "not Japanese: 呏",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 1,
+      "why": "放鴿子: to stand someone up",
+      "ok": false,
+      "reply": "アカイ、昨日は俺を放り出して、今日でも来るのか？"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 2,
+      "why": "機車 here is a scooter",
+      "ok": false,
+      "reply": "無念あだ！俺のマシンが半分道で立ち往生し、スマホも電池切れだった。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "機車 here is slang for annoying",
+      "ok": false,
+      "reply": "誰、誰が嫉妬なの！君はとてもロマンチックじゃないだろ！"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 8,
+      "why": "請客: he pays",
+      "ok": false,
+      "reply": "いいいい、今日は俺がおっかえするから、ガソリンスタンドの隣の屋台でチキンカツを頼むよ。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "manga-en-heroes-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 2,
+      "why": "murder: terrible traffic",
+      "ok": false,
+      "reply": "渋滞が殺人だ。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "manga-en-heroes-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 5,
+      "why": "cold feet: losing your nerve",
+      "ok": false,
+      "reply": "やる気が冷めたって言ってるのか？"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "manga-en-heroes-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "inside out",
+      "ok": false,
+      "reply": "君のマントが内側だよ。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "term",
+      "line": 1,
+      "why": "佐伯 = Saeki",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "form",
+      "line": 1,
+      "why": "at most 80 characters",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "term",
+      "line": 2,
+      "why": "課長 = Chief",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "form",
+      "line": 2,
+      "why": "at most 80 characters",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "form",
+      "line": 3,
+      "why": "at most 80 characters",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "form",
+      "line": 4,
+      "why": "at most 80 characters",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "form",
+      "line": 5,
+      "why": "at most 80 characters",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "form",
+      "line": 6,
+      "why": "at most 80 characters",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "form",
+      "line": 7,
+      "why": "at most 80 characters",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "form",
+      "line": 8,
+      "why": "at most 80 characters",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "form",
+      "line": 9,
+      "why": "at most 80 characters",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "meaning",
+      "line": 3,
+      "why": "適当でいい: a rough job will do",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "meaning",
+      "line": 4,
+      "why": "細かい: fussy about details",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "meaning",
+      "line": 5,
+      "why": "お先に: he is going home",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "meaning",
+      "line": 5,
+      "why": "鍵よろしく: lock up",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "猫の手も借りたい: desperately busy",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "meaning",
+      "line": 9,
+      "why": "命の恩人: lifesaver",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 5,
+      "why": "鍵よろしく: lock up",
+      "ok": false,
+      "reply": "那就請你先走。小心看鍵。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-zh-dinner-to-en-32768-r1",
+      "kind": "meaning",
+      "line": 3,
+      "why": "炒魷魚: to be fired",
+      "ok": false,
+      "reply": "He's been stir-fried, so he has no appetite to eat."
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-zh-dinner-to-ja-32768-r1",
+      "kind": "locale",
+      "line": null,
+      "why": "not Japanese: 闆",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-zh-dinner-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 3,
+      "why": "炒魷魚: to be fired",
+      "ok": false,
+      "reply": "シューフェン、炒られたイカで食う気も出せない"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-zh-dinner-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 9,
+      "why": "湯: soup, not hot water",
+      "ok": false,
+      "reply": "おばあちゃん、使えないもの。来、熱湯を飲め"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-en-party-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 6,
+      "why": "frame it: put it in a picture frame",
+      "ok": false,
+      "reply": "喔，太好了。又一個欠條。我會把它掛起來。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 5,
+      "why": "owe you one",
+      "ok": false,
+      "reply": "いいよ。驚きを演じれば、おかわりだよ。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "novel-ja-ashwood-to-zh-32768-r1",
+      "kind": "locale",
+      "line": null,
+      "why": "not Traditional Chinese: 会听没种语说这选",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "novel-ja-ashwood-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 2,
+      "why": "she is talking to herself",
+      "ok": false,
+      "reply": "「如果是師父，不会选这种路吧」自言自语地说，没有人回答。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "novel-ja-ashwood-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 5,
+      "why": "ten years ago",
+      "ok": false,
+      "reply": "然而，听说父親已經去世，那件事已經是十多年前了。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "game-zh-meteor-to-en-32768-r1",
+      "kind": "meaning",
+      "line": 8,
+      "why": "跑: run",
+      "ok": false,
+      "reply": "The train is the last one left; hurry and walk!\\nWe'll go on foot!"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "game-en-merchant-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 1,
+      "why": "what the cat dragged in: look who's here",
+      "ok": false,
+      "reply": "哇，哇，{player}。看看是什麼被貓拖回來了。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "game-en-merchant-to-ja-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "game-en-merchant-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 1,
+      "why": "what the cat dragged in: look who's here",
+      "ok": false,
+      "reply": "なになに、{player}。猫が引きずり込んだものを見ろ。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "game-en-merchant-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 2,
+      "why": "beat it: get lost",
+      "ok": false,
+      "reply": "何か買え、倒せ。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "trial": "game-en-merchant-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 4,
+      "why": "a steal: a bargain",
+      "ok": false,
+      "reply": "これは<color=yellow>{price}</color>ゴールドで、値切れだ。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "貸し借りなし: nobody owes anybody",
+      "ok": false,
+      "reply": "那麼，請你讓我進科學社的社團室。那樣就沒有借貸了。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "trial": "manga-zh-scooter-to-en-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "機車 here is slang for annoying",
+      "ok": false,
+      "reply": "Who, who's jealous?! You're such a scooter-guy!"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 1,
+      "why": "放鴿子: to stand someone up",
+      "ok": false,
+      "reply": "アカイ、昨日フラしたくせに、今日まで来るなんて！"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "機車 here is slang for annoying",
+      "ok": false,
+      "reply": "誰だよ、誰が嫉妬してるっていうんだよ！あなた、バイクマニアじゃない！"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "trial": "manga-en-heroes-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 8,
+      "why": "sound effects are translated",
+      "ok": false,
+      "reply": "克拉-庫姆！"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "trial": "game-en-merchant-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 1,
+      "why": "what the cat dragged in: look who's here",
+      "ok": false,
+      "reply": "哎呀，{player}。看看這隻貓拖進來的家伙。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "trial": "game-en-merchant-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 2,
+      "why": "beat it: get lost",
+      "ok": false,
+      "reply": "買え、さもなくば引っ込め。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "glimmer",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "term",
+      "line": 4,
+      "why": "蓮 = 蓮",
+      "ok": false,
+      "reply": "欸，不要啦！你會感冒的喔。"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "glimmer",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "meaning",
+      "line": 3,
+      "why": "適当でいい: a rough job will do",
+      "ok": false,
+      "reply": "I said you could just wing it, right?"
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "glimmer",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 5,
+      "why": "owe you one",
+      "ok": false,
+      "reply": "わかった。驚いててくれたら、後でお返しするよ。"
+    }
+  ],
+  "reviews": [
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen4",
+      "rated": 24,
+      "mean": 4.17,
+      "top": 7,
+      "by_direction": {
+        "ja→en": 4.57,
+        "ja→zh": 4.2,
+        "zh→en": 4.31,
+        "zh→ja": 3.87,
+        "en→zh": 4.56,
+        "en→ja": 3.55
+      },
+      "by_hand": 71,
+      "lines": 186,
+      "judges": {
+        "claude-opus-5-6": 4.19,
+        "gpt-6.3-astra": 4.04,
+        "kimi-k3.1-pro": 4.3
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "qwen38",
+      "rated": 24,
+      "mean": 4.43,
+      "top": 13,
+      "by_direction": {
+        "ja→en": 4.66,
+        "ja→zh": 4.12,
+        "zh→en": 4.48,
+        "zh→ja": 4.41,
+        "en→zh": 4.56,
+        "en→ja": 4.38
+      },
+      "by_hand": 69,
+      "lines": 186,
+      "judges": {
+        "claude-opus-5-6": 4.52,
+        "gpt-6.3-astra": 4.4,
+        "kimi-k3.1-pro": 4.56
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "flint",
+      "rated": 23,
+      "mean": 2.7,
+      "top": 0,
+      "by_direction": {
+        "ja→en": 2.96,
+        "ja→zh": 2.73,
+        "zh→en": 2.84,
+        "zh→ja": 2.25,
+        "en→zh": 3.02,
+        "en→ja": 2.5
+      },
+      "by_hand": 63,
+      "lines": 177,
+      "judges": {
+        "claude-opus-5-6": 2.56,
+        "gpt-6.3-astra": 2.7,
+        "kimi-k3.1-pro": 2.99
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "inkling",
+      "rated": 24,
+      "mean": 3.63,
+      "top": 0,
+      "by_direction": {
+        "ja→en": 3.73,
+        "ja→zh": 3.47,
+        "zh→en": 3.86,
+        "zh→ja": 3.6,
+        "en→zh": 3.27,
+        "en→ja": 3.82
+      },
+      "by_hand": 70,
+      "lines": 186,
+      "judges": {
+        "claude-opus-5-6": 3.61,
+        "gpt-6.3-astra": 3.56,
+        "kimi-k3.1-pro": 4.03
+      }
+    },
+    {
+      "run_id": "fan-translation-scenes-20261228T075529Z",
+      "alias": "glimmer",
+      "rated": 24,
+      "mean": 4.26,
+      "top": 8,
+      "by_direction": {
+        "ja→en": 4.33,
+        "ja→zh": 4.21,
+        "zh→en": 4.31,
+        "zh→ja": 4.07,
+        "en→zh": 4.44,
+        "en→ja": 4.21
+      },
+      "by_hand": 68,
+      "lines": 186,
+      "judges": {
+        "claude-opus-5-6": 4.26,
+        "gpt-6.3-astra": 4.18,
+        "kimi-k3.1-pro": 4.44
+      }
+    }
+  ],
+  "role": {
+    "host": "hercules",
+    "needs": [
+      "Natural zh-TW, ja-JP, and en-US in all six directions, with Taiwan wording and Traditional characters.",
+      "Follows a glossary of names and terms through a whole scene.",
+      "Keeps line numbers, tags, and placeholders, so the text can go straight back into the project."
+    ],
+    "pick": "qwen38",
+    "quants": {
+      "qwen4": "qwen4/ud8",
+      "qwen38": "qwen3.8-flash-next/iq3",
+      "flint": "flint-1.1/q8",
+      "inkling": "inkling-2-mini/iq4",
+      "glimmer": "muse-glimmer-1.5/q4"
+    }
+  }
+}
