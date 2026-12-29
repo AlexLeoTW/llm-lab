@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from . import hosts, model
+from . import hosts, model, translation
 from .charts import ctx_label
 from .paths import ROOT
 
@@ -102,21 +102,32 @@ def render_host(host: hosts.Host, url: str) -> str:
 
 
 def role_picks(host: hosts.Host, url: str) -> list[str]:
-    """The models picked for this host's roles, with the numbers that decide a judge."""
-    rows = []
+    """The models picked for this host's roles, with the numbers that decide each kind of role."""
+    judges, translators = [], []
     for role, c in model.picked(host.id):
         facts_path = role.path / "facts.json"
         summaries = json.loads(facts_path.read_text(encoding="utf-8"))["summary"] if facts_path.is_file() else {}
         summary = next((s for h, s in summaries.items() if h.casefold() == host.id), {})
+        start = f"| {role.name} | `{c.tag}` | {role.summary} | "
+        end = f" | [{role.name}]({url}/blob/main/roles/{role.name}/report.md) |"
+        if checks := next((r for r in summary.get("translations", [])
+                           if r["alias"] == role.role.pick and r["direction"] == translation.ALL), None):
+            review = next((r for r in summary.get("reviews", []) if r["alias"] == role.role.pick), None)
+            score = f"{review['mean']:.2f}" if review else "—"
+            translators.append(f"{start}{score} | {checks['passed']}/{checks['planned']}{end}")
+            continue
         d = summary.get("decisions", {}).get(role.role.pick)
         numbers = (f"{d['right']}/{d['planned']} | {d['too_low']} | {d['median_s']:.2f} | {d['p95_s']:.2f}"
                    if d and d["median_s"] is not None else "— | — | — | —")
-        rows.append(f"| {role.name} | `{c.tag}` | {role.summary} | {numbers} | "
-                    f"[{role.name}]({url}/blob/main/roles/{role.name}/report.md) |")
-    if not rows:
-        return []
-    return ["## Roles", "", "| Role | Model | Job | Right | Too low | Median s | 95% within s | Report |",
-            "| --- | --- | --- | ---: | ---: | ---: | ---: | --- |", *rows]
+        judges.append(start + numbers + end)
+    lines = []
+    if judges:
+        lines += ["", "| Role | Model | Job | Right | Too low | Median s | 95% within s | Report |",
+                  "| --- | --- | --- | ---: | ---: | ---: | ---: | --- |", *judges]
+    if translators:
+        lines += ["", "| Role | Model | Job | Blind review (1 to 5) | Rule checks | Report |",
+                  "| --- | --- | --- | ---: | ---: | --- |", *translators]
+    return ["## Roles", *lines] if lines else []
 
 
 def stale(path: Path | None = None, content: str | None = None) -> bool:
