@@ -81,7 +81,7 @@ The chat sets saturate on current models, so use them to catch broken builds, no
 The rules cannot judge style, so rate the run yourself as well:
 
 1. `lab review RUN_ID` writes `reviews/RUN_ID.html`, which works for a raw or a published run, so you can do it on the laptop after `git pull`. The page shows each scene's translations under letters, reshuffled for every scene, and never names the models.
-2. Score them from 1 to 5, and use **Save ratings**. You can stop at any time; the browser keeps the scores.
+2. Score every line from 1 to 5, with the mouse or the number keys, and use **Save ratings**. A scene scores the average of its lines. You can stop at any time: the browser keeps the scores, and only scenes with every line scored count.
 3. `lab review RUN_ID --ratings FILE` stores the scores as `reviews/RUN_ID.json` in the model folder or role. Commit it: the file is public and holds only scores.
 4. `lab report NAME` adds them to the report. Rate before you read the report, which names the models.
 

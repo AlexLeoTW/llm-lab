@@ -129,8 +129,8 @@ def review_table(f: dict, rows: list[dict]) -> list[str]:
     if not rows:
         return []
     directions = list(dict.fromkeys(d for r in rows for d in r["by_direction"]))
-    return ["**Blind review**: mean score from 1 to 5, given without seeing the model names. **Top score** counts scenes where "
-            "no other candidate scored higher.", "",
+    return ["**Blind review**: mean score from 1 to 5. Every line was scored without seeing the model names, and a scene scores the "
+            "average of its lines. **Top score** counts scenes where no other candidate scored higher.", "",
             *table(["Candidate", "Scenes rated", "Mean score", "Top score", *directions],
                    [[f["candidates"][r["alias"]]["label"], r["rated"], num(r["mean"]), share(r["top"], r["rated"]),
                      *(num(r["by_direction"].get(d)) for d in directions)] for r in rows]), ""]

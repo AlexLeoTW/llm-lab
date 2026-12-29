@@ -240,16 +240,23 @@ def test_the_page_is_blind(run):
 
 def test_ratings_come_back_under_the_model_names(run, scratch, capsys):
     assert cli.main(["review", run.run_id]) == 0 and (scratch / "pages" / f"{run.run_id}.html").is_file()
-    scores = {t["id"]: {letter: 5 if alias == "qwen4" else 3 for letter, alias in review.letters(run, t).items()} for t in run.trials}
+    def by_line(trial, alias):
+        return [5 if alias == "qwen4" else 3] * (len(trial["expected"]["lines"]) - 1) + [3]
+    scores = {t["id"]: {letter: by_line(t, alias) for letter, alias in review.letters(run, t).items()} for t in run.trials}
+    first = run.trials[0]["id"]
+    scores[first]["A"][0] = None  # not finished, so left out
     saved = scratch / "ratings.json"
     saved.write_text(json.dumps({"run_id": run.run_id, "ratings": scores}))
     assert cli.main(["review", run.run_id, "--ratings", str(saved)]) == 0
+    assert "23 rated scenes; left out 1 with" in capsys.readouterr().out
     assert cli.main(["review", run.run_id, "--ratings", str(saved)]) == 2 and "--replace" in capsys.readouterr().err
 
     rows = {r["alias"]: r for r in review.rows(scratch / ROLE, run)}
     # The scene that flint failed has nothing to compare with, so it does not count for qwen4 either.
-    assert (rows["qwen4"]["rated"], rows["qwen4"]["mean"], rows["qwen4"]["top"]) == (23, 5, 23)
-    assert (rows["flint"]["rated"], rows["flint"]["mean"], rows["flint"]["top"]) == (23, 3, 0)
+    counted = [len(t["expected"]["lines"]) for t in run.trials if t["id"] != first and t["case"] != "novel-en-tide-to-ja"]
+    average = round(sum((5 * (n - 1) + 3) / n for n in counted) / len(counted), 2)  # scenes weigh the same, however long
+    assert (rows["qwen4"]["rated"], rows["qwen4"]["mean"], rows["qwen4"]["top"]) == (22, average, 22)
+    assert (rows["flint"]["rated"], rows["flint"]["mean"], rows["flint"]["top"]) == (22, 3, 0)
     assert len(rows["flint"]["by_direction"]) == 6
 
 
@@ -261,12 +268,23 @@ def test_reviews_reach_the_report(run, monkeypatch):
 
 
 @pytest.mark.parametrize("change", [{"run_id": "other"}, {"ratings": {}}, {"ratings": {"nope": {"A": 1}}},
-                                    {"ratings": {"FIRST": {"Z": 1}}}, {"ratings": {"FIRST": {"A": 6}}}, {"ratings": {"FIRST": {"A": True}}}])
+                                    {"ratings": {"FIRST": {"A": 4}}}, {"ratings": {"FIRST": {"Z": [1] * 8}}}, {"ratings": {"FIRST": {"A": [6] * 8}}},
+                                    {"ratings": {"FIRST": {"A": [True] * 8}}}, {"ratings": {"FIRST": {"A": [5] * 7}}},
+                                    {"ratings": {"FIRST": {"A": [5] * 8}}}])  # the last one is fine but not finished
 def test_bad_ratings_are_refused(run, change):
     data = {"run_id": run.run_id, "ratings": {}, **change}
     data["ratings"] = {run.trials[0]["id"] if k == "FIRST" else k: v for k, v in data["ratings"].items()}
     with pytest.raises(review.ReviewError):
         review.read_ratings(run, data)
+
+
+def test_a_left_out_line_scores_one(run):
+    trial = run.trials[0]
+    message = run.models["flint"].records[trial["id"]]["response"]["message"]
+    message["content"] = message["content"].replace("[2]", "[99]")
+    scores = {letter: [None if alias == "flint" and n == 1 else 4 for n in range(8)] for letter, alias in review.letters(run, trial).items()}
+    found = review.read_ratings(run, {"run_id": run.run_id, "ratings": {trial["id"]: scores}})
+    assert found[trial["id"]] == {"flint": [4, 1, 4, 4, 4, 4, 4, 4], "qwen4": [4] * 8}
 
 
 def test_other_runs_cannot_be_reviewed():

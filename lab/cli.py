@@ -336,17 +336,20 @@ def cmd_review(args) -> int:
         content = review.page(run)
         path.parent.mkdir(exist_ok=True)
         path.write_text(content, encoding="utf-8")
-        emit(args, {"page": rel(path)}, f"Wrote {rel(path)}. Open it in a browser, rate the scenes, save the ratings, then run: "
+        emit(args, {"page": rel(path)}, f"Wrote {rel(path)}. Open it in a browser, score the lines, save the ratings, then run: "
              f"lab review {run.run_id} --ratings FILE")
         return 0
     path = review.home(run)
     if path.exists() and not args.replace:
         raise Exit(f"{rel(path)} already exists; pass --replace to overwrite it")
-    ratings = review.read_ratings(run, json.loads(args.ratings.read_text(encoding="utf-8")))
+    data = json.loads(args.ratings.read_text(encoding="utf-8"))
+    ratings = review.read_ratings(run, data)
+    unfinished = len(data["ratings"]) - len(ratings)
     path.parent.mkdir(exist_ok=True)
-    path.write_text(json.dumps({"run_id": run.run_id, "ratings": ratings}, indent=2) + "\n", encoding="utf-8")
-    emit(args, {"ratings": rel(path), "scenes": len(ratings)},
-         f"Wrote {rel(path)} with {len(ratings)} rated scenes. Next: lab report {run.family}")
+    path.write_text(json.dumps({"run_id": run.run_id, "ratings": ratings}) + "\n", encoding="utf-8")
+    emit(args, {"ratings": rel(path), "scenes": len(ratings), "unfinished": unfinished},
+         f"Wrote {rel(path)} with {len(ratings)} rated scenes"
+         + (f"; left out {unfinished} with lines still to score" if unfinished else "") + f". Next: lab report {run.family}")
     return 0
 
 
