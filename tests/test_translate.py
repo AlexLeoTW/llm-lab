@@ -175,6 +175,24 @@ def test_saved_runs_use_corrected_checks(planned):
     assert grading.grade(trial, record) == "incorrect"
 
 
+@pytest.mark.parametrize("scene_id, target, line, text, ok", [
+    ("manga-ja-umbrella", "en", 8, "*Ba-dum... ba-dum...*", True),
+    ("manga-zh-scooter", "en", 7, "I-I am NOT! You're such a jerk!", True),
+    ("manga-zh-scooter", "en", 7, "Who's drinking vinegar?! You're such a jerk!", False),
+    ("manga-en-heroes", "ja", 5, "まさか足が竦んだって言うの？", True),
+    ("manga-en-heroes", "ja", 5, "足が冷えたって言うの？", False),
+    ("subtitle-ja-overtime", "zh", 7, "……恨不得多幾雙手啊。", True),
+    ("subtitle-zh-dinner", "ja", 9, "どうしようもない子ね。ほら、熱いうちに飲んで。", True),
+    ("subtitle-zh-dinner", "ja", 9, "使えない子ね。ほら、お湯を熱いうちに飲んで。", False),
+    ("subtitle-en-party", "ja", 7, "２分後、本番。ファイト！", True),
+    ("game-en-merchant", "zh", 4, "才 <color=yellow>{price}</color> 金幣，跟白送沒兩樣。", True),
+    ("game-en-merchant", "ja", 8, "外では気を引き締めろ。\\nあの古い鉱山には虫がうじゃうじゃいるぜ。", True),
+])
+def test_rules_accept_other_fair_wordings(scene_id, target, line, text, ok):
+    checks = [c for s in translate.scenes() if s["id"] == scene_id for c in s["to"][target]["checks"] if c["line"] == line]
+    assert checks and all(translation.holds(c, text) for c in checks) == ok
+
+
 # --- report and review -------------------------------------------------------------
 
 @pytest.fixture
