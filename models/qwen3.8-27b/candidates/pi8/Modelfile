@@ -1,4 +1,0 @@
-# Appended after the FROM lines of the source tag (see create_from in scripts/lib.sh).
-TEMPLATE {{ .Prompt }}
-RENDERER qwen3.8
-PARSER qwen3.5

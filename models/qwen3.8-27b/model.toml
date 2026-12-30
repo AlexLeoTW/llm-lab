@@ -1,7 +1,7 @@
 family = "qwen3.8-27b"
 summary = "Qwen3.8 27B (dense) as a baseline for newer local coding models"
 default_suite = "quick"
-think = "xhigh"  # the model card's default, and as in the qwen3.8-flash-next and muse-glimmer-1.5 runs
+think = "xhigh"  # as in the qwen3.8-flash-next and muse-glimmer-1.5 runs; the Ollama tags default to medium
 
 [expect]
 renderer = "qwen3.8"
@@ -26,19 +26,11 @@ label = "Ollama Q4_K_M (MTP)"
 source = "https://ollama.com/library/qwen3.8:27b-mtp-q4_K_M"
 default = true
 
-# The control for the rest: q4 shows what precision changes, pi8 what its training changes.
+# Shows whether more precision than q4 helps.
 [candidates.q8]
 tag = "qwen3.8:27b-mtp-q8_0"
 label = "Ollama Q8_0 (MTP)"
 source = "https://ollama.com/library/qwen3.8:27b-mtp-q8_0"
-default = true
-
-# A fine-tune, not another quant of the same weights: a LoRA trained inside Pi to think in
-# fewer tokens, merged before quantization. Its GGUF has no MTP layer, so it cannot draft.
-[candidates.pi8]
-tag = "qwen3.8:27b-think-pi-q8_0"
-label = "Harness Hub think-pi Q8_0"
-source = "https://huggingface.co/harness-hub/Qwen3.8-27B-think-pi-adapted-GGUF"
 default = true
 
 # Unsloth's Dynamic 3.1 update of November 2026, about the size of q4. The MTP layer is in the main GGUF.
@@ -51,22 +43,22 @@ default = true
 
 [suites.quick]
 description = "Nine chat cases at 32K, one repeat, no drafting: catches broken builds."
-candidates = ["q4", "q8", "pi8", "ud4"]
+candidates = ["q4", "q8", "ud4"]
 blocks = [{ cases = "chat-quick", contexts = [32768], output = 16384 }]
 
-# Also shows whether pi8 runs with drafting requested. Run it before hard.
+# Against quick, shows what drafting gains. Run it before hard: the server log names draft-mtp when it is on.
 [suites.draft]
-description = "The quick cases with 4 draft tokens. All but pi8 have an MTP layer to draft with."
-candidates = ["q4", "q8", "pi8", "ud4"]
+description = "The quick cases with 4 draft tokens."
+candidates = ["q4", "q8", "ud4"]
 blocks = [{ cases = "chat-quick", contexts = [32768], output = 16384, options = { draft_num_predict = 4 } }]
 
 # The same tasks as the hard suites of the other families.
 [suites.hard]
 description = "Comparison with newer models on harder work, 4 draft tokens: 15 long generated coding tasks."
-candidates = ["q4", "q8", "pi8", "ud4"]
+candidates = ["q4", "q8", "ud4"]
 blocks = [{ cases = "coding-hard", contexts = [65536], output = 40960, options = { draft_num_predict = 4 }, params = { count = 1, levels = [4, 5, 6] } }]
 
 [suites.long]
 description = "One synthetic retrieval case filling a 256K allocation, 4 draft tokens."
-candidates = ["q4", "q8", "pi8", "ud4"]
+candidates = ["q4", "q8", "ud4"]
 blocks = [{ cases = "retrieval", contexts = [262144], output = 8192, options = { draft_num_predict = 4 } }]
