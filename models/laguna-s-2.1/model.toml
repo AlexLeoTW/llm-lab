@@ -1,0 +1,73 @@
+family = "laguna-s-2.1"
+summary = "Laguna S 2.1 118B for local coding agents"
+default_suite = "quick"
+think = "on"
+
+# Ollama's own laguna-s-2.1 tags use this renderer and parser.
+[expect]
+renderer = "poolside-v1"
+parser = "poolside-v1"
+capabilities = ["completion", "tools", "thinking"]
+
+# Poolside's defaults:
+# https://huggingface.co/poolside/Laguna-S-2.1/blob/main/generation_config.json
+[sampling]
+temperature = 1.0
+top_p = 1.0
+top_k = 20
+min_p = 0.0
+repeat_penalty = 1.0
+
+# Ollama's q4_K_M (Poolside's own build, 96 GB) is left out: an early benchmark on Hercules
+# decoded it at less than half the speed of a 71 GB Q4_K_M.
+
+[candidates.iq3]
+imports = ["imports/laguna-s-2.1/750f92f90cf54159c4d7a610cb7b3e74498e75c6/UD-IQ3_S"]
+tag = "laguna-s-2.1:ud-iq3-s"
+label = "Unsloth UD-IQ3_S"
+source = "https://huggingface.co/unsloth/Laguna-S-2.1-GGUF"
+default = true
+
+[candidates.iq4]
+imports = ["imports/laguna-s-2.1/750f92f90cf54159c4d7a610cb7b3e74498e75c6/UD-IQ4_XS"]
+tag = "laguna-s-2.1:ud-iq4-xs"
+label = "Unsloth UD-IQ4_XS"
+source = "https://huggingface.co/unsloth/Laguna-S-2.1-GGUF"
+default = true
+
+[candidates.ud4]
+imports = ["imports/laguna-s-2.1/750f92f90cf54159c4d7a610cb7b3e74498e75c6/UD-Q4_K_XL"]
+tag = "laguna-s-2.1:ud-q4-k-xl"
+label = "Unsloth UD-Q4_K_XL"
+source = "https://huggingface.co/unsloth/Laguna-S-2.1-GGUF"
+default = true
+
+[candidates.ud5]
+imports = ["imports/laguna-s-2.1/750f92f90cf54159c4d7a610cb7b3e74498e75c6/UD-Q5_K_S"]
+tag = "laguna-s-2.1:ud-q5-k-s"
+label = "Unsloth UD-Q5_K_S"
+source = "https://huggingface.co/unsloth/Laguna-S-2.1-GGUF"
+default = true
+
+# Laguna often thinks past 4K tokens on these cases, so allow 16K.
+[suites.quick]
+description = "Nine chat cases at 32K, one repeat: catches broken builds."
+candidates = ["iq3", "iq4", "ud4", "ud5"]
+blocks = [{ cases = "chat-quick", contexts = [32768], output = 16384 }]
+
+[suites.full]
+description = "Fourteen chat cases at 32K, three repeats."
+candidates = ["iq3", "iq4", "ud4", "ud5"]
+blocks = [{ cases = ["chat-quick", "chat-extra"], contexts = [32768], output = 16384, repeats = 3 }]
+
+# Run it on the best two with --models.
+[suites.long]
+description = "Finalists on one synthetic retrieval case filling a 256K allocation."
+candidates = ["iq3", "iq4", "ud4", "ud5"]
+blocks = [{ cases = "retrieval", contexts = [262144], output = 8192 }]
+
+# The same tasks as the hard suites of the other families. Slow: run it on the finalists with --models.
+[suites.hard]
+description = "Finalists on harder work: 15 long generated coding tasks."
+candidates = ["iq3", "iq4", "ud4", "ud5"]
+blocks = [{ cases = "coding-hard", contexts = [65536], output = 40960, params = { count = 1, levels = [4, 5, 6] } }]
