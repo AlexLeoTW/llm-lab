@@ -402,6 +402,7 @@ Suites as defined in [model.toml](model.toml):
 - `full`: Fourteen chat cases at 32K, three repeats. chat-quick+chat-extra at 32K, 16,384 output tokens, ×3.
 - `long`: Finalists on one synthetic retrieval case filling a 256K allocation. retrieval at 256K, 8,192 output tokens, ×1.
 - `hard`: Finalists on harder work: 15 long generated coding tasks. coding-hard at 64K, 40,960 output tokens, ×1.
+- `scenes`: Quant choice for the fan-translation role: 12 scenes with a glossary, each translated into the two other languages. translate at 32K, 16,384 output tokens, ×1.
 
 Sampling: `temperature=1.0`, `top_p=1.0`, `top_k=20`, `min_p=0.0`, `repeat_penalty=1.0`. Throughput trials unload the model, warm it up at the target context, then time a fresh request; prefill rates exclude cached prompt tokens. Graded trials check the final JSON value or the structured tool call (grader v4).
 <!-- /lab:generated environment -->
