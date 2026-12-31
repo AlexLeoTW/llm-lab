@@ -120,7 +120,7 @@ When a chosen quant changes, benchmark only that candidate again with `lab bench
 - **Load**: each model loads at the suite's largest context; the check fails if Ollama allocated less and warns on partial CPU offload.
 - **Smoke**: each model returns a trivial JSON answer and, if the suite uses tools, a native tool call. Images are not smoke-tested, so a run can record that they fail.
 
-After unloading each model, preflight and the runner wait (up to 3 minutes) until the host's available RAM is back within 2 GiB of where it started, because Ollama reports a model unloaded before the memory is free and loading the next one too soon can time out. The waits are recorded in `preflight.json` and each `model.json`. A model that still times out starting is retried once and reported as a warning.
+After unloading each model, preflight and the runner wait (up to 3 minutes) until the host's available RAM is back within 2 GiB of where it started, because Ollama reports a model unloaded before the memory is free and loading the next one too soon can time out. The waits are recorded in `preflight.json` and each `model.json`. A model that still times out starting is retried once. Preflight reports the retry as a warning; the runner lists it under `load_timeouts` in `model.json` and leaves the lost time out of the timings.
 
 For a remote Ollama, pass `--url http://HOST:11434 --ollama-hostname HOST`. Host memory, image, and settings are then not recorded.
 

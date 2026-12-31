@@ -22,7 +22,7 @@ from . import grading, host, latency
 from .model import Candidate, Family, Suite
 from .ollama import Ollama, OllamaError, is_native_judge, think_value
 from .paths import ROOT, RUNS
-from .preflight import Report
+from .preflight import Report, retry_slow_start
 
 SCHEMA_VERSION = 2
 WARMUP = "Warm-up only: reply OK."
@@ -118,8 +118,23 @@ def run_model(api: Ollama, c: Candidate, checked: dict, trials: list[dict], thin
     native = is_native_judge(checked.get("show"))
     errors = 0
     waits: list = []  # seconds waited for host RAM after each unload; None = gave up
+    timeouts: list = []  # loads that timed out and were retried
     attempted = False
     previous_kind = None
+
+    def timed(send, trial_id=None):
+        """Return send() and its wall time, without the time lost to a load that timed out."""
+        def attempt():
+            started = monotonic()
+            return send(), monotonic() - started
+
+        def timed_out(error):
+            timeouts.append({"trial_id": trial_id, "error": str(error)})
+            print(f"{c.alias} {trial_id or 'first request'}: timed out starting; waiting for host RAM and retrying once",
+                  file=sys.stderr, flush=True)
+
+        return retry_slow_start(attempt, api, c.tag, baseline, timed_out)
+
     try:
         if api.running():
             raise OllamaError("Ollama is no longer idle; another client loaded a model")
@@ -130,9 +145,7 @@ def run_model(api: Ollama, c: Candidate, checked: dict, trials: list[dict], thin
                 log(f"{c.alias}: first request, model not loaded")
                 attempted = True
                 metadata["first_request"] = first = {}
-                started = monotonic()
-                first["response"] = ask(api, c.tag, trials[0], think, native)
-                first["wall_seconds"] = monotonic() - started
+                first["response"], first["wall_seconds"] = timed(lambda: ask(api, c.tag, trials[0], think, native))
             with (model_dir / "results.jsonl").open("x", encoding="utf-8") as stream:
                 for index, trial in enumerate(trials, 1):
                     log(f"{c.alias} [{index}/{len(trials)}] {trial['id']}")
@@ -143,7 +156,7 @@ def run_model(api: Ollama, c: Candidate, checked: dict, trials: list[dict], thin
                         attempted = False
                     try:
                         attempted = True
-                        run_trial(api, c.tag, trial, think, record, native)
+                        run_trial(api, c.tag, trial, think, record, timed, native)
                     except OllamaError as error:
                         record["error"] = str(error)
                         errors += 1
@@ -165,6 +178,7 @@ def run_model(api: Ollama, c: Candidate, checked: dict, trials: list[dict], thin
             metadata.update(status="failed", cleanup_error=str(error))
         metadata["request_errors"] = errors
         metadata["release_waits_s"] = waits
+        metadata["load_timeouts"] = timeouts
         write_json(model_dir / "model.json", metadata)
     return metadata["status"] == "complete"
 
@@ -175,16 +189,13 @@ def ask(api: Ollama, tag: str, trial: dict, think, native: bool) -> dict:
     return api.infer(trial["endpoint"], tag, trial["payload"], think=think)
 
 
-def run_trial(api: Ollama, tag: str, trial: dict, think, record: dict, native: bool = False) -> None:
+def run_trial(api: Ollama, tag: str, trial: dict, think, record: dict, timed, native: bool = False) -> None:
     options = trial["payload"]["options"]
     if trial["kind"] == "throughput":
-        started = monotonic()
-        record["warmup_response"] = api.infer("generate", tag, {"prompt": WARMUP, "options": {**options, "num_predict": 8}},
-                                              think=think)
-        record["warmup_wall_seconds"] = monotonic() - started
-    started = monotonic()
-    record["response"] = ask(api, tag, trial, think, native)
-    record["wall_seconds"] = monotonic() - started
+        warmup = {"prompt": WARMUP, "options": {**options, "num_predict": 8}}
+        record["warmup_response"], record["warmup_wall_seconds"] = timed(
+            lambda: api.infer("generate", tag, warmup, think=think), trial["id"])
+    record["response"], record["wall_seconds"] = timed(lambda: ask(api, tag, trial, think, native), trial["id"])
     try:
         record["running_model"] = next((m for m in api.running() if m.get("digest") == record["digest"]), None)
     except OllamaError as error:
