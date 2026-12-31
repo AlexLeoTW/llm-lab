@@ -214,33 +214,45 @@ def settle(baseline, alias, add, progress, record: dict) -> None:
 STARTUP_TIMEOUT = "timed out waiting for llama-server to start"
 
 
+def retry_slow_start(send, api, tag, baseline, on_timeout):
+    """Return send(), retried once if the model timed out starting, after the host has its memory back."""
+    try:
+        return send()
+    except OllamaError as error:
+        if STARTUP_TIMEOUT not in str(error):
+            raise
+        on_timeout(error)
+    try:
+        api.unload(tag)
+    except OllamaError:
+        pass
+    host.wait_for_release(baseline)
+    return send()
+
+
 def load_check(api, c, sampling, think, context, add, baseline=None, progress=print, native=False) -> dict | None:
     memory_before = host.read_memory() if api.is_local else None
     payload = {"prompt": "Reply OK.", "options": {**sampling, "num_predict": 8}}
-    attempts = 0
-    while True:
+    attempts = 1
+
+    def load():
+        if native:  # /v1/systemone takes no options, so the server chooses the context
+            return api.decide(c.tag, judge.request_payload(SMOKE_DECISION), native)
+        return api.infer("generate", c.tag, payload, think=think)
+
+    def timed_out(error):
+        nonlocal attempts
         attempts += 1
-        try:
-            if native:  # /v1/systemone takes no options, so the server chooses the context
-                response = api.decide(c.tag, judge.request_payload(SMOKE_DECISION), native)
-            else:
-                response = api.infer("generate", c.tag, payload, think=think)
-            loaded = next((m for m in api.running() if str(m.get("name") or m.get("model")).casefold()
-                           == c.tag.casefold()), None)
-            break
-        except OllamaError as error:
-            # A slow start is retried once, after the host has its memory back.
-            if attempts == 1 and STARTUP_TIMEOUT in str(error):
-                progress(f"preflight: {c.alias} timed out starting; waiting for host RAM and retrying once")
-                try:
-                    api.unload(c.tag)
-                except OllamaError:
-                    pass
-                host.wait_for_release(baseline)
-                continue
-            add("load", c.alias, "fail", f"could not load at {context:,} tokens: {error}"
-                + (" (after one retry)" if attempts > 1 else ""))
-            return None
+        progress(f"preflight: {c.alias} timed out starting; waiting for host RAM and retrying once")
+
+    try:
+        response = retry_slow_start(load, api, c.tag, baseline, timed_out)
+        loaded = next((m for m in api.running() if str(m.get("name") or m.get("model")).casefold()
+                       == c.tag.casefold()), None)
+    except OllamaError as error:
+        add("load", c.alias, "fail", f"could not load at {context:,} tokens: {error}"
+            + (" (after one retry)" if attempts > 1 else ""))
+        return None
     memory_after = host.read_memory() if api.is_local else None
     data = {"load_seconds": None if native else (response.get("load_duration") or 0) / 1e9, "running": loaded,
             "memory_before": memory_before, "memory_after": memory_after, "attempts": attempts}

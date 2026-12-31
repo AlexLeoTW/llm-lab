@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from lab import cli, host, preflight
+from lab import cli, host, preflight, runner
 from test_bench import Q8, smart_reply
 
 GIB_KIB = 1024**2
@@ -122,3 +122,46 @@ def test_bench_records_waits(two_models, capsys, tmp_path):
     assert code == 0
     model = json.loads((out / "q8" / "model.json").read_text())
     assert model["release_waits_s"] and all(w is not None for w in model["release_waits_s"])
+
+
+SLOW_START = (500, {"error": "timed out waiting for llama-server to start - "})
+
+
+def bench_with_failures(fake, out, capsys, failure, times, suite="smoke"):
+    """Run a suite whose requests, once preflight is over, first fail `times` times."""
+    failures = {"left": times}
+
+    def reply(endpoint, payload):
+        if (out / "q8").exists() and failures["left"]:
+            failures["left"] -= 1
+            return failure
+        return smart_reply(endpoint, payload)
+
+    fake.reply = reply
+    code = cli.main(["bench", "flint-1.1", suite, "--models", "q8", "--allow-dirty", "--json", "--out", str(out)])
+    capsys.readouterr()
+    rows = [json.loads(line) for line in (out / "q8" / "results.jsonl").read_text().splitlines()]
+    return code, json.loads((out / "q8" / "model.json").read_text()), rows
+
+
+def test_bench_retries_a_slow_start_once(two_models, memory, capsys, tmp_path, monkeypatch):
+    clock = {"now": 0.0}
+    monkeypatch.setattr(runner, "monotonic", lambda: clock["now"])
+    monkeypatch.setattr(host, "sleep", lambda s: clock.update(now=clock["now"] + 900))
+    code, model, rows = bench_with_failures(two_models, tmp_path / "run", capsys, SLOW_START, 1)
+    assert code == 0 and model["status"] == "complete" and model["request_errors"] == 0
+    assert [t["trial_id"] for t in model["load_timeouts"]] == [rows[0]["trial_id"]]
+    assert "error" not in rows[0]
+    assert clock["now"] > 0  # it waited before the retry, and that time is not counted
+    assert all(r["wall_seconds"] == 0 and r.get("warmup_wall_seconds", 0) == 0 for r in rows)
+
+
+def test_bench_records_an_error_after_a_second_slow_start(two_models, capsys, tmp_path):
+    code, model, rows = bench_with_failures(two_models, tmp_path / "run", capsys, SLOW_START, 2)
+    assert model["status"] == "partial" and model["request_errors"] == 1
+    assert "timed out waiting" in rows[0]["error"] and len(model["load_timeouts"]) == 1
+
+
+def test_bench_does_not_retry_other_errors(two_models, capsys, tmp_path):
+    code, model, rows = bench_with_failures(two_models, tmp_path / "run", capsys, (500, {"error": "boom"}), 1)
+    assert model["request_errors"] == 1 and "boom" in rows[0]["error"] and model["load_timeouts"] == []
