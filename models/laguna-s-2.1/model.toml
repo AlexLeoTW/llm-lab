@@ -71,3 +71,11 @@ blocks = [{ cases = "retrieval", contexts = [262144], output = 8192 }]
 description = "Finalists on harder work: 15 long generated coding tasks."
 candidates = ["iq3", "iq4", "ud4", "ud5"]
 blocks = [{ cases = "coding-hard", contexts = [65536], output = 40960, params = { count = 1, levels = [4, 5, 6] } }]
+
+# The scenes suite of roles/fan-translation, to choose which quant enters that comparison.
+# Review all four in one run: blind scores compare only within a run.
+# top_p is the role's, not Poolside's.
+[suites.scenes]
+description = "Quant choice for the fan-translation role: 12 scenes with a glossary, each translated into the two other languages."
+candidates = ["iq3", "iq4", "ud4", "ud5"]
+blocks = [{ cases = "translate", contexts = [32768], output = 16384, options = { top_p = 0.95 } }]
