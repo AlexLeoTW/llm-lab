@@ -1,0 +1,2462 @@
+{
+  "family": "laguna-s-2.1",
+  "grader_version": 4,
+  "candidate_order": [
+    "iq3",
+    "iq4",
+    "ud4",
+    "ud5"
+  ],
+  "candidates": {
+    "iq3": {
+      "label": "Unsloth UD-IQ3_S",
+      "tag": "laguna-s-2.1:ud-iq3-s",
+      "digests": [
+        "62f28d33bfd8aa8ed92ea2afa7e92c66c575c0bcf2c77cc46285844476a927fd"
+      ],
+      "size_gb": 48.43
+    },
+    "iq4": {
+      "label": "Unsloth UD-IQ4_XS",
+      "tag": "laguna-s-2.1:ud-iq4-xs",
+      "digests": [
+        "94de4093bf7167430abdc4b60111496784b7904de8a6c08607a84092c91237d5"
+      ],
+      "size_gb": 57.57
+    },
+    "ud4": {
+      "label": "Unsloth UD-Q4_K_XL",
+      "tag": "laguna-s-2.1:ud-q4-k-xl",
+      "digests": [
+        "0d0bc5e3b7dc8f1717a8a2eb05f3d0fb117010ac0ec1c4a0a09dc305b507c412"
+      ],
+      "size_gb": 73.4
+    },
+    "ud5": {
+      "label": "Unsloth UD-Q5_K_S",
+      "tag": "laguna-s-2.1:ud-q5-k-s",
+      "digests": [
+        "450f68b0a37e801ce55b5f82887d7ec607bece472de6b1c077df64e160e7cba8"
+      ],
+      "size_gb": 82.66
+    }
+  },
+  "runs": [
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T044021Z",
+      "suite": "quick",
+      "status": "complete",
+      "started_at": "2026-12-30T04:40:21.417080+00:00",
+      "finished_at": "2026-12-30T04:44:06.199989+00:00",
+      "schema": 2,
+      "grader_version_at_run": 4,
+      "commit": "ac9ffca23b649ae73b3e9a0a3187e060f077608f",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.3.0-23-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128798004,
+          "ram_available_kib": 126260196,
+          "swap_total_kib": 14061564,
+          "swap_used_kib": 463336
+        }
+      },
+      "think": "on",
+      "models": [
+        "iq3"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        32768
+      ],
+      "trials_per_model": 9,
+      "planned": 9,
+      "recorded": 9,
+      "archive": "laguna-s-2.1-quick-20261230T044021Z.tar.gz",
+      "sha256": "0b90177542724188220fec9469870bfc49b83573cd2cff4f86287dc4518e0503",
+      "checksum_ok": true
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "suite": "quick",
+      "status": "complete",
+      "started_at": "2026-12-30T17:29:28.918650+00:00",
+      "finished_at": "2026-12-30T17:50:34.105958+00:00",
+      "schema": 2,
+      "grader_version_at_run": 4,
+      "commit": "ac9ffca23b649ae73b3e9a0a3187e060f077608f",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.3.0-23-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128798004,
+          "ram_available_kib": 125973172,
+          "swap_total_kib": 14061564,
+          "swap_used_kib": 468176
+        }
+      },
+      "think": "on",
+      "models": [
+        "iq4",
+        "ud4",
+        "ud5"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        32768
+      ],
+      "trials_per_model": 9,
+      "planned": 27,
+      "recorded": 27,
+      "archive": "laguna-s-2.1-quick-20261230T172928Z.tar.gz",
+      "sha256": "354e3cf8c5273748c519db3b2019f7b73e98e9d8163b9388050fab6521dc39e7",
+      "checksum_ok": true
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "suite": "full",
+      "status": "complete",
+      "started_at": "2026-12-30T17:59:25.912378+00:00",
+      "finished_at": "2026-12-30T19:36:13.168541+00:00",
+      "schema": 2,
+      "grader_version_at_run": 4,
+      "commit": "ac9ffca23b649ae73b3e9a0a3187e060f077608f",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.3.0-23-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128798004,
+          "ram_available_kib": 126479824,
+          "swap_total_kib": 14061564,
+          "swap_used_kib": 581960
+        }
+      },
+      "think": "on",
+      "models": [
+        "iq3",
+        "iq4",
+        "ud4",
+        "ud5"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        32768
+      ],
+      "trials_per_model": 42,
+      "planned": 168,
+      "recorded": 168,
+      "archive": "laguna-s-2.1-full-20261230T175925Z.tar.gz",
+      "sha256": "0b49f2c0dae298890c94eda73e6875f5763ef24668ef7c6c04fdbac247957ff7",
+      "checksum_ok": true
+    },
+    {
+      "run_id": "laguna-s-2.1-long-20261230T194417Z",
+      "suite": "long",
+      "status": "complete",
+      "started_at": "2026-12-30T19:44:17.456194+00:00",
+      "finished_at": "2026-12-30T20:52:38.160490+00:00",
+      "schema": 2,
+      "grader_version_at_run": 4,
+      "commit": "ac9ffca23b649ae73b3e9a0a3187e060f077608f",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.3.0-23-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128798004,
+          "ram_available_kib": 126533184,
+          "swap_total_kib": 14061564,
+          "swap_used_kib": 583940
+        }
+      },
+      "think": "on",
+      "models": [
+        "iq3",
+        "iq4",
+        "ud4",
+        "ud5"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        262144
+      ],
+      "trials_per_model": 1,
+      "planned": 4,
+      "recorded": 4,
+      "archive": "laguna-s-2.1-long-20261230T194417Z.tar.gz",
+      "sha256": "56cbc5a0cb936fe22561c2058493744ae415c8cbfe0909b1a544e702ecbe16d5",
+      "checksum_ok": true
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "suite": "hard",
+      "status": "complete",
+      "started_at": "2026-12-30T21:06:21.894987+00:00",
+      "finished_at": "2026-12-31T04:38:54.136733+00:00",
+      "schema": 2,
+      "grader_version_at_run": 4,
+      "commit": "ac9ffca23b649ae73b3e9a0a3187e060f077608f",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.3.0-23-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128798004,
+          "ram_available_kib": 126614352,
+          "swap_total_kib": 14061564,
+          "swap_used_kib": 596156
+        }
+      },
+      "think": "on",
+      "models": [
+        "iq4",
+        "iq3",
+        "ud4"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        65536
+      ],
+      "trials_per_model": 15,
+      "planned": 45,
+      "recorded": 45,
+      "archive": "laguna-s-2.1-hard-20261230T210621Z.tar.gz",
+      "sha256": "a69595630cb05accb12a0582d3911cffc52542edc07f77781cde962a18ad018f",
+      "checksum_ok": true
+    }
+  ],
+  "summary": {
+    "Hercules": {
+      "speed_rows": [
+        [
+          "laguna-s-2.1-full-20261230T175925Z",
+          "scored",
+          "iq3",
+          32768
+        ],
+        [
+          "laguna-s-2.1-full-20261230T175925Z",
+          "scored",
+          "iq4",
+          32768
+        ],
+        [
+          "laguna-s-2.1-full-20261230T175925Z",
+          "scored",
+          "ud4",
+          32768
+        ],
+        [
+          "laguna-s-2.1-full-20261230T175925Z",
+          "scored",
+          "ud5",
+          32768
+        ],
+        [
+          "laguna-s-2.1-long-20261230T194417Z",
+          "scored",
+          "iq3",
+          262144
+        ],
+        [
+          "laguna-s-2.1-long-20261230T194417Z",
+          "scored",
+          "iq4",
+          262144
+        ],
+        [
+          "laguna-s-2.1-long-20261230T194417Z",
+          "scored",
+          "ud4",
+          262144
+        ],
+        [
+          "laguna-s-2.1-long-20261230T194417Z",
+          "scored",
+          "ud5",
+          262144
+        ],
+        [
+          "laguna-s-2.1-hard-20261230T210621Z",
+          "scored",
+          "iq4",
+          65536
+        ],
+        [
+          "laguna-s-2.1-hard-20261230T210621Z",
+          "scored",
+          "iq3",
+          65536
+        ],
+        [
+          "laguna-s-2.1-hard-20261230T210621Z",
+          "scored",
+          "ud4",
+          65536
+        ]
+      ],
+      "contexts": [
+        32768,
+        65536,
+        262144
+      ],
+      "reference_context": 262144,
+      "by_context": {
+        "32768": {
+          "decode_tps": {
+            "best": "iq3",
+            "values": {
+              "iq3": 33.3,
+              "iq4": 29.31,
+              "ud4": 27.62,
+              "ud5": 26.39
+            },
+            "delta_pct_vs_best": {
+              "iq3": 0.0,
+              "iq4": -12.0,
+              "ud4": -17.1,
+              "ud5": -20.8
+            }
+          },
+          "prefill_tps": {
+            "best": "ud4",
+            "values": {
+              "iq3": 112.62,
+              "iq4": 113.97,
+              "ud4": 117.5,
+              "ud5": 114.72
+            },
+            "delta_pct_vs_best": {
+              "iq3": -4.2,
+              "iq4": -3.0,
+              "ud4": 0.0,
+              "ud5": -2.4
+            }
+          },
+          "wall_s": {
+            "best": "iq3",
+            "values": {
+              "iq3": 19.73,
+              "iq4": 27.19,
+              "ud4": 25.25,
+              "ud5": 30.5
+            },
+            "delta_pct_vs_best": {
+              "iq3": 0.0,
+              "iq4": 37.8,
+              "ud4": 28.0,
+              "ud5": 54.6
+            }
+          }
+        },
+        "65536": {
+          "decode_tps": {
+            "best": "iq3",
+            "values": {
+              "iq4": 27.73,
+              "iq3": 30.77,
+              "ud4": 25.72
+            },
+            "delta_pct_vs_best": {
+              "iq4": -9.9,
+              "iq3": 0.0,
+              "ud4": -16.4
+            }
+          },
+          "prefill_tps": {
+            "best": "iq3",
+            "values": {
+              "iq4": 341.9,
+              "iq3": 408.56,
+              "ud4": 363.57
+            },
+            "delta_pct_vs_best": {
+              "iq4": -16.3,
+              "iq3": 0.0,
+              "ud4": -11.0
+            }
+          },
+          "wall_s": {
+            "best": "iq4",
+            "values": {
+              "iq4": 516.91,
+              "iq3": 593.29,
+              "ud4": 634.36
+            },
+            "delta_pct_vs_best": {
+              "iq4": 0.0,
+              "iq3": 14.8,
+              "ud4": 22.7
+            }
+          }
+        },
+        "262144": {
+          "decode_tps": {
+            "best": "iq4",
+            "values": {
+              "iq3": 11.47,
+              "iq4": 11.75,
+              "ud4": 10.99,
+              "ud5": 10.97
+            },
+            "delta_pct_vs_best": {
+              "iq3": -2.4,
+              "iq4": 0.0,
+              "ud4": -6.5,
+              "ud5": -6.6
+            }
+          },
+          "prefill_tps": {
+            "best": "ud4",
+            "values": {
+              "iq3": 254.11,
+              "iq4": 248.16,
+              "ud4": 259.51,
+              "ud5": 257.92
+            },
+            "delta_pct_vs_best": {
+              "iq3": -2.1,
+              "iq4": -4.4,
+              "ud4": 0.0,
+              "ud5": -0.6
+            }
+          },
+          "wall_s": {
+            "best": "iq3",
+            "values": {
+              "iq3": 967.85,
+              "iq4": 1000.55,
+              "ud4": 1047.62,
+              "ud5": 1083.19
+            },
+            "delta_pct_vs_best": {
+              "iq3": 0.0,
+              "iq4": 3.4,
+              "ud4": 8.2,
+              "ud5": 11.9
+            }
+          }
+        }
+      },
+      "quality_totals": {
+        "iq3": {
+          "passed": 33,
+          "planned": 67,
+          "pass_pct": 49.3
+        },
+        "iq4": {
+          "passed": 36,
+          "planned": 67,
+          "pass_pct": 53.7
+        },
+        "ud4": {
+          "passed": 39,
+          "planned": 67,
+          "pass_pct": 58.2
+        },
+        "ud5": {
+          "passed": 39,
+          "planned": 52,
+          "pass_pct": 75.0
+        }
+      },
+      "min_ram_available_gib": {
+        "iq3": 64.54,
+        "iq4": 57.35,
+        "ud4": 42.05,
+        "ud5": 35.15
+      },
+      "pareto_front": [
+        "iq4",
+        "ud4",
+        "ud5"
+      ],
+      "speed_source": "scored",
+      "aliases": [
+        "iq3",
+        "iq4",
+        "ud4",
+        "ud5"
+      ],
+      "runs": [
+        "laguna-s-2.1-quick-20261230T044021Z",
+        "laguna-s-2.1-quick-20261230T172928Z",
+        "laguna-s-2.1-full-20261230T175925Z",
+        "laguna-s-2.1-long-20261230T194417Z",
+        "laguna-s-2.1-hard-20261230T210621Z"
+      ]
+    }
+  },
+  "speed": [
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T044021Z",
+      "alias": "iq3",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 9,
+      "responses": 9,
+      "input_tokens": 109,
+      "output_tokens": 643,
+      "prefill_tps": 115.07,
+      "decode_tps": 34.03,
+      "load_s": 0.0,
+      "wall_s": 19.76,
+      "allocated_context": 32768,
+      "gpu_pct": 100.0,
+      "vram_gib": 45.07
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "iq4",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 9,
+      "responses": 9,
+      "input_tokens": 109,
+      "output_tokens": 400,
+      "prefill_tps": 115.42,
+      "decode_tps": 29.8,
+      "load_s": 0.0,
+      "wall_s": 14.33,
+      "allocated_context": 32768,
+      "gpu_pct": 100.0,
+      "vram_gib": 53.67
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "ud4",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 9,
+      "responses": 9,
+      "input_tokens": 109,
+      "output_tokens": 700,
+      "prefill_tps": 120.21,
+      "decode_tps": 27.47,
+      "load_s": 0.0,
+      "wall_s": 37.55,
+      "allocated_context": 32768,
+      "gpu_pct": 100.0,
+      "vram_gib": 68.25
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "ud5",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 9,
+      "responses": 9,
+      "input_tokens": 109,
+      "output_tokens": 456,
+      "prefill_tps": 119.32,
+      "decode_tps": 26.26,
+      "load_s": 0.0,
+      "wall_s": 29.25,
+      "allocated_context": 32768,
+      "gpu_pct": 100.0,
+      "vram_gib": 76.87
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 42,
+      "responses": 42,
+      "input_tokens": 105.0,
+      "output_tokens": 620.0,
+      "prefill_tps": 112.62,
+      "decode_tps": 33.3,
+      "load_s": 0.0,
+      "wall_s": 19.73,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 45.23
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 42,
+      "responses": 42,
+      "input_tokens": 105.0,
+      "output_tokens": 723.0,
+      "prefill_tps": 113.97,
+      "decode_tps": 29.31,
+      "load_s": 0.0,
+      "wall_s": 27.19,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 53.51
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud4",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 42,
+      "responses": 42,
+      "input_tokens": 105.0,
+      "output_tokens": 648.0,
+      "prefill_tps": 117.5,
+      "decode_tps": 27.62,
+      "load_s": 0.0,
+      "wall_s": 25.25,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 68.25
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud5",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 42,
+      "responses": 42,
+      "input_tokens": 105.0,
+      "output_tokens": 739.0,
+      "prefill_tps": 114.72,
+      "decode_tps": 26.39,
+      "load_s": 0.0,
+      "wall_s": 30.5,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 76.87
+    },
+    {
+      "run_id": "laguna-s-2.1-long-20261230T194417Z",
+      "alias": "iq3",
+      "kind": "scored",
+      "context": 262144,
+      "planned": 1,
+      "responses": 1,
+      "input_tokens": 228191,
+      "output_tokens": 36,
+      "prefill_tps": 254.11,
+      "decode_tps": 11.47,
+      "load_s": 66.35,
+      "wall_s": 967.85,
+      "allocated_context": 262144,
+      "gpu_pct": 100.0,
+      "vram_gib": 45.67
+    },
+    {
+      "run_id": "laguna-s-2.1-long-20261230T194417Z",
+      "alias": "iq4",
+      "kind": "scored",
+      "context": 262144,
+      "planned": 1,
+      "responses": 1,
+      "input_tokens": 228191,
+      "output_tokens": 36,
+      "prefill_tps": 248.16,
+      "decode_tps": 11.75,
+      "load_s": 77.48,
+      "wall_s": 1000.55,
+      "allocated_context": 262144,
+      "gpu_pct": 100.0,
+      "vram_gib": 53.72
+    },
+    {
+      "run_id": "laguna-s-2.1-long-20261230T194417Z",
+      "alias": "ud4",
+      "kind": "scored",
+      "context": 262144,
+      "planned": 1,
+      "responses": 1,
+      "input_tokens": 228191,
+      "output_tokens": 36,
+      "prefill_tps": 259.51,
+      "decode_tps": 10.99,
+      "load_s": 164.59,
+      "wall_s": 1047.62,
+      "allocated_context": 262144,
+      "gpu_pct": 100.0,
+      "vram_gib": 68.47
+    },
+    {
+      "run_id": "laguna-s-2.1-long-20261230T194417Z",
+      "alias": "ud5",
+      "kind": "scored",
+      "context": 262144,
+      "planned": 1,
+      "responses": 1,
+      "input_tokens": 228191,
+      "output_tokens": 36,
+      "prefill_tps": 257.92,
+      "decode_tps": 10.97,
+      "load_s": 194.7,
+      "wall_s": 1083.19,
+      "allocated_context": 262144,
+      "gpu_pct": 100.0,
+      "vram_gib": 77.09
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq4",
+      "kind": "scored",
+      "context": 65536,
+      "planned": 15,
+      "responses": 15,
+      "input_tokens": 1139,
+      "output_tokens": 14143,
+      "prefill_tps": 341.9,
+      "decode_tps": 27.73,
+      "load_s": 0.0,
+      "wall_s": 516.91,
+      "allocated_context": 65536,
+      "gpu_pct": 100.0,
+      "vram_gib": 53.54
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq3",
+      "kind": "scored",
+      "context": 65536,
+      "planned": 15,
+      "responses": 15,
+      "input_tokens": 1139,
+      "output_tokens": 18141,
+      "prefill_tps": 408.56,
+      "decode_tps": 30.77,
+      "load_s": 0.0,
+      "wall_s": 593.29,
+      "allocated_context": 65536,
+      "gpu_pct": 100.0,
+      "vram_gib": 45.29
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "ud4",
+      "kind": "scored",
+      "context": 65536,
+      "planned": 15,
+      "responses": 15,
+      "input_tokens": 1139,
+      "output_tokens": 15093,
+      "prefill_tps": 363.57,
+      "decode_tps": 25.72,
+      "load_s": 0.0,
+      "wall_s": 634.36,
+      "allocated_context": 65536,
+      "gpu_pct": 100.0,
+      "vram_gib": 68.28
+    }
+  ],
+  "quality": [
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T044021Z",
+      "alias": "iq3",
+      "kind": "coding",
+      "planned": 5,
+      "passed": 3,
+      "misformatted": 0,
+      "incorrect": 1,
+      "malformed": 1,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 19.76
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T044021Z",
+      "alias": "iq3",
+      "kind": "reasoning",
+      "planned": 2,
+      "passed": 0,
+      "misformatted": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": null
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T044021Z",
+      "alias": "iq3",
+      "kind": "tool",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 2.89
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T044021Z",
+      "alias": "iq3",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 0,
+      "misformatted": 0,
+      "incorrect": 1,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": null
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "iq4",
+      "kind": "coding",
+      "planned": 5,
+      "passed": 4,
+      "misformatted": 0,
+      "incorrect": 1,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 26.62
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "iq4",
+      "kind": "reasoning",
+      "planned": 2,
+      "passed": 0,
+      "misformatted": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": null
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "iq4",
+      "kind": "tool",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 3.11
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "iq4",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 9.1
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "ud4",
+      "kind": "coding",
+      "planned": 5,
+      "passed": 4,
+      "misformatted": 0,
+      "incorrect": 1,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 31.85
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "ud4",
+      "kind": "reasoning",
+      "planned": 2,
+      "passed": 0,
+      "misformatted": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": null
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "ud4",
+      "kind": "tool",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 3.13
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "ud4",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 8.98
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "ud5",
+      "kind": "coding",
+      "planned": 5,
+      "passed": 5,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 29.25
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "ud5",
+      "kind": "reasoning",
+      "planned": 2,
+      "passed": 0,
+      "misformatted": 2,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": null
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "ud5",
+      "kind": "tool",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 3.93
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "ud5",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 9.44
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "kind": "coding",
+      "planned": 27,
+      "passed": 20,
+      "misformatted": 2,
+      "incorrect": 2,
+      "malformed": 3,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 15.24
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "kind": "reasoning",
+      "planned": 9,
+      "passed": 2,
+      "misformatted": 5,
+      "incorrect": 2,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 35.73
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "kind": "tool",
+      "planned": 3,
+      "passed": 3,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 1.85
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "kind": "retrieval",
+      "planned": 3,
+      "passed": 2,
+      "misformatted": 1,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 5.44
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "kind": "coding",
+      "planned": 27,
+      "passed": 20,
+      "misformatted": 0,
+      "incorrect": 7,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 21.8
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "kind": "reasoning",
+      "planned": 9,
+      "passed": 2,
+      "misformatted": 5,
+      "incorrect": 2,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 46.23
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "kind": "tool",
+      "planned": 3,
+      "passed": 3,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 2.06
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "kind": "retrieval",
+      "planned": 3,
+      "passed": 3,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 1.07
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud4",
+      "kind": "coding",
+      "planned": 27,
+      "passed": 24,
+      "misformatted": 1,
+      "incorrect": 0,
+      "malformed": 2,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 23.18
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud4",
+      "kind": "reasoning",
+      "planned": 9,
+      "passed": 1,
+      "misformatted": 6,
+      "incorrect": 1,
+      "malformed": 1,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 58.17
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud4",
+      "kind": "tool",
+      "planned": 3,
+      "passed": 3,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 2.21
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud4",
+      "kind": "retrieval",
+      "planned": 3,
+      "passed": 3,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 9.05
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud5",
+      "kind": "coding",
+      "planned": 27,
+      "passed": 23,
+      "misformatted": 0,
+      "incorrect": 4,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 20.68
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud5",
+      "kind": "reasoning",
+      "planned": 9,
+      "passed": 3,
+      "misformatted": 6,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 56.88
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud5",
+      "kind": "tool",
+      "planned": 3,
+      "passed": 3,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 3.03
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud5",
+      "kind": "retrieval",
+      "planned": 3,
+      "passed": 2,
+      "misformatted": 0,
+      "incorrect": 1,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 1.17
+    },
+    {
+      "run_id": "laguna-s-2.1-long-20261230T194417Z",
+      "alias": "iq3",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 967.85
+    },
+    {
+      "run_id": "laguna-s-2.1-long-20261230T194417Z",
+      "alias": "iq4",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 1000.55
+    },
+    {
+      "run_id": "laguna-s-2.1-long-20261230T194417Z",
+      "alias": "ud4",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 1047.62
+    },
+    {
+      "run_id": "laguna-s-2.1-long-20261230T194417Z",
+      "alias": "ud5",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 1083.19
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq4",
+      "kind": "coding",
+      "planned": 15,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 9,
+      "malformed": 5,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 305.09
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq3",
+      "kind": "coding",
+      "planned": 15,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 8,
+      "malformed": 6,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 329.61
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "ud4",
+      "kind": "coding",
+      "planned": 15,
+      "passed": 1,
+      "misformatted": 1,
+      "incorrect": 5,
+      "malformed": 8,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 590.0
+    }
+  ],
+  "comparisons": [
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "iq4",
+      "reference": "ud5",
+      "tasks": 9,
+      "skipped_trials": 0,
+      "pass_pct": 66.7,
+      "reference_pass_pct": 77.8,
+      "tasks_better": 0,
+      "tasks_worse": 1,
+      "difference_points": -11.1,
+      "ci95_points": [
+        -39.5,
+        21.3
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "ud4",
+      "reference": "ud5",
+      "tasks": 9,
+      "skipped_trials": 0,
+      "pass_pct": 66.7,
+      "reference_pass_pct": 77.8,
+      "tasks_better": 0,
+      "tasks_worse": 1,
+      "difference_points": -11.1,
+      "ci95_points": [
+        -39.5,
+        21.3
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "reference": "ud5",
+      "tasks": 14,
+      "skipped_trials": 0,
+      "pass_pct": 64.3,
+      "reference_pass_pct": 73.8,
+      "tasks_better": 1,
+      "tasks_worse": 3,
+      "difference_points": -9.5,
+      "ci95_points": [
+        -32.5,
+        15.8
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "reference": "ud5",
+      "tasks": 14,
+      "skipped_trials": 0,
+      "pass_pct": 66.7,
+      "reference_pass_pct": 73.8,
+      "tasks_better": 2,
+      "tasks_worse": 4,
+      "difference_points": -7.1,
+      "ci95_points": [
+        -31.6,
+        19.1
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud4",
+      "reference": "ud5",
+      "tasks": 14,
+      "skipped_trials": 0,
+      "pass_pct": 73.8,
+      "reference_pass_pct": 73.8,
+      "tasks_better": 3,
+      "tasks_worse": 2,
+      "difference_points": 0.0,
+      "ci95_points": [
+        -24.5,
+        24.5
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq3",
+      "reference": "ud4",
+      "tasks": 15,
+      "skipped_trials": 0,
+      "pass_pct": 6.7,
+      "reference_pass_pct": 6.7,
+      "tasks_better": 1,
+      "tasks_worse": 1,
+      "difference_points": 0.0,
+      "ci95_points": [
+        -23.1,
+        23.1
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq4",
+      "reference": "ud4",
+      "tasks": 15,
+      "skipped_trials": 0,
+      "pass_pct": 6.7,
+      "reference_pass_pct": 6.7,
+      "tasks_better": 1,
+      "tasks_worse": 1,
+      "difference_points": 0.0,
+      "ci95_points": [
+        -23.1,
+        23.1
+      ],
+      "verdict": "no measurable difference"
+    }
+  ],
+  "failures": [
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T044021Z",
+      "alias": "iq3",
+      "trial": "react-state-32768-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "1"
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T044021Z",
+      "alias": "iq3",
+      "trial": "sql-aggregates-32768-r1",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "{\"json_array\":[\"[3,2,8\"]\"}"
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T044021Z",
+      "alias": "iq3",
+      "trial": "critical-path-32768-r1",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "Task A starts at 0 and finishes at 3. Task B starts at 0 and finishes at 4. Task C depends on A and starts at 3, finishing at 8. Task D depends on both A and B,"
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T044021Z",
+      "alias": "iq3",
+      "trial": "exclusive-multiples-32768-r1",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "To find the probability that a number chosen uniformly at random from 1 to 1000 is divisible by exactly one of 3 or 7, we use the principle of inclusion-exclusi"
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T044021Z",
+      "alias": "iq3",
+      "trial": "record-retrieval-32768-r1",
+      "kind": "retrieval",
+      "outcome": "incorrect",
+      "excerpt": "[{\"record_1\":\"LARCH-708\",\"record_2\":\"IVORY-314\",\"record_3\":\"CLOVE-926\"}]"
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "iq4",
+      "trial": "react-state-32768-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "1"
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "iq4",
+      "trial": "critical-path-32768-r1",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "Tasks A and B can start immediately and take 3 and 4 minutes respectively. Task C takes 5 minutes and depends on A, so it starts at 3 minutes and finishes at 8 "
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "iq4",
+      "trial": "exclusive-multiples-32768-r1",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "To find the probability that a uniformly drawn integer from 1 to 1000 is divisible by exactly one of 3 or 7, we use the principle of inclusion-exclusion. 1. Cal"
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "ud4",
+      "trial": "react-state-32768-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "{\"count\":2}"
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "ud4",
+      "trial": "critical-path-32768-r1",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "{\"answer\": 11}"
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "ud4",
+      "trial": "exclusive-multiples-32768-r1",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "To determine the probability of a number from 1 to 1000 being divisible by exactly one of 3 or 7, we need to calculate the counts of numbers divisible by 3, 7, "
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "ud5",
+      "trial": "critical-path-32768-r1",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "{\"answer\": 11}"
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "ud5",
+      "trial": "exclusive-multiples-32768-r1",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "To determine the probability of selecting a number divisible by exactly one of 3 or 7 from the integers 1 through 1000, we need to calculate the number of favor"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "trial": "javascript-sort-32768-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[\"3\", \"1\", \"3\"]"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "trial": "sql-aggregates-32768-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "{\"json_result\": [3, 2, 8]}"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "trial": "sql-left-join-32768-r1",
+      "kind": "coding",
+      "outcome": "misformatted",
+      "excerpt": "{\"query\": \"{\\\"rows\\\": [[1, 2], [2, 0]]}\"} SELECT json_agg(ARRAY[id, cnt]::json) FROM ( WITH users(id) AS (VALUES (1), (2)), events(user_id) AS (VALUES (1), (1))"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "trial": "react-state-32768-r2",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "trial": "sql-aggregates-32768-r2",
+      "kind": "coding",
+      "outcome": "misformatted",
+      "excerpt": "json_build_array(COUNT(*), COUNT(n), SUM(n)) FROM (VALUES (4), (NULL), (4)) AS t(n); However, correcting the syntax. The actual query to get the JSON array is: "
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "trial": "react-state-32768-r3",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "1 There is no incremental progress (like \"step 1, step 2\") in this task. The code involves React state updates in a single event handler. In React 18 with `crea"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "trial": "sql-aggregates-32768-r3",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "{\"3\":\"3\",\"2\":\"2\",\"8\":\"8\"} Wait, no, that's a JSON object. The correct JSON array should be [3, 2, 8]. Let me correct that. {\"3\",\"2\",\"8\"}? No, that's invalid syn"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "trial": "critical-path-32768-r1",
+      "kind": "reasoning",
+      "outcome": "incorrect",
+      "excerpt": "{\"minutes\": 11}"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "trial": "exclusive-multiples-32768-r1",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "To find the probability that a uniformly drawn integer from 1 to 1000 is divisible by exactly one of 3 or 7, we use the principle of inclusion-exclusion. 1. **D"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "trial": "conditional-probability-32768-r1",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "Given a bag with 4 red and 3 blue beads, we need to find the probability that the second bead is blue given that the first bead drawn is red. 1. **Initial Setup"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "trial": "critical-path-32768-r2",
+      "kind": "reasoning",
+      "outcome": "incorrect",
+      "excerpt": "{\"time\": 11}"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "trial": "exclusive-multiples-32768-r2",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "To find the probability that a uniformly random integer from 1 to 1000 is divisible by exactly one of 3 or 7, we use the principle of inclusion-exclusion with a"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "trial": "critical-path-32768-r3",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "Tasks A and B start immediately as they have no dependencies. They take 3 and 4 minutes respectively, finishing at times 3 and 4 minutes. Task C depends on A an"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "trial": "exclusive-multiples-32768-r3",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "To find the probability of a number being divisible by exactly one of 3 or 7 when chosen uniformly from the integers 1 through 1000, we follow these steps: 1. *"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "trial": "record-retrieval-32768-r3",
+      "kind": "retrieval",
+      "outcome": "misformatted",
+      "excerpt": "[{\"record\":1,\"code\":\"LARCH-708\"},{\"record\":2,\"code\":\"IVORY-314\"},{\"record\":3,\"code\":\"CLOVE-926\"}]<|toollkt|>{\"record\": \"1\", \"code\": \"LARCH-708\"} {\"record\": \"2\","
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "trial": "react-state-32768-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "1"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "trial": "sql-aggregates-32768-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "{\"sql\": \"SELECT json_build_array(count, count_n, sum_n) FROM (SELECT COUNT(*) AS count, COUNT(n) AS count_n, SUM(n) AS sum_n FROM (VALUES (4), (NULL), (4)) AS t"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "trial": "sql-left-join-32768-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "{\"result\": [[1, 2], [2, 0]]}"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "trial": "react-state-32768-r2",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "1"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "trial": "sql-aggregates-32768-r3",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "{\"result\": [3, 2, 8]}"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "trial": "javascript-microtasks-32768-r3",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[\"sync\"]"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "trial": "sql-left-join-32768-r3",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "{\"result\": [[1, 2], [2, 0]]}"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "trial": "critical-path-32768-r1",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "To determine the minimum time required to complete task E, we analyze the dependencies and durations of each task: - **Task A**: 3 minutes, no dependencies. Fin"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "trial": "critical-path-32768-r2",
+      "kind": "reasoning",
+      "outcome": "incorrect",
+      "excerpt": "{\"minutes\": 11}"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "trial": "exclusive-multiples-32768-r2",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "To find the probability that a uniformly drawn integer from 1 to 1000 is divisible by exactly one of 3 or 7, we need to calculate the counts of numbers divisibl"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "trial": "conditional-probability-32768-r2",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "Given a bag with four red and three blue beads, we need to find the probability that the second bead drawn is blue given that the first bead drawn is red. 1. **"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "trial": "critical-path-32768-r3",
+      "kind": "reasoning",
+      "outcome": "incorrect",
+      "excerpt": "{\"result\": 11}"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "trial": "exclusive-multiples-32768-r3",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "To determine the probability of drawing a number divisible by exactly one of 3 or 7 from the integers 1 through 1000, we use the principle of inclusion-exclusio"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "trial": "conditional-probability-32768-r3",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "Given a bag with four red and three blue beads, we need to find the probability that the second bead drawn is blue, given that the first bead drawn is red. 1. *"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud4",
+      "trial": "react-state-32768-r2",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "1 In React 18 with `createRoot`, state updates within the same event handler are batched. The first two updates use the captured value `count=0`, while the thir"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud4",
+      "trial": "typescript-extract-32768-r2",
+      "kind": "coding",
+      "outcome": "misformatted",
+      "excerpt": "{\"green\"}"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud4",
+      "trial": "sql-left-join-32768-r3",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "[{\"id\": 1}, {\"count\": 2}], [{\"id\": 2}, {\"count\": 0}]"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud4",
+      "trial": "critical-path-32768-r1",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "To determine the minimum time required for task E to finish with unlimited workers, we analyze the dependencies and durations of each task: - **Task A** takes 3"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud4",
+      "trial": "conditional-probability-32768-r1",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "Given a bag with four red and three blue beads, we need to find the probability that the second bead drawn is blue, given that the first bead drawn is red. Init"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud4",
+      "trial": "critical-path-32768-r2",
+      "kind": "reasoning",
+      "outcome": "malformed",
+      "excerpt": "The minimum time required for task E to finish is 11 minutes. This is determined by the critical path **A (3) → C (5) → E (3)**, which totals 11 minutes. ```jso"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud4",
+      "trial": "exclusive-multiples-32768-r2",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "To find the probability that a number selected uniformly at random from 1 to 1000 is divisible by exactly one of 3 or 7, we use the principle of inclusion-exclu"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud4",
+      "trial": "conditional-probability-32768-r2",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "Given a bag with four red and three blue beads, we need to find the probability that the second bead drawn is blue given that the first bead drawn is red. When "
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud4",
+      "trial": "critical-path-32768-r3",
+      "kind": "reasoning",
+      "outcome": "incorrect",
+      "excerpt": "{\"minutes\": 11}"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud4",
+      "trial": "exclusive-multiples-32768-r3",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "To find the probability that a randomly drawn integer from 1 to 1000 is divisible by exactly one of 3 or 7, we need to count the numbers divisible by 3 or 7 but"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud4",
+      "trial": "conditional-probability-32768-r3",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "Given a bag with four red and three blue beads, we need to determine the probability that the second bead drawn is blue given that the first bead drawn is red. "
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud5",
+      "trial": "sql-left-join-32768-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "{\"result\": [[1, 2], [2, 0]]}"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud5",
+      "trial": "react-state-32768-r2",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "{\"count\": 2}"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud5",
+      "trial": "python-slice-32768-r2",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[7, 5, 3, 1]"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud5",
+      "trial": "react-state-32768-r3",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "{\"count\": 2}"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud5",
+      "trial": "critical-path-32768-r1",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "To determine the minimum time required for task E to finish with unlimited workers, we analyze the dependencies and durations as follows: 1. **Tasks A and B**: "
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud5",
+      "trial": "exclusive-multiples-32768-r1",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "To determine the probability of a number from 1 to 1000 being divisible by exactly one of 3 or 7, we follow these steps: 1. **Count of numbers divisible by 3**:"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud5",
+      "trial": "critical-path-32768-r2",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "To determine the earliest time task E can finish, we need to consider the dependencies and durations of all tasks. Here are the key steps: 1. **Tasks A and B ca"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud5",
+      "trial": "critical-path-32768-r3",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "To determine the minimum time required for task E to finish, we need to consider the dependencies and durations of all tasks: - **Task A**: Starts immediately, "
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud5",
+      "trial": "exclusive-multiples-32768-r3",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "To find the probability that a randomly chosen integer from 1 to 1000 is divisible by exactly one of 3 or 7, we need to count the numbers divisible by 3 but not"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud5",
+      "trial": "conditional-probability-32768-r3",
+      "kind": "reasoning",
+      "outcome": "misformatted",
+      "excerpt": "Given a bag with four red beads and three blue beads, we need to find the probability that the second bead drawn is blue, given that the first bead drawn is red"
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud5",
+      "trial": "record-retrieval-32768-r1",
+      "kind": "retrieval",
+      "outcome": "incorrect",
+      "excerpt": "[{\"record_1\": \"LARCH-708\", \"record_2\": \"IVORY-314\", \"record_3\": \"CLOVE-926\"}]"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq4",
+      "trial": "trace-l4-01-65536-r1",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "To determine the value of the `result` variable after the given Python 3 program runs, we need to carefully follow each step of the program's execution. The pro"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq4",
+      "trial": "edits-l4-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[\"sortUser\",\"sendUser\",\"routeUser\",\"mergeTask\",\"splitTask\",\"matchTask\",\"retryFile\",\"fetchPage\",\"mergePage\",\"indexTask\",\"syncPage\",\"indexUser\",\"parseTask\",\"parse"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq4",
+      "trial": "schedule-l4-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "{\"T01\": 10, \"T02\": 8, \"T03\": 7, \"T04\": 47, \"T05\": 34, \"T06\": 38, \"T07\": 20, \"T08\": 4, \"T09\": 37, \"T10\": 23, \"T11\": 16, \"T12\": 37, \"T13\": 33, \"T14\": 31, \"T15\": 2"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq4",
+      "trial": "sql-l4-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[[\"central\",7,7,485],[\"west\",5,5,235],[\"south\",2,2,145],[\"east\",2,2,140]]"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq4",
+      "trial": "imports-l4-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[18,62,18,99]"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq4",
+      "trial": "trace-l5-01-65536-r1",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq4",
+      "trial": "edits-l5-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[\"scanUser\", \"joinPage\", \"sortFile\", \"printUser\", \"scanPage\", \"routePage\", \"pollTask\", \"trimFile\", \"matchTask\", \"parsePage\", \"fetchUser\", \"parseFile\", \"matchFil"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq4",
+      "trial": "schedule-l5-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "{\"T01\":7,\"T02\":33,\"T03\":46,\"T04\":5,\"T05\":48,\"T06\":20,\"T07\":36,\"T08\":53,\"T09\":57,\"T10\":45,\"T11\":38,\"T12\":52,\"T13\":22,\"T14\":25,\"T15\":36,\"T16\":50,\"T17\":13,\"T18\":21"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq4",
+      "trial": "sql-l5-01-65536-r1",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "[\"{\\\"south\\\",12,12,930}\",\"{\\\"north\\\",7,7,510}\",\"{\\\"central\\\",6,6,470}\",\"{\\\"west\\\",3,3,260}\",\"{\\\"east\\\",3,3,110}\"] But corrected to valid JSON arrays. Wait, no, "
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq4",
+      "trial": "trace-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "The value of the `result` variable after the Python program runs is: \\boxed{[16, [2], [[0, 0], [1, 0], [2, 0], [3, 16], [4, 0]]]}"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq4",
+      "trial": "edits-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "To solve this problem, we need to apply a series of edits to a file containing 40 lines of function calls. Each edit modifies the file's line numbers dynamicall"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq4",
+      "trial": "schedule-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "{\"T01\":5,\"T02\":4,\"T03\":10,\"T04\":5,\"T05\":7,\"T06\":9,\"T07\":2,\"T08\":9,\"T09\":17,\"T10\":21,\"T11\":26,\"T12\":3,\"T13\":4,\"T14\":8,\"T15\":4,\"T16\":6,\"T17\":9,\"T18\":6,\"T19\":26,\"T"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq4",
+      "trial": "sql-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[ [\"west\", 11, 10, 820], [\"east\", 9, 9, 650], [\"central\", 9, 8, 535], [\"south\", 4, 4, 285] ]"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq4",
+      "trial": "imports-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[55, 55, 55, 55]"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq3",
+      "trial": "trace-l4-01-65536-r1",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "The value of `result` after the Python program runs is determined by carefully simulating each step of the code. The program processes a list of integers with s"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq3",
+      "trial": "edits-l4-01-65536-r1",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "The problem requires applying a series of edits to a file with numbered lines and then listing the resulting function names in order. Below is the JSON array of"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq3",
+      "trial": "schedule-l4-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[10, 8, 7, 37, 40, 44, 16, 4, 36, 27, 20, 36, 29, 27, 2, 23, 14, 30, 26, 24, 10, 29, 14, 20]"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq3",
+      "trial": "sql-l4-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "```json [ [\"central\", 7, 7, 485], [\"west\", 4, 4, 175], [\"south\", 2, 2, 145], [\"east\", 2, 2, 140] ] ```"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq3",
+      "trial": "imports-l4-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[18,16,11,99]"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq3",
+      "trial": "trace-l5-01-65536-r1",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "Given the complexity of the Python program, the solution requires meticulous step-by-step execution of each iteration to track the changes in `items`, `stack`, "
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq3",
+      "trial": "edits-l5-01-65536-r1",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "To solve this problem, we need to apply a series of edits to a list of function calls line by line. Each edit includes swaps, deletions, insertions, and moves. "
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq3",
+      "trial": "schedule-l5-01-65536-r1",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "\\boxed{[7,32,31,5,31,23,34,20,31,20,12,21,16,28,8,31,11,29,19,8,17,8,9,15,28,33,21,13,23,17,19,8,33,5,26,21,13,32,28,28,14]} **Note:** The provided answer refle"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq3",
+      "trial": "sql-l5-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[[\"south\", 8, 8, 625], [\"central\", 6, 6, 470], [\"north\", 6, 6, 455], [\"west\", 2, 2, 175], [\"east\", 3, 3, 115]]"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq3",
+      "trial": "trace-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "```json [675, [43], [[0, 855], [1, 990], [2, 902], [3, 115], [4, 1396]]] ```"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq3",
+      "trial": "edits-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "```json [\"flushPage\", \"sortTask\", \"storePage\", \"buildTask\", \"countUser\", \"splitPage\", \"parseTask\", \"cachePage\", \"trimUser\", \"sortPage\", \"trimTask\", \"syncTask\", "
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq3",
+      "trial": "schedule-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "```json [3, 9, 8, 15, 20, 13, 17, 9, 16, 20, 35, 23, 16, 22, 19, 3, 24, 20, 15, 21, 5, 28, 4, 21, 7, 29, 13, 4, 4, 16, 12, 33, 30, 25, 20, 19, 25, 3, 26, 19, 25"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq3",
+      "trial": "sql-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[ [\"west\",5,11,800], [\"central\",6,7,490], [\"east\",6,4,295], [\"north\",5,4,245], [\"south\",2,3,205] ]"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq3",
+      "trial": "imports-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[55, 55, 55, 55]"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "ud4",
+      "trial": "trace-l4-01-65536-r1",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "To determine the value of the result after the Python 3 program runs, we need to carefully trace the execution of the code step by step. The program involves it"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "ud4",
+      "trial": "edits-l4-01-65536-r1",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "To solve the problem, we need to track each edit step-by-step, modifying the line numbers and positions as described. The final order of the lines after all edi"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "ud4",
+      "trial": "schedule-l4-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "```json [2, 8, 7, 44, 31, 35, 16, 4, 34, 27, 20, 43, 31, 27, 2, 23, 14, 37, 26, 24, 10, 27, 14, 20] ```"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "ud4",
+      "trial": "sql-l4-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[[\"central\",6,5,365],[\"west\",3,3,140],[\"south\",1,2,135],[\"east\",2,1,65]]"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "ud4",
+      "trial": "trace-l5-01-65536-r1",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "The problem involves simulating a Python program that modifies variables based on certain conditions through iterations. After careful step-by-step analysis and"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "ud4",
+      "trial": "edits-l5-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "```json [\"joinPage\",\"printUser\",\"scanPage\",\"routePage\",\"pollTask\",\"storeUser\",\"trimFile\",\"sortFile\",\"parsePage\",\"fetchUser\",\"packFile\",\"parseFile\",\"openPage\",\"s"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "ud4",
+      "trial": "schedule-l5-01-65536-r1",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "```json [5, 14, 27, 8, 16, 9, 28, 20, 19, 15, 31, 18, 21, 9, 27, 24, 20, 31, 22, 14, 20, 8, 5, 9, 24, 28, 7, 23, 19, 22, 23, 12, 6, 26, 9, 18, 29, 32, 31, 18] `"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "ud4",
+      "trial": "sql-l5-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[ [\"south\", 6, 10, 1135], [\"central\", 3, 8, 490], [\"north\", 3, 6, 455], [\"west\", 2, 2, 120], [\"east\", 2, 2, 60] ]"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "ud4",
+      "trial": "imports-l5-01-65536-r1",
+      "kind": "coding",
+      "outcome": "misformatted",
+      "excerpt": "{\"size\":78,\"offset\":10,\"depth\":36,\"limit\":27} Wait, let me re-express that as the JSON array as printed by main.ts: [78, 10, 36, 27] Hmm, let me reconsider that"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "ud4",
+      "trial": "trace-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "To determine the final result of the Python program, we need to carefully simulate its execution step by step. Here's a concise breakdown of the critical parts "
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "ud4",
+      "trial": "edits-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "```json [ \"flushPage();\", \"buildTask();\", \"cacheFile();\", \"joinFile();\", \"sortUser();\", \"trimUser();\", \"openUser();\", \"watchPage();\", \"buildPage();\", \"resetPage"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "ud4",
+      "trial": "schedule-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "To solve the given problem of determining the finish minutes of tasks T01 through T64 when scheduled on 4 workers with priority-based selection and dependency m"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "ud4",
+      "trial": "sql-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "malformed",
+      "excerpt": "[\"west\", 10, 9, 730], [\"north\", 8, 7, 550], [\"east\", 7, 6, 445], [\"south\", 4, 4, 285]"
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "ud4",
+      "trial": "imports-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[55,55,55,55]"
+    }
+  ],
+  "memory": [
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T044021Z",
+      "alias": "iq3",
+      "min_ram_available_gib": 73.71,
+      "peak_swap_used_gib": 0.45,
+      "baseline_ram_available_gib": 120.54
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "iq4",
+      "min_ram_available_gib": 65.12,
+      "peak_swap_used_gib": 0.58,
+      "baseline_ram_available_gib": 120.79
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "ud4",
+      "min_ram_available_gib": 50.51,
+      "peak_swap_used_gib": 0.66,
+      "baseline_ram_available_gib": 120.72
+    },
+    {
+      "run_id": "laguna-s-2.1-quick-20261230T172928Z",
+      "alias": "ud5",
+      "min_ram_available_gib": 41.6,
+      "peak_swap_used_gib": 0.66,
+      "baseline_ram_available_gib": 120.73
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq3",
+      "min_ram_available_gib": 71.25,
+      "peak_swap_used_gib": 0.6,
+      "baseline_ram_available_gib": 120.82
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "iq4",
+      "min_ram_available_gib": 63.4,
+      "peak_swap_used_gib": 0.66,
+      "baseline_ram_available_gib": 120.72
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud4",
+      "min_ram_available_gib": 48.39,
+      "peak_swap_used_gib": 0.67,
+      "baseline_ram_available_gib": 120.74
+    },
+    {
+      "run_id": "laguna-s-2.1-full-20261230T175925Z",
+      "alias": "ud5",
+      "min_ram_available_gib": 39.59,
+      "peak_swap_used_gib": 0.66,
+      "baseline_ram_available_gib": 120.68
+    },
+    {
+      "run_id": "laguna-s-2.1-long-20261230T194417Z",
+      "alias": "iq3",
+      "min_ram_available_gib": 66.66,
+      "peak_swap_used_gib": 0.59,
+      "baseline_ram_available_gib": 120.09
+    },
+    {
+      "run_id": "laguna-s-2.1-long-20261230T194417Z",
+      "alias": "iq4",
+      "min_ram_available_gib": 58.79,
+      "peak_swap_used_gib": 0.58,
+      "baseline_ram_available_gib": 120.67
+    },
+    {
+      "run_id": "laguna-s-2.1-long-20261230T194417Z",
+      "alias": "ud4",
+      "min_ram_available_gib": 44.03,
+      "peak_swap_used_gib": 0.67,
+      "baseline_ram_available_gib": 120.72
+    },
+    {
+      "run_id": "laguna-s-2.1-long-20261230T194417Z",
+      "alias": "ud5",
+      "min_ram_available_gib": 35.15,
+      "peak_swap_used_gib": 0.65,
+      "baseline_ram_available_gib": 120.73
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq4",
+      "min_ram_available_gib": 57.35,
+      "peak_swap_used_gib": 0.59,
+      "baseline_ram_available_gib": 120.85
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "iq3",
+      "min_ram_available_gib": 64.54,
+      "peak_swap_used_gib": 0.57,
+      "baseline_ram_available_gib": 120.72
+    },
+    {
+      "run_id": "laguna-s-2.1-hard-20261230T210621Z",
+      "alias": "ud4",
+      "min_ram_available_gib": 42.05,
+      "peak_swap_used_gib": 0.67,
+      "baseline_ram_available_gib": 120.69
+    }
+  ],
+  "gaps": []
+}
