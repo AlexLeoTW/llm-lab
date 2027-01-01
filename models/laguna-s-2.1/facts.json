@@ -311,6 +311,61 @@
       "archive": "laguna-s-2.1-hard-20261230T210621Z.tar.gz",
       "sha256": "a69595630cb05accb12a0582d3911cffc52542edc07f77781cde962a18ad018f",
       "checksum_ok": true
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "suite": "scenes",
+      "status": "complete",
+      "started_at": "2026-12-31T08:47:53.408722+00:00",
+      "finished_at": "2026-12-31T09:35:22.569272+00:00",
+      "schema": 2,
+      "grader_version_at_run": 4,
+      "commit": "f570cc5c5a0d934b9d35fae416adc9ec463dc1e9",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.3.0-23-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128798004,
+          "ram_available_kib": 126705152,
+          "swap_total_kib": 14061564,
+          "swap_used_kib": 588792
+        }
+      },
+      "think": "on",
+      "models": [
+        "iq3",
+        "iq4",
+        "ud4",
+        "ud5"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        32768
+      ],
+      "trials_per_model": 24,
+      "planned": 96,
+      "recorded": 96,
+      "archive": "laguna-s-2.1-scenes-20261231T084753Z.tar.gz",
+      "sha256": "29e205392f51eac3bb11e28aff22c0966f54a61603f7924f29b637e6541792cd",
+      "checksum_ok": true
     }
   ],
   "summary": {
@@ -830,6 +885,74 @@
       "allocated_context": 65536,
       "gpu_pct": 100.0,
       "vram_gib": 68.28
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 24,
+      "responses": 24,
+      "input_tokens": 420.0,
+      "output_tokens": 181.0,
+      "prefill_tps": 293.54,
+      "decode_tps": 33.42,
+      "load_s": 0.0,
+      "wall_s": 7.19,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 45.23
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 24,
+      "responses": 24,
+      "input_tokens": 420.0,
+      "output_tokens": 210.0,
+      "prefill_tps": 305.8,
+      "decode_tps": 29.23,
+      "load_s": 0.0,
+      "wall_s": 8.51,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 53.51
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 24,
+      "responses": 24,
+      "input_tokens": 420.0,
+      "output_tokens": 195.0,
+      "prefill_tps": 332.23,
+      "decode_tps": 27.06,
+      "load_s": 0.0,
+      "wall_s": 8.52,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 68.25
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 24,
+      "responses": 24,
+      "input_tokens": 420.0,
+      "output_tokens": 213.0,
+      "prefill_tps": 307.94,
+      "decode_tps": 25.72,
+      "load_s": 0.0,
+      "wall_s": 9.74,
+      "allocated_context": 32768.0,
+      "gpu_pct": 100.0,
+      "vram_gib": 76.87
     }
   ],
   "quality": [
@@ -1378,6 +1501,62 @@
       "request_error": 0,
       "missing": 0,
       "median_correct_wall_s": 590.0
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "kind": "translation",
+      "planned": 24,
+      "passed": 5,
+      "misformatted": 5,
+      "incorrect": 14,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 7.09
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "kind": "translation",
+      "planned": 24,
+      "passed": 6,
+      "misformatted": 4,
+      "incorrect": 14,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 7.79
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "kind": "translation",
+      "planned": 24,
+      "passed": 5,
+      "misformatted": 6,
+      "incorrect": 13,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 7.45
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "kind": "translation",
+      "planned": 24,
+      "passed": 8,
+      "misformatted": 2,
+      "incorrect": 14,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 8.98
     }
   ],
   "comparisons": [
@@ -1497,6 +1676,57 @@
       "ci95_points": [
         -23.1,
         23.1
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "reference": "ud5",
+      "tasks": 24,
+      "skipped_trials": 0,
+      "pass_pct": 20.8,
+      "reference_pass_pct": 33.3,
+      "tasks_better": 2,
+      "tasks_worse": 5,
+      "difference_points": -12.5,
+      "ci95_points": [
+        -33.7,
+        10.6
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "reference": "ud5",
+      "tasks": 24,
+      "skipped_trials": 0,
+      "pass_pct": 25.0,
+      "reference_pass_pct": 33.3,
+      "tasks_better": 1,
+      "tasks_worse": 3,
+      "difference_points": -8.3,
+      "ci95_points": [
+        -25.9,
+        10.5
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "reference": "ud5",
+      "tasks": 24,
+      "skipped_trials": 0,
+      "pass_pct": 20.8,
+      "reference_pass_pct": 33.3,
+      "tasks_better": 2,
+      "tasks_worse": 5,
+      "difference_points": -12.5,
+      "ci95_points": [
+        -33.7,
+        10.6
       ],
       "verdict": "no measurable difference"
     }
@@ -2349,6 +2579,582 @@
       "kind": "coding",
       "outcome": "incorrect",
       "excerpt": "[55,55,55,55]"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "manga-ja-umbrella-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] Ren: Mio, you forgot your umbrella? [2] Mio: Yeah…… it was sunny this morning, so I thought I wouldn't need it. [3] Ren: Here, take this. I'm going to run h"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 蓮: 澪，忘了傘吧？ [2] 澪: 嗯……天氣晴朗的，就覺得不用了。 [3] 蓮: 借妳的吧。我要跑著回家。 [4] 澪: 哎？不行哟！蓮會感冒的啊。 [5] 蓮: 沒事啦。笨蛋是不會感冒的啦。 [6] 澪: ......你自己在說嗎？ [7] 蓮: 好吧，就讓我進去科學社的房間吧。這樣就不用借還了。 [8] "
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "manga-zh-scooter-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] A-Kai, you stood me up yesterday. And you've got the nerve to show up today? [2] That's not fair! My scooter broke down halfway here, and my phone died. [3]"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] アカイ！昨日は僪びにかわったんですね！ [2] 冤罪あたり！バイクが道中で壊れちゃったんだ！ [3] 嘘でしょ！シャオメイが夜市で女の子と一緒に食べてるのを見たって言ってるじゃん！ [4] 妹なんです、その女の子は！ [5] ……そうなんですね。 [6] ちょっと待って、もしかして� jealous してるのじ"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "manga-en-heroes-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 洛克，你來晚了。燈火公會都已經出發了。 [2] 塞得要命。 [3] 你不是會飛的嗎？ [4] ...飛鳥很多。 [5] 別告訴我你怕了。 [6] 我嗎？拜託，我生來就已經準備好了。 [7] 你的披風穿反了。 [8] 卡剝！ [9] 告訴我那只是門的聲音。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "manga-en-heroes-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 遅いよ、ルーク。灯火ギルドはもう始めちゃったよ。 [2] 交通がひどかったんだ。 [3] 飛べるじゃないか。 [4] ...鳥がたくさんいたのさ。 [5] 緊張したんじゃないの？ [6] 私か？よろしいです。生まれついて準備万固だから。 [7] Capeが裏表に着いてるよ。 [8] ガアアン！ [9] それ、ド"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] Chief: Saeki, is the material ready? [2] Saeki: Sorry, Chief. Could I get a little more time? [3] Chief: I told you rough is fine, didn't I? [4] Saeki: Yes,"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 課長: 佐伯君，那份資料完成了嗎？ [2] 佐伯: 對不起，課長。可否再稍微給我點時間？ [3] 課長: 不是說可以隨便弄就好嗎？ [4] 佐伯: 是的，不過對方很細琄的呢…… [5] 課長: 好吧，那就先走了。鍵拜託了喔。 [6] 佐伯: 辛苦了。 [7] 佐伯: ……真想借個貓爪來幫幫忙啊。 [8] 後輩:"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-zh-dinner-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] Grandma: Zhiming, why have you lost so much weight? [2] Zhiming: Grandma, I just gained three kilos the other day. [3] Shufen: He got fired, how can he have"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-zh-dinner-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] おばあちゃん: ジーミン、どうしてこんなに痩んだの？ [2] ジーミン: おばあちゃん、まさに3キログラム増えたばかりだよ。 [3] シューフェン: 炒めりましたよ、お前も。 [4] ジーミン: シューフェン！約束したじゃない！ [5] おばあちゃん: やめてもいいわ、私が欲しい。 [6] ジーミン: もう子供"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-en-party-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 馬庫斯：誰把聚會的秘密絵洩露了？ [2] 黛娜：是你啊，馬庫斯。剛才那語音。 [3] 馬庫斯：你在跟我開玩笑吧！ [4] 黛娜：上面寫著我名字的布條在那呢。 [5] 馬庫斯：好吧。裝得驚喜一點，我欠你的一次。 [6] 黛娜：哦，太棒了。又是一張欠條據。我要把它裝框。 [7] 馬庫斯：兩分鐘後上場。祝你好運！ ["
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] ダナ、誰がパーティーのことを漏らしたの？ [2] マーカス、今したじゃない？ [3] マーカス、ウソだって言ってんじゃない？ [4] 名前の書いてあるバナーがあるんだ。 [5] マーカス、わかった、驚いて演じてくれ。 [6] ダナ、また借りが出来たね。 [7] マーカス、2分後に出場よ。 [8] ダナ、ありがう"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "novel-zh-snow-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] Shen Qing pushed the door open; snow had been falling all night. [2] \"Your wound isn't healed yet, yet you're drinking again.\" He furrowed his brow. [3] \"Ju"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "novel-zh-snow-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 沈青が扉を押り開けると、雪が一夜中ひたらき落ちていた。 [2] 「師兄、傷はまだ治っていませんけど、どうしてまた酒を飲むんですか？」彼は眉をひく。 [3] 「小傷です、それほど問題ではありません。」その男が微笑み、酒のじょうを身後にしまいこむ。 [4] 三年前の戦で、青雲門の全部で百二十人、彼ら二人だけが残った"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "novel-en-tide-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] ヴェイル警部がマロウ湾に到いた時、潮はすでに足跡を持って去っていた。 [2] 「お幽霊さんにでも会ったような顔してるじゃない」とホリスが言いながら、サーモスを差し出した。 [3] 「眠りたくないんじゃなくて、できないんだ。違うでしょう」彼は感謝の言葉も言わずにコーヒーを受け取った。 [4] ボートは消えてしまっ"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "game-ja-lumina-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 歡迎回來，{player}！我在公會等你喔。 [2] <color=red>{item}</color>掉下來了對吧？來，拿去。 [3] {player}獲得了{count}個{item}！ [4] HP不足。 [5] 聖劍只有勇氣可嘉的人才能抜くんだって。\\n你這樣的人，一定辦得到吧？ [6] 從頭開始 [7"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "game-zh-meteor-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] Xiaoqing: {player}, you're finally awake! The sun's already out the door. [2] Xiaoqing: The Astronomy Club's watching the meteor shower tonight—don't tell m"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "game-zh-meteor-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] シャオチン、{player}、やっと目を覚ましたね！もう日が沈んじゃったよ。 [2] シャオチン、天文部で今夜流れ星見に行くけど、忘れちゃったんじゃないでしょうね？ [3] SYSTEM: シャオチンの好感度 +{value} [4] シャオチン、山では冷えるから、<b>絶対</b>上着着て行ってね！ [5] "
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "game-en-merchant-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] サン：よっしゃ、{player}！何ざこざんで来たんじゃねーの？ [2] サン：買うんなら買ってろっちゃい！ [3] アイテム：エンバーポーション：{seconds}秒かけて{amount}マナを回復する。 [4] サン：<color=yellow>{price}</color>ゴールドで買ってやるぜ。安いんで"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "manga-ja-umbrella-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] \"Hey, Mio, you forgot your umbrella.\" [2] \"Yeah... it was sunny this morning, so I thought I wouldn't need it.\" [3] \"You can use this. I'm going to run home"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 澪，你忘了傖嗎？ [2] 嗯……早上天氣晴朣，所以覺得不用。 [3] 蓮：拿去用吧。我得跑著回家。 [4] 哎、真的不用啦！蓮生病可不好呀。 [5] 蓮：沒事啦。傻瓜不會感冒啦不是說著的嗎？ [6] ......你自己說的？ [7] 蓮：那麼幫我門票到科學社的房間吧。這樣就不用勉強貸還了。 [8] 咚咚咚"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "manga-zh-scooter-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] You stood me up yesterday, and you still have the nerve to show up today? [2] That's a lie! My bike broke down halfway, and my phone was dead. [3] Don't giv"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] アカイ、昨日は俺のこと放りっぱきにして、今日にも来るのか？ [2] 冤枉だ！バイクが途中でエンストして、スマホも電池切れしたんだ。 [3] 嘘だよね。シャオメイが夜市で女の子と一緒に夜食してるのを見たって言ってたぞ。 [4] あれは妹さんだよ！ [5] ……そう。 [6] ちょっと待って、妹じゃなくて、妙な女と"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "manga-en-heroes-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 洛克，你來晚了。燈火公會已經開始了，我們這邊沒跟上。 [2] 路上塞爆了。 [3] 你會飛呢。 [4] ...鳥好多。 [5] 別告訴我你怕了。 [6] 我？請。我生來就準備好了。 [7] 你的披風穿反了。 [8] 嘭！ [9] 請跟我說那只是門。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] Chief: Saeki, is the material ready? [2] Saeki: I'm sorry, Chief. Could I have a bit more time? [3] Chief: I told you rough is fine. [4] Saeki: Yes, but the"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 課長: 佐伯，那份資料好了嗎？ [2] 佐伯: 抱歉，課長。再麻煩點時間。 [3] 課長: 不是說隨便就好了嗎？ [4] 佐伯: 是的，但客方很講究細節…… [5] 課長: 那就先回吧。鑰匙拜託了。 [6] 佐伯: 辛苦了。 [7] 佐伯: ……就像借貓爪一樣。 [8] 後輩: 前輩，咖啡沖好了，喝不喝？ [9"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "subtitle-zh-dinner-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] Grandma: Zhiming, how did you get so skinny? [2] Zhiming: Grandma, I just gained three kilos. [3] Shufen: He got canned. Who's in the mood for dinner? [4] Z"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "subtitle-zh-dinner-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] ジーミン、どうしてこんなにやせたの？ [2] ちょうど3キロ増えたところなのよ。 [3] 解雇されたから、食欲ないわ。 [4] シューフェン！約束したのに！ [5] 上司はいらないけど、私は必要よ。 [6] 大きな子供じゃないのに。 [7] 明日一緒に市場で値切りましょう。 [8] 値切りは無理だよ…… [9]"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "subtitle-en-party-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 馬庫斯：黛娜，誰洩露了派對的秘密？ [2] 黛娜：是你啊，馬庫斯。剛才就是你。 [3] 馬庫斯：你在開我玩笑吧！ [4] 黛娜：上面寫著我的名字，那個橫幅還滿大的。 [5] 馬庫斯：好啦！裝個驚也不難吧？欠你的晚點還。 [6] 黛娜：哦，太棒了！又一張欠條，好想把它裝裝呢。 [7] 馬庫斯：兩分鐘後上場，祝你演"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] マーカス：パーティの秘密を誰が漏らした？ [2] ダナ：あなたでしょ、マーカス。 [3] マーカス：冗談じゃない。 [4] ダナ：ダナって書いてあるバナー。 [5] マーカス：わかった。 surprisedして、借りを一つ。 [6] ダナ：まあ、借票もう一枚。 [7] マーカス：2分で出場だ。 [8] ダナ：あ"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "novel-ja-ashwood-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 進入灰燼之森的第三天清晨，瑟菈終於停下腳步。 [2] 「師父選擇的話，絕對不會走這種路吧。」她呢喃道。但沒有人回答她。 [3] 背後的魔導書，每天似乎更加沉重起來。最後一頁夾著一封信。 [4] 『拜託你了，女兒』。僅一行之詞。看到後立刻認出是父親的書法。 [5] 然而我得知父親去世的消息，已經是十年前的事了。 "
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "novel-zh-snow-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 沈青はドアを開けると、雪が一晩中降り続いていた。 [2] 「師兄、你的傷還沒好，怎麼又喝酒？」他皺起眉頭。 [3] 「小傷、不要緊的。」那人笑了笑，把酒壺往身後一藏。 [4] 三年前のその戦いで、青雲門の門派は120人もいたが、今は二人だけになった。 [5] 沈青は内力を動かし、師兄の寒毒を追い出そうとしたが、"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "novel-en-tide-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] ヴェイル警部がマロウ湾に着く頃には、潮が足跡をすでに持っていっていた。 [2] 「お幽霊にでも会ったようね」とホリスが言いながらサーモスを差し出した。 [3] 「私は眠れていないわ。違いはあるものよ」彼女は感謝もせずにコーヒーを受け取った。 [4] ボートは消えてしまっていた。理由を話すことができる唯一の男もま"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "game-ja-lumina-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] Welcome back, {player}! I've been waiting for you at the guild! [2] <color=red>{item}</color> dropped, right? Here you go! [3] {player} obtained {count} {it"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "game-zh-meteor-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] Xiaoqing: {player}, you're finally awake! The sun's already been up for ages! [2] Xiaoqing: The Astronomy Club's watching the meteor shower tonight. You did"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "game-zh-meteor-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] シャオチン、{player}、やっと起きた！日もすっかりのぼっちゃったよ。 [2] シャオチン、今夜の天文部、流星群見に行くけど、忘れてないよね？ [3] SYSTEM: シャオチンの好感度 +{value} [4] シャオチン、山上は冷えるから、<b>絶対</b>ジャケット持っていくんだよ！ [5] CHOI"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "game-en-merchant-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 哇哇，{player}，真是命運多湖呀，這是甚麼東西拖進來的？ [2] 買點兒啥吧，不買趕練。 [3] 道具：餘燼藥水：恢復{amount}魔力，持續{seconds}秒。 [4] 便宜得很，僅需<color=yellow>{price}</color>金幣。 [5] 金幣不足。 [6] 載入遊戲 [7] 退出"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "manga-ja-umbrella-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] Mio, you forgot your umbrella? [2] Yeah...... it was sunny this morning, so I thought I wouldn't need it. [3] Here, use this. I'm going home fast anyway. [4"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 澪、忘了帶傘嗎？ [2] 嗯……早上天氣晴朗，就覺得不用帶。 [3] 來用這把。我要跑著回去。 [4] 啊、不用啦！蓮要是感冒就不好了。 [5] 沒事啦。笨蛋不會感冒啦。 [6] ……你自己說的？ [7] 那就讓我們一起去科學社的房間吧。這樣就不用借了。 [8] 咚咚咚"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "manga-zh-scooter-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] A-Kai, you stood me up yesterday, and you dare show up today? [2] That's not true! My scooter broke down halfway, and my phone died. [3] Don't give me that."
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] アカイ、昨日は私をむかっぽろっぽりして、今日まで来るの？ [2] 不当だろう！バイクが途中でエンストしたし、携帯も電池切れしたんだ。 [3] 口裏を合わせるな。シャオメイが夜市で一緒に女の子と夜食をしてるのを見たって言ってるよ。 [4] それ私の妹だろう！ [5] ……ああ。 [6] ちょっと、妹が妬してるのか"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "manga-en-heroes-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 遅いよ、ルーク。灯火ギルドは私たちなしに始まってしまった。 [2] 交通量がひどすぎたの。 [3] 飛べるでしょ。 [4] ...鳥が多かったの。 [5] 緊張したんじゃないわね。 [6] 私？よしてよ。生まれついて準備万端だもん。 [7] クロークが表裏反転してる。 [8] ガラガラッ！ [9] それドアの音"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] Chief: Saeki, is the report ready? [2] Saeki: Excuse me, Chief. Could I have a bit more time? [3] Chief: I said it just had to be rough, didn't I? [4] Saeki"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 課長: 佐伯くん、例の資料はできてる？ [2] 佐伯: すみません、課長。もう少々お時間をいただけますか。 [3] 課長: 適当でいいって言ったよね？ [4] 佐伯: はい、でも先方は細かい方なので…… [5] 課長: じゃあ、お先に。鍵よろしくね。 [6] 佐伯: お疲れさまでした。 [7] 佐伯: ……猫の"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-zh-dinner-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] Grandma: Zhiming, how did you get so skinny? [2] Zhiming: Grandma, I just gained three kilos. [3] Shufen: He got fired, how could he have appetite? [4] Zhim"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-zh-dinner-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] ジーミン、どうしてこんなに痩せたの？ [2] おばあちゃん、3キロ太ったばかりなの。 [3] シューフェン: 炒められたエビにされてるよ。 [4] ジーミン: シューフェン！約束したじゃない！ [5] おばあちゃん: やめたっていいわ、私が要るから。 [6] ジーミン: 子供じゃないんだけど。 [7] おばあち"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-en-party-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] 馬庫斯：黛娜，誰洩漏了派對的秘密？ [2] 黛娜：是你啊，馬庫斯。剛才那時候。 [3] 馬庫斯：你在騙我吧。 [4]黛娜：上面寫著我的名字呢。 [5] 馬庫斯：好啦，裝個驚就行。我欠你的一次。 [6] 黛娜：哦，太好了。又一張欠條。我要把它裝框。 [7] 馬庫斯：兩分鐘後上場。祝你好運！ [8] 黛娜：謝啦。我"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] マーカス、だれがパーティの秘密を漏らしたの？ [2] マーカス、あなたよ。 [3] マーカス、冗談じゃない。 [4] ダナの名前あるバナーがある。 [5] マーカス、わかった、驚くぶりで。 [6] ダナ、また借りが増えた。 [7] マーカス、2分後に出演よ。 [8] ダナ、ありがとう、頑張らないと。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "novel-ja-ashwood-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 進入灰燼之森的第三天清晨，瑟菈終於停下了腳步。 [2] 「師父不會選這條路吧。」她自言自語。沒有人回答。 [3] 揹上的魔導書似乎每天都更沉了下去。最後一頁中夾著一封信。 [4] 「�託托女兒你。」僅此一行。看到父親的筆跡，立刻就認了出來。 [5] 然而父親去世的消息，早已是十年前的事了。 [6] 瑟菈沒有哭。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "novel-zh-snow-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 沈青が戸を開けると、雪が一晩中ちらついていた。 [2] 「師兄、あなたの怪我はまだ治っていないのに、どうしてまた酒を飲むのですか？」彼は眉をひそめた。 [3] 「小傷、問題ではない。」その人は微笑み、酒壺を背後に隠した。 [4] 三年前のその戦いで、青雲門の全成员百二十人、残るは彼ら二人だけとなった。 [5] "
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "novel-en-tide-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 維爾警探抵達馬羅灣的時候，浪潮已經把腳印全都洗掉了。 [2] \"你像是看到鬼似的。\"霍利斯遞出一個保溫瓶。 [3] \"我沒睡覺。這是不一樣的。\"她接過咖啡，沒有感謝他。 [4] 那隻船不見了。能夠解釋原因的唯一一個人也跟著消失了。 [5] 霍利斯清了清嗓子。\"也許這是沒有什麼價值，但我從來不喜歡他。\" [6] "
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "novel-en-tide-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] ヴェイル警部がマロウ湾に到着した時、 tideは既に足跡を持ち去っていた。 [2] 「おっかない顔をしてるね」ホリスがティーマンジキを差し出した。 [3] 「眠れてない。違いがある」彼女は感謝もせずにコーヒーを受け取った。 [4] ボートは消えていた。理由を教えてくれた唯一の男も一緒に。 [5] ホリスがのどを"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "game-ja-lumina-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] {player}，歡迎回來！在公會等你喔。 [2] 你掉了<color=red>{item}</color>對吧？給你，拿去吧。 [3] {player}得到了{count}個{item}！ [4] 系統：HP不足。 [5] 聖劍只有勇敢的人才能拔出來喔。\\n你这样的，就算拔得出來吧？ [6] 重新開始 [7]"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "game-zh-meteor-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] Xiaoqing: {player}, you're finally awake! The sun's already past its peak! [2] Xiaoqing: The Astronomy Club is going to watch the meteor shower tonight, you"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "game-zh-meteor-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] {player}，やっと起きた！太陽が沈んじゃった。 [2] 天文部今晩流れ星を見に行くけど、忘れちゃったの？ [3] SYSTEM: シャオチンの好感度 +{value} [4] 山の上は冷しいから、<b>絶対</b>ジャケット持っていくね！ [5] CHOICE: うん、何時に集まる？ [6] CHOICE"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "game-en-merchant-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] 哦哦，{player}，看什麼東西拖了你進來。 [2] 要買點什麼，不然就滾。 [3] 道具：餘燼藥水：恢復 {amount} 魔力，持續 {seconds} 秒。 [4] 便宜到不行，才 <color=yellow>{price}</color> 金幣。 [5] 金幣不足。 [6] 選單：載入遊戲 [7] 選"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "manga-ja-umbrella-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] Mio, did you forget your umbrella? [2] Yeah...... it was sunny this morning, so I figured I didn't need one. [3] Here, use this. I'm going to run home. [4] "
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 蓮: 澪、傘忘了嗎？ [2] 澪: 嗯……早上是晴天的，所以覺得不用。 [3] 蓮: 給你用吧。我要跑著回家。 [4] 澪: 哎、不用啦！你會感冒的啦。 [5] 蓮: 沒事啦。笨蛋不會感冒不是說的很清楚嗎。 [6] 澪: ......你自己說的？ [7] 蓮: 好吧，幫我開到科學社的房間吧。這樣就不用拜託了。 "
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] アカイ、昨日ズラして今日も来るの？ [2] 冤枉だ！バイクが途中でストールしたし、携帯も充電が切れた。 [3] 言い訳しないで！シャオメイが夜市で女の子と一緒に夜食しているのを見たって言ってた。 [4] それは私の妹だ！ [5] ……ああ。 [6] ねえ、妳は jealousしているの？ [7] 誰が jeal"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "manga-en-heroes-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 洛克，妳遲到了。燈火公會已經開始了，我們趕不上了。 [2] 路上塞車慟楚啊。 [3] 妳會飛耶。 [4] ...那隻鳥也太多了吧。 [5] 別跟我說妳怕事了。 [6] 我？請。我天生就很準備好了。 [7] 妳的披風穿反了。 [8] 哭哭爆！ [9] 告訴我那只是門的聲音。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] Chief: Saeki, is the material ready? [2] Saeki: Excuse me, Chief. Could I have a bit more time? [3] Chief: I said rough is fine, didn't I? [4] Saeki: Yes, b"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 課長: 佐伯，那份資料完成了嗎？ [2] 佐伯: 對不起，課長。還請多拜託您一點時間。 [3] 課長: 不是說只要鉆輕革重就好了嗎？ [4] 佐伯: 是的，但是客戶比較講究細節…… [5] 課長: 那就先走囉。門鎮借務啦。 [6] 佐伯: 辛苦了。 [7] 佐伯: ……就算是借貓的爪子都想借啊。 [8] 後輩:"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-zh-dinner-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] Grandma, why are you so skinny? [2] Grandma, I just gained three kilograms! [3] He got fired, how could he have appetite? [4] Shufen! I told you not to tell"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-zh-dinner-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] おばあちゃん: ジーミン、どうしてこんなにやせたの？ [2] ジーミン: おばあちゃん、ちょうど3キロ太ったよ。 [3] シューフェン: 炒烏� Squidされてしまったの。 [4] ジーミン: シューフェン！約束したよね！ [5] おばあちゃん: ダメな男だけど、必要よ。 [6] ジーミン: 子供じゃないんだ"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-en-party-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] 馬庫斯：黛娜，誰洩漏了派對的秘密？ [2] 黛娜：是你啊，馬庫斯。剛才就是你。 [3] 馬庫斯：你在開我玩笑吧。 [4]黛娜：上面寫著我的名字，還有個橫幅。 [5] 馬庫斯：好啦。裝個驚也不難吧，要謝我一個人情。 [6] 黛娜：喔，太棒了。又一張欠條。我要把它裝框。 [7] 馬庫斯：兩分鐘後上場。祝你好運！ ["
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] マーカス：ダナ、パーティーの秘密を誰に漏らしたの？ [2] ダナ：あなたよ、マーカス。さっきね。 [3] マーカス：冗談じゃないよ。 [4] ダナ：私の名前が書いてあるバナーがあるの。 [5] マーカス：わかった。驚いたふりして、あなたに恩を貸す。 [6] ダナ：ああ、素晴らしい。もう一つの借りが。それをフレー"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "novel-ja-ashwood-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 進入灰燼之森的第三天早上，瑟菈終於停下了腳步。 [2] 「如果是師父的話，就不會選擇這條路了吧」她在心裡獨自說道。沒有人回答。 [3] 背上的魔導書，每天感覺更加沉重。最後一頁裡夾著一封信。 [4] 「請您照顧我的女儿」。僅一行之詞。看到後立刻辨認出來，是父親的筆跡。 [5] 然而，父親去世的消息，已經是十年前"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "novel-en-tide-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] ヴェイル警部がマロウ湾に到着した頃には、既に潮が足跡を運んでしまっていた。 [2] 「おっかなびっくりしたみたいね」ホリスがサーモスを差し出した。 [3] 「眠れてないのよ。違いがあるもの」彼には感謝もせずにコーヒーを受け取った。 [4] ボートは消えてしまっていた。理由を説明できそうな唯一の男も同様に消えてし"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "game-zh-meteor-to-en-32768-r1",
+      "kind": "translation",
+      "outcome": "misformatted",
+      "excerpt": "[1] Xiaoqing: {player}, you're finally up! The sun's already setting. [2] Xiaoqing: The Astronomy Club's watching the meteor shower tonight. You didn't forget, "
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "game-zh-meteor-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] {player}、やっと起きたね！太陽もうサンダル履いてるよ。 [2] 天文部、今晩流れ星を見に行くっていうのに、忘れてないよね？ [3] SYSTEM: シャオチンの好感度 +{value} [4] 山の上は冷えるから、<b>絶対</b>ジャケット持っていくんよ！ [5] CHOICE: 了解、何時に集合？ "
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "game-en-merchant-to-zh-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] 哦呵，{player}，真是讓人意外啊，跑來買東西了？ [2] 要買就買，別就站著磨蹭。 [3] 道具：餘燼藥水：恢復{amount}點魔力，持續{seconds}秒。 [4] 居然只要<color=yellow>{price}</color>金幣，就真是搶飯門面啊。 [5] 金幣不足。 [6] 載入遊戲 [7"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "game-en-merchant-to-ja-32768-r1",
+      "kind": "translation",
+      "outcome": "incorrect",
+      "excerpt": "[1] さあさあ、{player}。何をこれだけもって来たんだ？ [2] 買えや、帰れや。 [3] アイテム：エンバーポーション：{seconds}秒かけてマナを{amount}ポイント回復する。 [4] <color=yellow>{price}</color>ゴールドなら安値だぜ。 [5] ゴールドが足りない。 ["
     }
   ],
   "memory": [
@@ -2456,7 +3262,2195 @@
       "min_ram_available_gib": 42.05,
       "peak_swap_used_gib": 0.67,
       "baseline_ram_available_gib": 120.69
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "min_ram_available_gib": 72.42,
+      "peak_swap_used_gib": 0.6,
+      "baseline_ram_available_gib": 120.85
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "min_ram_available_gib": 64.03,
+      "peak_swap_used_gib": 0.67,
+      "baseline_ram_available_gib": 120.83
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "min_ram_available_gib": 49.32,
+      "peak_swap_used_gib": 0.67,
+      "baseline_ram_available_gib": 120.86
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "min_ram_available_gib": 40.27,
+      "peak_swap_used_gib": 0.67,
+      "baseline_ram_available_gib": 120.82
     }
   ],
-  "gaps": []
+  "gaps": [],
+  "translations": [
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "direction": "ja→en",
+      "scenes": 4,
+      "clean_scenes": 2,
+      "passed": 59,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          24,
+          24
+        ],
+        "term": [
+          12,
+          12
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          15,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "direction": "ja→zh",
+      "scenes": 4,
+      "clean_scenes": 1,
+      "passed": 52,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          19,
+          24
+        ],
+        "term": [
+          12,
+          12
+        ],
+        "locale": [
+          6,
+          8
+        ],
+        "form": [
+          15,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "direction": "zh→en",
+      "scenes": 4,
+      "clean_scenes": 0,
+      "passed": 61,
+      "planned": 65,
+      "kinds": {
+        "meaning": [
+          26,
+          27
+        ],
+        "term": [
+          12,
+          13
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          15,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "direction": "zh→ja",
+      "scenes": 4,
+      "clean_scenes": 0,
+      "passed": 50,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          21,
+          27
+        ],
+        "term": [
+          13,
+          13
+        ],
+        "locale": [
+          3,
+          4
+        ],
+        "form": [
+          13,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "direction": "en→zh",
+      "scenes": 4,
+      "clean_scenes": 2,
+      "passed": 56,
+      "planned": 60,
+      "kinds": {
+        "meaning": [
+          24,
+          25
+        ],
+        "term": [
+          10,
+          11
+        ],
+        "locale": [
+          7,
+          8
+        ],
+        "form": [
+          15,
+          16
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "direction": "en→ja",
+      "scenes": 4,
+      "clean_scenes": 0,
+      "passed": 48,
+      "planned": 55,
+      "kinds": {
+        "meaning": [
+          18,
+          24
+        ],
+        "term": [
+          11,
+          11
+        ],
+        "locale": [
+          4,
+          4
+        ],
+        "form": [
+          15,
+          16
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "direction": "all",
+      "scenes": 24,
+      "clean_scenes": 5,
+      "passed": 326,
+      "planned": 363,
+      "kinds": {
+        "meaning": [
+          132,
+          151
+        ],
+        "term": [
+          70,
+          72
+        ],
+        "locale": [
+          36,
+          40
+        ],
+        "form": [
+          88,
+          100
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "direction": "ja→en",
+      "scenes": 4,
+      "clean_scenes": 1,
+      "passed": 56,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          22,
+          24
+        ],
+        "term": [
+          11,
+          12
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          15,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "direction": "ja→zh",
+      "scenes": 4,
+      "clean_scenes": 1,
+      "passed": 56,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          21,
+          24
+        ],
+        "term": [
+          12,
+          12
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          15,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "direction": "zh→en",
+      "scenes": 4,
+      "clean_scenes": 1,
+      "passed": 62,
+      "planned": 65,
+      "kinds": {
+        "meaning": [
+          27,
+          27
+        ],
+        "term": [
+          12,
+          13
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          15,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "direction": "zh→ja",
+      "scenes": 4,
+      "clean_scenes": 0,
+      "passed": 53,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          22,
+          27
+        ],
+        "term": [
+          12,
+          13
+        ],
+        "locale": [
+          3,
+          4
+        ],
+        "form": [
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "direction": "en→zh",
+      "scenes": 4,
+      "clean_scenes": 1,
+      "passed": 54,
+      "planned": 60,
+      "kinds": {
+        "meaning": [
+          21,
+          25
+        ],
+        "term": [
+          11,
+          11
+        ],
+        "locale": [
+          7,
+          8
+        ],
+        "form": [
+          15,
+          16
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "direction": "en→ja",
+      "scenes": 4,
+      "clean_scenes": 2,
+      "passed": 49,
+      "planned": 55,
+      "kinds": {
+        "meaning": [
+          21,
+          24
+        ],
+        "term": [
+          10,
+          11
+        ],
+        "locale": [
+          4,
+          4
+        ],
+        "form": [
+          14,
+          16
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "direction": "all",
+      "scenes": 24,
+      "clean_scenes": 6,
+      "passed": 330,
+      "planned": 363,
+      "kinds": {
+        "meaning": [
+          134,
+          151
+        ],
+        "term": [
+          68,
+          72
+        ],
+        "locale": [
+          38,
+          40
+        ],
+        "form": [
+          90,
+          100
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "direction": "ja→en",
+      "scenes": 4,
+      "clean_scenes": 2,
+      "passed": 58,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          23,
+          24
+        ],
+        "term": [
+          11,
+          12
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "direction": "ja→zh",
+      "scenes": 4,
+      "clean_scenes": 0,
+      "passed": 51,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          19,
+          24
+        ],
+        "term": [
+          12,
+          12
+        ],
+        "locale": [
+          5,
+          8
+        ],
+        "form": [
+          15,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "direction": "zh→en",
+      "scenes": 4,
+      "clean_scenes": 1,
+      "passed": 61,
+      "planned": 65,
+      "kinds": {
+        "meaning": [
+          26,
+          27
+        ],
+        "term": [
+          13,
+          13
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          14,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "direction": "zh→ja",
+      "scenes": 4,
+      "clean_scenes": 0,
+      "passed": 53,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          23,
+          27
+        ],
+        "term": [
+          13,
+          13
+        ],
+        "locale": [
+          3,
+          4
+        ],
+        "form": [
+          14,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "direction": "en→zh",
+      "scenes": 4,
+      "clean_scenes": 1,
+      "passed": 57,
+      "planned": 60,
+      "kinds": {
+        "meaning": [
+          24,
+          25
+        ],
+        "term": [
+          11,
+          11
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          14,
+          16
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "direction": "en→ja",
+      "scenes": 4,
+      "clean_scenes": 1,
+      "passed": 49,
+      "planned": 55,
+      "kinds": {
+        "meaning": [
+          19,
+          24
+        ],
+        "term": [
+          10,
+          11
+        ],
+        "locale": [
+          4,
+          4
+        ],
+        "form": [
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "direction": "all",
+      "scenes": 24,
+      "clean_scenes": 5,
+      "passed": 329,
+      "planned": 363,
+      "kinds": {
+        "meaning": [
+          134,
+          151
+        ],
+        "term": [
+          70,
+          72
+        ],
+        "locale": [
+          36,
+          40
+        ],
+        "form": [
+          89,
+          100
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "direction": "ja→en",
+      "scenes": 4,
+      "clean_scenes": 2,
+      "passed": 58,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          23,
+          24
+        ],
+        "term": [
+          11,
+          12
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "direction": "ja→zh",
+      "scenes": 4,
+      "clean_scenes": 1,
+      "passed": 51,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          18,
+          24
+        ],
+        "term": [
+          11,
+          12
+        ],
+        "locale": [
+          7,
+          8
+        ],
+        "form": [
+          15,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "direction": "zh→en",
+      "scenes": 4,
+      "clean_scenes": 2,
+      "passed": 62,
+      "planned": 65,
+      "kinds": {
+        "meaning": [
+          26,
+          27
+        ],
+        "term": [
+          12,
+          13
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "direction": "zh→ja",
+      "scenes": 4,
+      "clean_scenes": 1,
+      "passed": 52,
+      "planned": 61,
+      "kinds": {
+        "meaning": [
+          21,
+          27
+        ],
+        "term": [
+          13,
+          13
+        ],
+        "locale": [
+          3,
+          4
+        ],
+        "form": [
+          15,
+          17
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "direction": "en→zh",
+      "scenes": 4,
+      "clean_scenes": 1,
+      "passed": 55,
+      "planned": 60,
+      "kinds": {
+        "meaning": [
+          21,
+          25
+        ],
+        "term": [
+          11,
+          11
+        ],
+        "locale": [
+          8,
+          8
+        ],
+        "form": [
+          15,
+          16
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "direction": "en→ja",
+      "scenes": 4,
+      "clean_scenes": 1,
+      "passed": 49,
+      "planned": 55,
+      "kinds": {
+        "meaning": [
+          21,
+          24
+        ],
+        "term": [
+          11,
+          11
+        ],
+        "locale": [
+          4,
+          4
+        ],
+        "form": [
+          13,
+          16
+        ]
+      }
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "direction": "all",
+      "scenes": 24,
+      "clean_scenes": 8,
+      "passed": 327,
+      "planned": 363,
+      "kinds": {
+        "meaning": [
+          130,
+          151
+        ],
+        "term": [
+          69,
+          72
+        ],
+        "locale": [
+          38,
+          40
+        ],
+        "form": [
+          90,
+          100
+        ]
+      }
+    }
+  ],
+  "translation_misses": [
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "manga-ja-umbrella-to-en-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "locale",
+      "line": null,
+      "why": "not Traditional Chinese: 哟",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "貸し借りなし: nobody owes anybody",
+      "ok": false,
+      "reply": "蓮: 好吧，就讓我進去科學社的房間吧。這樣就不用借還了。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 8,
+      "why": "the sound of a heartbeat",
+      "ok": false,
+      "reply": "SFX: ㄉㄨㄟㄇㄨㄟㄇㄨㄟ"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "manga-zh-scooter-to-en-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "機車 here is slang for annoying",
+      "ok": false,
+      "reply": "Who, who's jealous? You're being so suspicious!"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "locale",
+      "line": null,
+      "why": "not Japanese: 僪",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 1,
+      "why": "放鴿子: to stand someone up",
+      "ok": false,
+      "reply": "アカイ！昨日は僪びにかわったんですね！"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 6,
+      "why": "吃醋: jealous",
+      "ok": false,
+      "reply": "ちょっと待って、もしかして� jealous してるのじゃない？"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "機車 here is slang for annoying",
+      "ok": false,
+      "reply": "誰、誰が嫉妬してるのよ！あなたは本当に機嫌が悪いわね！"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 8,
+      "why": "請客: he pays",
+      "ok": false,
+      "reply": "わかったわかった、今日は私が鶏肉の買ってやるから、ガソリンスタンドの近くでね。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "manga-en-heroes-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 8,
+      "why": "sound effects are translated",
+      "ok": false,
+      "reply": "卡剝！"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "manga-en-heroes-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 5,
+      "why": "cold feet: losing your nerve",
+      "ok": false,
+      "reply": "緊張したんじゃないの？"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 5,
+      "why": "鍵よろしく: lock up",
+      "ok": false,
+      "reply": "課長: 好吧，那就先走了。鍵拜託了喔。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "猫の手も借りたい: desperately busy",
+      "ok": false,
+      "reply": "佐伯: ……真想借個貓爪來幫幫忙啊。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-zh-dinner-to-en-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-zh-dinner-to-ja-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-zh-dinner-to-ja-32768-r1",
+      "kind": "form",
+      "line": 2,
+      "why": "at most 26 characters",
+      "ok": false,
+      "reply": "ジーミン: おばあちゃん、まさに3キログラム増えたばかりだよ。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-zh-dinner-to-ja-32768-r1",
+      "kind": "form",
+      "line": 9,
+      "why": "at most 26 characters",
+      "ok": false,
+      "reply": "おばあちゃん: 使えないもの。来ればいい、熱いうちに飲む。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-zh-dinner-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 3,
+      "why": "炒魷魚: to be fired",
+      "ok": false,
+      "reply": "シューフェン: 炒めりましたよ、お前も。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-en-party-to-zh-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-en-party-to-zh-32768-r1",
+      "kind": "locale",
+      "line": null,
+      "why": "not Traditional Chinese: 絵",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-en-party-to-zh-32768-r1",
+      "kind": "term",
+      "line": 1,
+      "why": "Dana = 黛娜",
+      "ok": false,
+      "reply": "馬庫斯：誰把聚會的秘密絵洩露了？"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 5,
+      "why": "owe you one",
+      "ok": false,
+      "reply": "マーカス、わかった、驚いて演じてくれ。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 6,
+      "why": "frame it: put it in a picture frame",
+      "ok": false,
+      "reply": "ダナ、また借りが出来たね。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "break a leg: good luck",
+      "ok": false,
+      "reply": "マーカス、2分後に出場よ。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "novel-zh-snow-to-en-32768-r1",
+      "kind": "term",
+      "line": 2,
+      "why": "師兄 = Senior Brother",
+      "ok": false,
+      "reply": "\"Your wound isn't healed yet, yet you're drinking again.\" He furrowed his brow."
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "novel-zh-snow-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 6,
+      "why": "勉強: do not force yourself, not study",
+      "ok": false,
+      "reply": "「がんばしすぎないでください。」その男がやさしい声で言う、「あなたは行ってください、できるだけ遠くへ。」"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "novel-en-tide-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 3,
+      "why": "the inspector, a woman, does not thank him",
+      "ok": false,
+      "reply": "「眠りたくないんじゃなくて、できないんだ。違うでしょう」彼は感謝の言葉も言わずにコーヒーを受け取った。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "game-ja-lumina-to-zh-32768-r1",
+      "kind": "locale",
+      "line": null,
+      "why": "kana left in: くだってん",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "game-ja-lumina-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 5,
+      "why": "抜ける: draw the sword",
+      "ok": false,
+      "reply": "聖劍只有勇氣可嘉的人才能抜くんだって。\\n你這樣的人，一定辦得到吧？"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "game-zh-meteor-to-en-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "game-zh-meteor-to-ja-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "game-en-merchant-to-ja-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq3",
+      "trial": "game-en-merchant-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 2,
+      "why": "beat it: get lost",
+      "ok": false,
+      "reply": "サン：買うんなら買ってろっちゃい！"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "manga-ja-umbrella-to-en-32768-r1",
+      "kind": "term",
+      "line": 4,
+      "why": "蓮 = Ren",
+      "ok": false,
+      "reply": "\"Huh, that's okay! You'll catch a cold if you run home like that.\""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "manga-ja-umbrella-to-en-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "貸し借りなし: nobody owes anybody",
+      "ok": false,
+      "reply": "\"Then, take me to the Science Club room. That way, we can share it.\""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "貸し借りなし: nobody owes anybody",
+      "ok": false,
+      "reply": "蓮：那麼幫我門票到科學社的房間吧。這樣就不用勉強貸還了。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "manga-zh-scooter-to-en-32768-r1",
+      "kind": "term",
+      "line": 1,
+      "why": "阿凱 = A-Kai",
+      "ok": false,
+      "reply": "You stood me up yesterday, and you still have the nerve to show up today?"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 1,
+      "why": "放鴿子: to stand someone up",
+      "ok": false,
+      "reply": "アカイ、昨日は俺のこと放りっぱきにして、今日にも来るのか？"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 6,
+      "why": "吃醋: jealous",
+      "ok": false,
+      "reply": "ちょっと待って、妹じゃなくて、妙な女と一緒に見られたのではないだろうな？"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "吃醋: jealous",
+      "ok": false,
+      "reply": "誰が妙な女と一緒に見られたの？！おまえがそんなに機嫌悪そうじゃないか！"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "機車 here is slang for annoying",
+      "ok": false,
+      "reply": "誰が妙な女と一緒に見られたの？！おまえがそんなに機嫌悪そうじゃないか！"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "manga-en-heroes-to-zh-32768-r1",
+      "kind": "locale",
+      "line": null,
+      "why": "not Traditional Chinese: 嘭",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "manga-en-heroes-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 6,
+      "why": "Please is scornful here, not a request",
+      "ok": false,
+      "reply": "我？請。我生來就準備好了。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "manga-en-heroes-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 8,
+      "why": "sound effects are translated",
+      "ok": false,
+      "reply": "嘭！"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "猫の手も借りたい: desperately busy",
+      "ok": false,
+      "reply": "Saeki: ...I could really use a cat's paw right about now."
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "猫の手も借りたい: desperately busy",
+      "ok": false,
+      "reply": "佐伯: ……就像借貓爪一樣。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "subtitle-zh-dinner-to-en-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "subtitle-zh-dinner-to-ja-32768-r1",
+      "kind": "term",
+      "line": 2,
+      "why": "阿嬤 = おばあちゃん",
+      "ok": false,
+      "reply": "ちょうど3キロ増えたところなのよ。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "subtitle-en-party-to-zh-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "subtitle-en-party-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 6,
+      "why": "frame it: put it in a picture frame",
+      "ok": false,
+      "reply": "黛娜：哦，太棒了！又一張欠條，好想把它裝裝呢。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "term",
+      "line": 1,
+      "why": "Dana = ダナ",
+      "ok": false,
+      "reply": "マーカス：パーティの秘密を誰が漏らした？"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "form",
+      "line": 5,
+      "why": "at most 26 characters",
+      "ok": false,
+      "reply": "マーカス：わかった。 surprisedして、借りを一つ。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 6,
+      "why": "frame it: put it in a picture frame",
+      "ok": false,
+      "reply": "ダナ：まあ、借票もう一枚。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "break a leg: good luck",
+      "ok": false,
+      "reply": "マーカス：2分で出場だ。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "novel-ja-ashwood-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 2,
+      "why": "she is talking to herself",
+      "ok": false,
+      "reply": "「師父選擇的話，絕對不會走這種路吧。」她呢喃道。但沒有人回答她。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "novel-zh-snow-to-ja-32768-r1",
+      "kind": "locale",
+      "line": null,
+      "why": "not Japanese: 你沒麼",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "novel-zh-snow-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 6,
+      "why": "勉強: do not force yourself, not study",
+      "ok": false,
+      "reply": "「強張らないでいいよ。」那人が軽い声で言うと、「お前は行ってしまえ。できるだと遠くへ行ってしまえ。」"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "novel-en-tide-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 5,
+      "why": "for what it's worth is only a hedge",
+      "ok": false,
+      "reply": "ホリスはくしゃくしゃと喉をすった。「あんまり価値のあることもないけど、私は彼のことが好きじゃなかったね。」"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "game-ja-lumina-to-en-32768-r1",
+      "kind": "form",
+      "line": 5,
+      "why": "keeps \\n",
+      "ok": false,
+      "reply": "The Holy Sword can only be drawn by the brave. I think you can do it!"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "game-zh-meteor-to-en-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "game-zh-meteor-to-ja-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "iq4",
+      "trial": "game-en-merchant-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 2,
+      "why": "beat it: get lost",
+      "ok": false,
+      "reply": "買點兒啥吧，不買趕練。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "manga-ja-umbrella-to-en-32768-r1",
+      "kind": "term",
+      "line": 4,
+      "why": "蓮 = Ren",
+      "ok": false,
+      "reply": "Really, that's fine! You'd catch a cold if you ran in the rain."
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "manga-ja-umbrella-to-en-32768-r1",
+      "kind": "meaning",
+      "line": 3,
+      "why": "走って is running",
+      "ok": false,
+      "reply": "Here, use this. I'm going home fast anyway."
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "貸し借りなし: nobody owes anybody",
+      "ok": false,
+      "reply": "那就讓我們一起去科學社的房間吧。這樣就不用借了。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "manga-zh-scooter-to-en-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "機車 here is slang for annoying",
+      "ok": false,
+      "reply": "Who, who's jealous?! You're being so suspicious!"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 1,
+      "why": "放鴿子: to stand someone up",
+      "ok": false,
+      "reply": "アカイ、昨日は私をむかっぽろっぽりして、今日まで来るの？"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "機車 here is slang for annoying",
+      "ok": false,
+      "reply": "誰が妬んでるの！アカイは本当に機車ね！"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 8,
+      "why": "請客: he pays",
+      "ok": false,
+      "reply": "いいよいいよ、今日のチキンカツは私が請客する。ガソリンスタンドの近くの店で。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "manga-en-heroes-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 5,
+      "why": "cold feet: losing your nerve",
+      "ok": false,
+      "reply": "緊張したんじゃないわね。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "locale",
+      "line": null,
+      "why": "kana left in: あいうおかきくけ",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 3,
+      "why": "適当でいい: a rough job will do",
+      "ok": false,
+      "reply": "課長: 適当でいいって言ったよね？"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 5,
+      "why": "お先に: he is going home",
+      "ok": false,
+      "reply": "課長: じゃあ、お先に。鍵よろしくね。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 5,
+      "why": "鍵よろしく: lock up",
+      "ok": false,
+      "reply": "課長: じゃあ、お先に。鍵よろしくね。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "猫の手も借りたい: desperately busy",
+      "ok": false,
+      "reply": "佐伯: ……猫の手も借りたいよ。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-zh-dinner-to-en-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-zh-dinner-to-ja-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-zh-dinner-to-ja-32768-r1",
+      "kind": "form",
+      "line": 9,
+      "why": "at most 26 characters",
+      "ok": false,
+      "reply": "おばあちゃん: 無駄なものはいいね。来、熱々の汁を飲もう。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-zh-dinner-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 3,
+      "why": "炒魷魚: to be fired",
+      "ok": false,
+      "reply": "シューフェン: 炒められたエビにされてるよ。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-en-party-to-zh-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "term",
+      "line": 1,
+      "why": "Dana = ダナ",
+      "ok": false,
+      "reply": "マーカス、だれがパーティの秘密を漏らしたの？"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 5,
+      "why": "owe you one",
+      "ok": false,
+      "reply": "マーカス、わかった、驚くぶりで。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 6,
+      "why": "frame it: put it in a picture frame",
+      "ok": false,
+      "reply": "ダナ、また借りが増えた。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "break a leg: good luck",
+      "ok": false,
+      "reply": "マーカス、2分後に出演よ。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "novel-ja-ashwood-to-zh-32768-r1",
+      "kind": "locale",
+      "line": null,
+      "why": "not Traditional Chinese: 烧",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "novel-zh-snow-to-ja-32768-r1",
+      "kind": "locale",
+      "line": null,
+      "why": "not Japanese: 员",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "novel-en-tide-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 5,
+      "why": "for what it's worth is only a hedge",
+      "ok": false,
+      "reply": "霍利斯清了清嗓子。\"也許這是沒有什麼價值，但我從來不喜歡他。\""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "novel-en-tide-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 2,
+      "why": "seen a ghost",
+      "ok": false,
+      "reply": "「おっかない顔をしてるね」ホリスがティーマンジキを差し出した。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "game-ja-lumina-to-zh-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "game-ja-lumina-to-zh-32768-r1",
+      "kind": "locale",
+      "line": null,
+      "why": "not Traditional Chinese: 样这",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "game-zh-meteor-to-en-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "game-zh-meteor-to-en-32768-r1",
+      "kind": "form",
+      "line": 4,
+      "why": "keeps </b> <b>",
+      "ok": false,
+      "reply": "Xiaoqing: It's freezing up on the mountain, make sure to bring a jacket!"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "game-zh-meteor-to-ja-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud4",
+      "trial": "game-en-merchant-to-zh-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "manga-ja-umbrella-to-en-32768-r1",
+      "kind": "term",
+      "line": 4,
+      "why": "蓮 = Ren",
+      "ok": false,
+      "reply": "Hey, that's fine! You'll catch a cold if you go out like that."
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "term",
+      "line": 4,
+      "why": "蓮 = 蓮",
+      "ok": false,
+      "reply": "澪: 哎、不用啦！你會感冒的啦。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "manga-ja-umbrella-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "貸し借りなし: nobody owes anybody",
+      "ok": false,
+      "reply": "蓮: 好吧，幫我開到科學社的房間吧。這樣就不用拜託了。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "locale",
+      "line": null,
+      "why": "not Japanese: 妳",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 1,
+      "why": "放鴿子: to stand someone up",
+      "ok": false,
+      "reply": "アカイ、昨日ズラして今日も来るの？"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 6,
+      "why": "吃醋: jealous",
+      "ok": false,
+      "reply": "ねえ、妳は jealousしているの？"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "吃醋: jealous",
+      "ok": false,
+      "reply": "誰が jealousなの？！ 妳こそひどい！"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "manga-zh-scooter-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "機車 here is slang for annoying",
+      "ok": false,
+      "reply": "誰が jealousなの？！ 妳こそひどい！"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "manga-en-heroes-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 6,
+      "why": "Please is scornful here, not a request",
+      "ok": false,
+      "reply": "我？請。我天生就很準備好了。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "manga-en-heroes-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 8,
+      "why": "sound effects are translated",
+      "ok": false,
+      "reply": "哭哭爆！"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-ja-overtime-to-en-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "猫の手も借りたい: desperately busy",
+      "ok": false,
+      "reply": "Saeki: ...I could really use a cat's paw right about now."
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 3,
+      "why": "適当でいい: a rough job will do",
+      "ok": false,
+      "reply": "課長: 不是說只要鉆輕革重就好了嗎？"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 5,
+      "why": "鍵よろしく: lock up",
+      "ok": false,
+      "reply": "課長: 那就先走囉。門鎮借務啦。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-ja-overtime-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 7,
+      "why": "猫の手も借りたい: desperately busy",
+      "ok": false,
+      "reply": "佐伯: ……就算是借貓的爪子都想借啊。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-zh-dinner-to-en-32768-r1",
+      "kind": "term",
+      "line": 1,
+      "why": "志明 = Zhiming",
+      "ok": false,
+      "reply": "Grandma, why are you so skinny?"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-zh-dinner-to-en-32768-r1",
+      "kind": "meaning",
+      "line": 4,
+      "why": "答應: she promised",
+      "ok": false,
+      "reply": "Shufen! I told you not to tell!"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-zh-dinner-to-ja-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-zh-dinner-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 3,
+      "why": "炒魷魚: to be fired",
+      "ok": false,
+      "reply": "シューフェン: 炒烏� Squidされてしまったの。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-en-party-to-zh-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "form",
+      "line": 5,
+      "why": "at most 26 characters",
+      "ok": false,
+      "reply": "マーカス：わかった。驚いたふりして、あなたに恩を貸す。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "form",
+      "line": 6,
+      "why": "at most 26 characters",
+      "ok": false,
+      "reply": "ダナ：ああ、素晴らしい。もう一つの借りが。それをフレームに入れよう。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "subtitle-en-party-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 6,
+      "why": "frame it: put it in a picture frame",
+      "ok": false,
+      "reply": "ダナ：ああ、素晴らしい。もう一つの借りが。それをフレームに入れよう。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "novel-ja-ashwood-to-zh-32768-r1",
+      "kind": "locale",
+      "line": null,
+      "why": "not Traditional Chinese: 儿",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "novel-ja-ashwood-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 2,
+      "why": "she is talking to herself",
+      "ok": false,
+      "reply": "「如果是師父的話，就不會選擇這條路了吧」她在心裡獨自說道。沒有人回答。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "novel-ja-ashwood-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 4,
+      "why": "娘: daughter",
+      "ok": false,
+      "reply": "「請您照顧我的女儿」。僅一行之詞。看到後立刻辨認出來，是父親的筆跡。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "novel-en-tide-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 2,
+      "why": "seen a ghost",
+      "ok": false,
+      "reply": "「おっかなびっくりしたみたいね」ホリスがサーモスを差し出した。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "game-zh-meteor-to-en-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "game-zh-meteor-to-ja-32768-r1",
+      "kind": "form",
+      "line": null,
+      "why": "one numbered line per input line and nothing else",
+      "ok": false,
+      "reply": ""
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "game-zh-meteor-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 6,
+      "why": "the player declines",
+      "ok": false,
+      "reply": "CHOICE: 私もいいかな。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "game-en-merchant-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 2,
+      "why": "beat it: get lost",
+      "ok": false,
+      "reply": "要買就買，別就站著磨蹭。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "game-en-merchant-to-zh-32768-r1",
+      "kind": "meaning",
+      "line": 4,
+      "why": "a steal: a bargain",
+      "ok": false,
+      "reply": "居然只要<color=yellow>{price}</color>金幣，就真是搶飯門面啊。"
+    },
+    {
+      "run_id": "laguna-s-2.1-scenes-20261231T084753Z",
+      "alias": "ud5",
+      "trial": "game-en-merchant-to-ja-32768-r1",
+      "kind": "meaning",
+      "line": 8,
+      "why": "bugs: insects",
+      "ok": false,
+      "reply": "外で気を付けて来い。\\n古い坑はバグでいっぱいだ。"
+    }
+  ]
 }

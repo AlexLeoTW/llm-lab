@@ -72,10 +72,13 @@ description = "Finalists on harder work: 15 long generated coding tasks."
 candidates = ["iq3", "iq4", "ud4", "ud5"]
 blocks = [{ cases = "coding-hard", contexts = [65536], output = 40960, params = { count = 1, levels = [4, 5, 6] } }]
 
-# The scenes suite of roles/fan-translation, to choose which quant enters that comparison.
-# Review all four in one run: blind scores compare only within a run.
+# The scenes suite of roles/fan-translation, to choose which quant enters that comparison. None did.
 # top_p is the role's, not Poolside's.
 [suites.scenes]
 description = "Quant choice for the fan-translation role: 12 scenes with a glossary, each translated into the two other languages."
 candidates = ["iq3", "iq4", "ud4", "ud5"]
 blocks = [{ cases = "translate", contexts = [32768], output = 16384, options = { top_p = 0.95 } }]
+
+# The coding runs only: translation scenes would be added to the same totals.
+[report]
+summary_runs = ["laguna-s-2.1-quick-20261230T044021Z", "laguna-s-2.1-quick-20261230T172928Z", "laguna-s-2.1-full-20261230T175925Z", "laguna-s-2.1-long-20261230T194417Z", "laguna-s-2.1-hard-20261230T210621Z"]
