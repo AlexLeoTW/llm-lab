@@ -1,0 +1,1430 @@
+{
+  "family": "qwen3.8-27b",
+  "grader_version": 4,
+  "candidate_order": [
+    "q4",
+    "q8",
+    "ud4"
+  ],
+  "candidates": {
+    "q4": {
+      "label": "Ollama Q4_K_M (MTP)",
+      "tag": "qwen3.8:27b-mtp-q4_K_M",
+      "digests": [
+        "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643"
+      ],
+      "size_gb": 17.74
+    },
+    "q8": {
+      "label": "Ollama Q8_0 (MTP)",
+      "tag": "qwen3.8:27b-mtp-q8_0",
+      "digests": [
+        "8a15828773037bdbb79b103ca20344c67a05251521b918a534c135ca76f1f04d"
+      ],
+      "size_gb": 29.98
+    },
+    "ud4": {
+      "label": "Unsloth UD-Q4_K_XL",
+      "tag": "qwen3.8:27b-ud-q4-k-xl",
+      "digests": [
+        "b7ded84c5c5ecb5f47024fc6382651c03d77192a781c5455406c8e6d44956eba"
+      ],
+      "size_gb": 17.66
+    }
+  },
+  "runs": [
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "suite": "quick",
+      "status": "complete",
+      "started_at": "2026-12-31T18:12:48.279061+00:00",
+      "finished_at": "2026-12-31T18:25:21.255662+00:00",
+      "schema": 2,
+      "grader_version_at_run": 4,
+      "commit": "e5a4198c0b09649121ded75bb5e63fcae176f6d5",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.3.0-23-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128798004,
+          "ram_available_kib": 126058564,
+          "swap_total_kib": 14061564,
+          "swap_used_kib": 423012
+        }
+      },
+      "think": "xhigh",
+      "models": [
+        "q4",
+        "q8",
+        "ud4"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        32768
+      ],
+      "trials_per_model": 9,
+      "planned": 27,
+      "recorded": 27,
+      "archive": "qwen3.8-27b-quick-20261231T181248Z.tar.gz",
+      "sha256": "bb6af3018f80a2525edd42cdd1eac98f2976332c38d7d9eb8a93ade2d6ffa938",
+      "checksum_ok": true
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "suite": "draft",
+      "status": "complete",
+      "started_at": "2026-12-31T18:26:21.835315+00:00",
+      "finished_at": "2026-12-31T18:34:41.975571+00:00",
+      "schema": 2,
+      "grader_version_at_run": 4,
+      "commit": "e5a4198c0b09649121ded75bb5e63fcae176f6d5",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.3.0-23-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128798004,
+          "ram_available_kib": 126140220,
+          "swap_total_kib": 14061564,
+          "swap_used_kib": 422996
+        }
+      },
+      "think": "xhigh",
+      "models": [
+        "q4",
+        "q8",
+        "ud4"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        32768
+      ],
+      "trials_per_model": 9,
+      "planned": 27,
+      "recorded": 27,
+      "archive": "qwen3.8-27b-draft-20261231T182621Z.tar.gz",
+      "sha256": "ae049845c938f9c89f866b346b10e0733a788bf782bfd7562afcaceb1f49bb29",
+      "checksum_ok": true
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "suite": "hard",
+      "status": "complete",
+      "started_at": "2026-12-31T18:35:20.205781+00:00",
+      "finished_at": "2027-01-01T04:11:17.889712+00:00",
+      "schema": 2,
+      "grader_version_at_run": 4,
+      "commit": "e5a4198c0b09649121ded75bb5e63fcae176f6d5",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.3.0-23-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128798004,
+          "ram_available_kib": 126153356,
+          "swap_total_kib": 14061564,
+          "swap_used_kib": 422964
+        }
+      },
+      "think": "xhigh",
+      "models": [
+        "q4",
+        "q8",
+        "ud4"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        65536
+      ],
+      "trials_per_model": 15,
+      "planned": 45,
+      "recorded": 45,
+      "archive": "qwen3.8-27b-hard-20261231T183520Z.tar.gz",
+      "sha256": "eb338ebb951b6c17634e989b018c77ffda3bca353f01991b1526cc158d4f682b",
+      "checksum_ok": true
+    },
+    {
+      "run_id": "qwen3.8-27b-long-20270101T041156Z",
+      "suite": "long",
+      "status": "complete",
+      "started_at": "2027-01-01T04:11:56.878083+00:00",
+      "finished_at": "2027-01-01T05:28:33.256239+00:00",
+      "schema": 2,
+      "grader_version_at_run": 4,
+      "commit": "e5a4198c0b09649121ded75bb5e63fcae176f6d5",
+      "runner_hostname": "Hercules",
+      "ollama_hostname": "Hercules",
+      "ollama_version": "0.40.25",
+      "image": "ollama/ollama:latest sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d",
+      "server_env": {
+        "AMD_VULKAN_ICD": "RADV",
+        "OLLAMA_KEEP_ALIVE": "2h",
+        "OLLAMA_FLASH_ATTENTION": "1",
+        "OLLAMA_KV_CACHE_TYPE": "q8_0",
+        "OLLAMA_LOAD_TIMEOUT": "15m",
+        "OLLAMA_VULKAN": "1",
+        "OLLAMA_CONTEXT_LENGTH": "32768",
+        "OLLAMA_HOST": "0.0.0.0:11434",
+        "OLLAMA_IGPU_ENABLE": "1"
+      },
+      "hardware": {
+        "system": "Linux",
+        "kernel": "7.3.0-23-generic",
+        "machine": "x86_64",
+        "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+        "memory": {
+          "ram_total_kib": 128798004,
+          "ram_available_kib": 126159048,
+          "swap_total_kib": 14061564,
+          "swap_used_kib": 422792
+        }
+      },
+      "think": "xhigh",
+      "models": [
+        "q4",
+        "q8",
+        "ud4"
+      ],
+      "legacy_args": null,
+      "benchmark_revision": null,
+      "contexts": [
+        262144
+      ],
+      "trials_per_model": 1,
+      "planned": 3,
+      "recorded": 3,
+      "archive": "qwen3.8-27b-long-20270101T041156Z.tar.gz",
+      "sha256": "c7ef5b662986a2b1562b25f6a923ffe63fb4b1072fe057948f1501016de2b116",
+      "checksum_ok": true
+    }
+  ],
+  "summary": {
+    "Hercules": {
+      "speed_rows": [
+        [
+          "qwen3.8-27b-draft-20261231T182621Z",
+          "scored",
+          "q4",
+          32768
+        ],
+        [
+          "qwen3.8-27b-draft-20261231T182621Z",
+          "scored",
+          "q8",
+          32768
+        ],
+        [
+          "qwen3.8-27b-draft-20261231T182621Z",
+          "scored",
+          "ud4",
+          32768
+        ],
+        [
+          "qwen3.8-27b-hard-20261231T183520Z",
+          "scored",
+          "q4",
+          65536
+        ],
+        [
+          "qwen3.8-27b-hard-20261231T183520Z",
+          "scored",
+          "q8",
+          65536
+        ],
+        [
+          "qwen3.8-27b-hard-20261231T183520Z",
+          "scored",
+          "ud4",
+          65536
+        ],
+        [
+          "qwen3.8-27b-long-20270101T041156Z",
+          "scored",
+          "q4",
+          262144
+        ],
+        [
+          "qwen3.8-27b-long-20270101T041156Z",
+          "scored",
+          "q8",
+          262144
+        ],
+        [
+          "qwen3.8-27b-long-20270101T041156Z",
+          "scored",
+          "ud4",
+          262144
+        ]
+      ],
+      "contexts": [
+        32768,
+        65536,
+        262144
+      ],
+      "reference_context": 262144,
+      "by_context": {
+        "32768": {
+          "decode_tps": {
+            "best": "ud4",
+            "values": {
+              "q4": 26.36,
+              "q8": 18.66,
+              "ud4": 28.21
+            },
+            "delta_pct_vs_best": {
+              "q4": -6.6,
+              "q8": -33.9,
+              "ud4": 0.0
+            }
+          },
+          "prefill_tps": {
+            "best": "ud4",
+            "values": {
+              "q4": 198.71,
+              "q8": 200.89,
+              "ud4": 202.05
+            },
+            "delta_pct_vs_best": {
+              "q4": -1.7,
+              "q8": -0.6,
+              "ud4": 0.0
+            }
+          },
+          "wall_s": {
+            "best": "q4",
+            "values": {
+              "q4": 10.11,
+              "q8": 17.81,
+              "ud4": 10.72
+            },
+            "delta_pct_vs_best": {
+              "q4": 0.0,
+              "q8": 76.2,
+              "ud4": 6.0
+            }
+          }
+        },
+        "65536": {
+          "decode_tps": {
+            "best": "ud4",
+            "values": {
+              "q4": 28.04,
+              "q8": 20.46,
+              "ud4": 28.46
+            },
+            "delta_pct_vs_best": {
+              "q4": -1.5,
+              "q8": -28.1,
+              "ud4": 0.0
+            }
+          },
+          "prefill_tps": {
+            "best": "q8",
+            "values": {
+              "q4": 310.03,
+              "q8": 324.86,
+              "ud4": 309.78
+            },
+            "delta_pct_vs_best": {
+              "q4": -4.6,
+              "q8": 0.0,
+              "ud4": -4.6
+            }
+          },
+          "wall_s": {
+            "best": "ud4",
+            "values": {
+              "q4": 609.95,
+              "q8": 741.97,
+              "ud4": 450.33
+            },
+            "delta_pct_vs_best": {
+              "q4": 35.4,
+              "q8": 64.8,
+              "ud4": 0.0
+            }
+          }
+        },
+        "262144": {
+          "decode_tps": {
+            "best": "ud4",
+            "values": {
+              "q4": 10.06,
+              "q8": 9.94,
+              "ud4": 10.07
+            },
+            "delta_pct_vs_best": {
+              "q4": -0.1,
+              "q8": -1.3,
+              "ud4": 0.0
+            }
+          },
+          "prefill_tps": {
+            "best": "q8",
+            "values": {
+              "q4": 149.16,
+              "q8": 155.15,
+              "ud4": 149.34
+            },
+            "delta_pct_vs_best": {
+              "q4": -3.9,
+              "q8": 0.0,
+              "ud4": -3.7
+            }
+          },
+          "wall_s": {
+            "best": "q8",
+            "values": {
+              "q4": 1552.27,
+              "q8": 1489.2,
+              "ud4": 1554.31
+            },
+            "delta_pct_vs_best": {
+              "q4": 4.2,
+              "q8": 0.0,
+              "ud4": 4.4
+            }
+          }
+        }
+      },
+      "quality_totals": {
+        "q4": {
+          "passed": 27,
+          "planned": 34,
+          "pass_pct": 79.4
+        },
+        "q8": {
+          "passed": 29,
+          "planned": 34,
+          "pass_pct": 85.3
+        },
+        "ud4": {
+          "passed": 30,
+          "planned": 34,
+          "pass_pct": 88.2
+        }
+      },
+      "min_ram_available_gib": {
+        "q4": 90.92,
+        "q8": 79.79,
+        "ud4": 91.15
+      },
+      "pareto_front": [
+        "ud4"
+      ],
+      "speed_source": "scored",
+      "aliases": [
+        "q4",
+        "q8",
+        "ud4"
+      ],
+      "runs": [
+        "qwen3.8-27b-quick-20261231T181248Z",
+        "qwen3.8-27b-draft-20261231T182621Z",
+        "qwen3.8-27b-hard-20261231T183520Z",
+        "qwen3.8-27b-long-20270101T041156Z"
+      ]
+    }
+  },
+  "speed": [
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "alias": "q4",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 9,
+      "responses": 9,
+      "input_tokens": 118,
+      "output_tokens": 270,
+      "prefill_tps": 215.0,
+      "decode_tps": 12.86,
+      "load_s": 0.0,
+      "wall_s": 24.28,
+      "allocated_context": 32768,
+      "gpu_pct": 100.0,
+      "vram_gib": 16.54
+    },
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "alias": "q8",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 9,
+      "responses": 9,
+      "input_tokens": 118,
+      "output_tokens": 221,
+      "prefill_tps": 202.15,
+      "decode_tps": 7.84,
+      "load_s": 0.0,
+      "wall_s": 28.8,
+      "allocated_context": 32768,
+      "gpu_pct": 100.0,
+      "vram_gib": 27.17
+    },
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "alias": "ud4",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 9,
+      "responses": 9,
+      "input_tokens": 118,
+      "output_tokens": 230,
+      "prefill_tps": 214.47,
+      "decode_tps": 12.3,
+      "load_s": 0.0,
+      "wall_s": 22.47,
+      "allocated_context": 32768,
+      "gpu_pct": 100.0,
+      "vram_gib": 16.98
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "alias": "q4",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 9,
+      "responses": 9,
+      "input_tokens": 118,
+      "output_tokens": 249,
+      "prefill_tps": 198.71,
+      "decode_tps": 26.36,
+      "load_s": 0.0,
+      "wall_s": 10.11,
+      "allocated_context": 32768,
+      "gpu_pct": 100.0,
+      "vram_gib": 15.88
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "alias": "q8",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 9,
+      "responses": 9,
+      "input_tokens": 118,
+      "output_tokens": 203,
+      "prefill_tps": 200.89,
+      "decode_tps": 18.66,
+      "load_s": 0.0,
+      "wall_s": 17.81,
+      "allocated_context": 32768,
+      "gpu_pct": 100.0,
+      "vram_gib": 26.69
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "alias": "ud4",
+      "kind": "scored",
+      "context": 32768,
+      "planned": 9,
+      "responses": 9,
+      "input_tokens": 118,
+      "output_tokens": 209,
+      "prefill_tps": 202.05,
+      "decode_tps": 28.21,
+      "load_s": 0.0,
+      "wall_s": 10.72,
+      "allocated_context": 32768,
+      "gpu_pct": 100.0,
+      "vram_gib": 16.41
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "q4",
+      "kind": "scored",
+      "context": 65536,
+      "planned": 15,
+      "responses": 15,
+      "input_tokens": 1153,
+      "output_tokens": 16111,
+      "prefill_tps": 310.03,
+      "decode_tps": 28.04,
+      "load_s": 0.0,
+      "wall_s": 609.95,
+      "allocated_context": 65536,
+      "gpu_pct": 100.0,
+      "vram_gib": 16.48
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "q8",
+      "kind": "scored",
+      "context": 65536,
+      "planned": 15,
+      "responses": 15,
+      "input_tokens": 1153,
+      "output_tokens": 15120,
+      "prefill_tps": 324.86,
+      "decode_tps": 20.46,
+      "load_s": 0.0,
+      "wall_s": 741.97,
+      "allocated_context": 65536,
+      "gpu_pct": 100.0,
+      "vram_gib": 27.28
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "ud4",
+      "kind": "scored",
+      "context": 65536,
+      "planned": 15,
+      "responses": 15,
+      "input_tokens": 1153,
+      "output_tokens": 13086,
+      "prefill_tps": 309.78,
+      "decode_tps": 28.46,
+      "load_s": 0.0,
+      "wall_s": 450.33,
+      "allocated_context": 65536,
+      "gpu_pct": 100.0,
+      "vram_gib": 17.0
+    },
+    {
+      "run_id": "qwen3.8-27b-long-20270101T041156Z",
+      "alias": "q4",
+      "kind": "scored",
+      "context": 262144,
+      "planned": 1,
+      "responses": 1,
+      "input_tokens": 228201,
+      "output_tokens": 173,
+      "prefill_tps": 149.16,
+      "decode_tps": 10.06,
+      "load_s": 4.74,
+      "wall_s": 1552.27,
+      "allocated_context": 262144,
+      "gpu_pct": 100.0,
+      "vram_gib": 16.81
+    },
+    {
+      "run_id": "qwen3.8-27b-long-20270101T041156Z",
+      "alias": "q8",
+      "kind": "scored",
+      "context": 262144,
+      "planned": 1,
+      "responses": 1,
+      "input_tokens": 228201,
+      "output_tokens": 106,
+      "prefill_tps": 155.15,
+      "decode_tps": 9.94,
+      "load_s": 7.31,
+      "wall_s": 1489.2,
+      "allocated_context": 262144,
+      "gpu_pct": 100.0,
+      "vram_gib": 27.61
+    },
+    {
+      "run_id": "qwen3.8-27b-long-20270101T041156Z",
+      "alias": "ud4",
+      "kind": "scored",
+      "context": 262144,
+      "planned": 1,
+      "responses": 1,
+      "input_tokens": 228201,
+      "output_tokens": 205,
+      "prefill_tps": 149.34,
+      "decode_tps": 10.07,
+      "load_s": 5.52,
+      "wall_s": 1554.31,
+      "allocated_context": 262144,
+      "gpu_pct": 100.0,
+      "vram_gib": 17.33
+    }
+  ],
+  "quality": [
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "alias": "q4",
+      "kind": "coding",
+      "planned": 5,
+      "passed": 5,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 26.62
+    },
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "alias": "q4",
+      "kind": "reasoning",
+      "planned": 2,
+      "passed": 2,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 22.65
+    },
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "alias": "q4",
+      "kind": "tool",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 7.78
+    },
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "alias": "q4",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 32.17
+    },
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "alias": "q8",
+      "kind": "coding",
+      "planned": 5,
+      "passed": 5,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 40.55
+    },
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "alias": "q8",
+      "kind": "reasoning",
+      "planned": 2,
+      "passed": 2,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 33.22
+    },
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "alias": "q8",
+      "kind": "tool",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 12.68
+    },
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "alias": "q8",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 25.27
+    },
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "alias": "ud4",
+      "kind": "coding",
+      "planned": 5,
+      "passed": 5,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 19.27
+    },
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "alias": "ud4",
+      "kind": "reasoning",
+      "planned": 2,
+      "passed": 2,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 24.38
+    },
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "alias": "ud4",
+      "kind": "tool",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 7.91
+    },
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "alias": "ud4",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 22.47
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "alias": "q4",
+      "kind": "coding",
+      "planned": 5,
+      "passed": 5,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 24.26
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "alias": "q4",
+      "kind": "reasoning",
+      "planned": 2,
+      "passed": 2,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 10.04
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "alias": "q4",
+      "kind": "tool",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 5.54
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "alias": "q4",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 17.77
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "alias": "q8",
+      "kind": "coding",
+      "planned": 5,
+      "passed": 5,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 21.49
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "alias": "q8",
+      "kind": "reasoning",
+      "planned": 2,
+      "passed": 2,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 10.61
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "alias": "q8",
+      "kind": "tool",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 4.63
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "alias": "q8",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 20.54
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "alias": "ud4",
+      "kind": "coding",
+      "planned": 5,
+      "passed": 5,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 23.45
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "alias": "ud4",
+      "kind": "reasoning",
+      "planned": 2,
+      "passed": 2,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 9.38
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "alias": "ud4",
+      "kind": "tool",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 4.29
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "alias": "ud4",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 17.9
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "q4",
+      "kind": "coding",
+      "planned": 15,
+      "passed": 8,
+      "misformatted": 0,
+      "incorrect": 5,
+      "malformed": 0,
+      "truncated": 2,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 519.75
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "q8",
+      "kind": "coding",
+      "planned": 15,
+      "passed": 10,
+      "misformatted": 0,
+      "incorrect": 2,
+      "malformed": 0,
+      "truncated": 3,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 618.49
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "ud4",
+      "kind": "coding",
+      "planned": 15,
+      "passed": 11,
+      "misformatted": 0,
+      "incorrect": 1,
+      "malformed": 0,
+      "truncated": 3,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 371.06
+    },
+    {
+      "run_id": "qwen3.8-27b-long-20270101T041156Z",
+      "alias": "q4",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 1552.27
+    },
+    {
+      "run_id": "qwen3.8-27b-long-20270101T041156Z",
+      "alias": "q8",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 1489.2
+    },
+    {
+      "run_id": "qwen3.8-27b-long-20270101T041156Z",
+      "alias": "ud4",
+      "kind": "retrieval",
+      "planned": 1,
+      "passed": 1,
+      "misformatted": 0,
+      "incorrect": 0,
+      "malformed": 0,
+      "truncated": 0,
+      "request_error": 0,
+      "missing": 0,
+      "median_correct_wall_s": 1554.31
+    }
+  ],
+  "comparisons": [
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "alias": "q4",
+      "reference": "q8",
+      "tasks": 9,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 0,
+      "difference_points": 0.0,
+      "ci95_points": [
+        -25.2,
+        25.2
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "alias": "ud4",
+      "reference": "q8",
+      "tasks": 9,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 0,
+      "difference_points": 0.0,
+      "ci95_points": [
+        -25.2,
+        25.2
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "alias": "q4",
+      "reference": "q8",
+      "tasks": 9,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 0,
+      "difference_points": 0.0,
+      "ci95_points": [
+        -25.2,
+        25.2
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "alias": "ud4",
+      "reference": "q8",
+      "tasks": 9,
+      "skipped_trials": 0,
+      "pass_pct": 100.0,
+      "reference_pass_pct": 100.0,
+      "tasks_better": 0,
+      "tasks_worse": 0,
+      "difference_points": 0.0,
+      "ci95_points": [
+        -25.2,
+        25.2
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "q4",
+      "reference": "q8",
+      "tasks": 15,
+      "skipped_trials": 0,
+      "pass_pct": 53.3,
+      "reference_pass_pct": 66.7,
+      "tasks_better": 1,
+      "tasks_worse": 3,
+      "difference_points": -13.3,
+      "ci95_points": [
+        -39.4,
+        15.9
+      ],
+      "verdict": "no measurable difference"
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "ud4",
+      "reference": "q8",
+      "tasks": 15,
+      "skipped_trials": 0,
+      "pass_pct": 73.3,
+      "reference_pass_pct": 66.7,
+      "tasks_better": 3,
+      "tasks_worse": 2,
+      "difference_points": 6.7,
+      "ci95_points": [
+        -24.5,
+        36.3
+      ],
+      "verdict": "no measurable difference"
+    }
+  ],
+  "failures": [
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "q4",
+      "trial": "trace-l4-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[-588, [], [[0, 192], [1, 86], [2, 103], [3, 42], [4, 177]]]"
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "q4",
+      "trial": "schedule-l5-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[7, 36, 54, 5, 60, 24, 41, 50, 56, 44, 52, 48, 23, 26, 48, 58, 13, 21, 36, 21, 21, 8, 5, 9, 50, 33, 29, 14, 13, 29, 51, 12, 31, 55, 30, 41, 36, 32, 45, 15]"
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "q4",
+      "trial": "imports-l5-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[44,25,88,53]"
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "q4",
+      "trial": "trace-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "q4",
+      "trial": "edits-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "q4",
+      "trial": "sql-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[[\"west\",11,10,765],[\"north\",10,8,610],[\"east\",7,7,520],[\"central\",7,5,315],[\"south\",3,3,220]]"
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "q4",
+      "trial": "imports-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[55,18,92,92]"
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "q8",
+      "trial": "trace-l4-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[254, [45], [[0, 28], [1, 35], [2, 10], [3, 76], [4, 91]]]"
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "q8",
+      "trial": "trace-l5-01-65536-r1",
+      "kind": "coding",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "q8",
+      "trial": "imports-l5-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[44,25,88,44]"
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "q8",
+      "trial": "trace-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "q8",
+      "trial": "edits-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "ud4",
+      "trial": "trace-l4-01-65536-r1",
+      "kind": "coding",
+      "outcome": "incorrect",
+      "excerpt": "[272, [21], [[0, 28], [1, 35], [2, 10], [3, 76], [4, 91]]]"
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "ud4",
+      "trial": "edits-l5-01-65536-r1",
+      "kind": "coding",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "ud4",
+      "trial": "edits-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "truncated",
+      "excerpt": ""
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "ud4",
+      "trial": "schedule-l6-01-65536-r1",
+      "kind": "coding",
+      "outcome": "truncated",
+      "excerpt": ""
+    }
+  ],
+  "memory": [
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "alias": "q4",
+      "min_ram_available_gib": 99.57,
+      "peak_swap_used_gib": 0.4,
+      "baseline_ram_available_gib": 120.27
+    },
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "alias": "q8",
+      "min_ram_available_gib": 88.96,
+      "peak_swap_used_gib": 0.4,
+      "baseline_ram_available_gib": 120.29
+    },
+    {
+      "run_id": "qwen3.8-27b-quick-20261231T181248Z",
+      "alias": "ud4",
+      "min_ram_available_gib": 100.11,
+      "peak_swap_used_gib": 0.4,
+      "baseline_ram_available_gib": 120.3
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "alias": "q4",
+      "min_ram_available_gib": 98.69,
+      "peak_swap_used_gib": 0.4,
+      "baseline_ram_available_gib": 120.26
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "alias": "q8",
+      "min_ram_available_gib": 87.96,
+      "peak_swap_used_gib": 0.4,
+      "baseline_ram_available_gib": 120.31
+    },
+    {
+      "run_id": "qwen3.8-27b-draft-20261231T182621Z",
+      "alias": "ud4",
+      "min_ram_available_gib": 99.19,
+      "peak_swap_used_gib": 0.4,
+      "baseline_ram_available_gib": 120.32
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "q4",
+      "min_ram_available_gib": 90.92,
+      "peak_swap_used_gib": 0.4,
+      "baseline_ram_available_gib": 120.29
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "q8",
+      "min_ram_available_gib": 79.79,
+      "peak_swap_used_gib": 0.4,
+      "baseline_ram_available_gib": 120.3
+    },
+    {
+      "run_id": "qwen3.8-27b-hard-20261231T183520Z",
+      "alias": "ud4",
+      "min_ram_available_gib": 91.15,
+      "peak_swap_used_gib": 0.4,
+      "baseline_ram_available_gib": 120.33
+    },
+    {
+      "run_id": "qwen3.8-27b-long-20270101T041156Z",
+      "alias": "q4",
+      "min_ram_available_gib": 91.05,
+      "peak_swap_used_gib": 0.4,
+      "baseline_ram_available_gib": 120.27
+    },
+    {
+      "run_id": "qwen3.8-27b-long-20270101T041156Z",
+      "alias": "q8",
+      "min_ram_available_gib": 80.25,
+      "peak_swap_used_gib": 0.4,
+      "baseline_ram_available_gib": 120.28
+    },
+    {
+      "run_id": "qwen3.8-27b-long-20270101T041156Z",
+      "alias": "ud4",
+      "min_ram_available_gib": 91.59,
+      "peak_swap_used_gib": 0.4,
+      "baseline_ram_available_gib": 120.32
+    }
+  ],
+  "gaps": []
+}
