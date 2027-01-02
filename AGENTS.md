@@ -2,6 +2,8 @@
 
 Follow the [runbook](docs/runbook.md). Use `uv run lab …` for every step of the benchmark cycle; add `--json` when you parse output. Commands that change the host need `--yes`: show the dry run first when acting for someone.
 
+Use the [pull request label guide](docs/pr-labels.md) when labeling PRs.
+
 ## Editorial decisions and CLI facts
 
 The CLI produces facts; agents and people make the editorial calls.
