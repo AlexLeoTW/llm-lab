@@ -1,0 +1,81 @@
+family = "mistral-small-4"
+summary = "Mistral Small 4 119B-A6B for local text and tool use"
+default_suite = "screen"
+# Ollama 0.40.25 detects only <think> tags, and this template uses [THINK], so it should reject
+# think = "on". Results are for the model without reasoning, which Mistral recommends for complex tasks.
+think = "off"
+
+# Preflight requires these from Ollama's /api/show for every candidate.
+[expect]
+capabilities = ["completion", "tools"]
+
+# Text and tool-use examples in the Mistral model card use temperature 0.1.
+[sampling]
+temperature = 0.1
+seed = 42
+
+# Start with q4 alone: smoke, hard, and scenes. Add q3 only if q4 competes with the served models,
+# and q5 (larger than the served Qwen3.8 Flash Next build) only if q3 is measurably worse than q4.
+[candidates.q3]
+tag = "mistral-small-4:119b-2603-ud-q3-k-s"
+imports = ["imports/mistral-small-4/bd93c721735aa32c035c0f19e738cb3371fd56ff/UD-Q3_K_S"]
+label = "Unsloth UD-Q3_K_S"
+source = "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/blob/bd93c721735aa32c035c0f19e738cb3371fd56ff/Mistral-Small-4-119B-2603-UD-Q3_K_S.gguf"
+default = false
+
+[candidates.q4]
+tag = "mistral-small-4:119b-2603-ud-q4-k-m"
+imports = ["imports/mistral-small-4/bd93c721735aa32c035c0f19e738cb3371fd56ff/UD-Q4_K_M"]
+label = "Unsloth UD-Q4_K_M"
+source = "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/tree/bd93c721735aa32c035c0f19e738cb3371fd56ff/UD-Q4_K_M"
+default = true
+
+[candidates.q5]
+tag = "mistral-small-4:119b-2603-ud-q5-k-m"
+imports = ["imports/mistral-small-4/bd93c721735aa32c035c0f19e738cb3371fd56ff/UD-Q5_K_M"]
+label = "Unsloth UD-Q5_K_M"
+source = "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/tree/bd93c721735aa32c035c0f19e738cb3371fd56ff/UD-Q5_K_M"
+default = false
+
+[suites.smoke]
+description = "One candidate, smallest settings: checks capture and grading end to end."
+candidates = ["q4"]
+blocks = [
+  { cases = "throughput", contexts = [8192], output = 128 },
+  { cases = ["coding-answer", "tool-call"], contexts = [8192], output = 4096 },
+]
+
+[suites.screen]
+description = "Every candidate at 8K and 32K, plus graded checks."
+candidates = ["q3", "q4"]
+blocks = [
+  { cases = "throughput", contexts = [8192, 32768], repeats = 2, output = 512 },
+  { cases = ["coding-answer", "tool-call"], contexts = [8192], output = 4096 },
+  { cases = "chat-quick", contexts = [32768], output = 4096 },
+]
+
+# The same tasks as the hard suites of the other families, to decide whether to go on.
+[suites.hard]
+description = "Gate against the served models: 15 long generated coding tasks at 64K."
+candidates = ["q4"]
+blocks = [{ cases = "coding-hard", contexts = [65536], output = 40960, params = { count = 1, levels = [4, 5, 6] } }]
+
+# The scenes suite of roles/fan-translation. It keeps this model's temperature, 0.1; the role uses 1.0.
+[suites.scenes]
+description = "Gate for the fan-translation role: 12 scenes with a glossary, each translated into the two other languages."
+candidates = ["q4"]
+blocks = [{ cases = "translate", contexts = [32768], output = 16384, options = { top_p = 0.95 } }]
+
+# Includes the 15 tasks of hard. That suite alone is too small to separate quants.
+[suites.quants]
+description = "Quant comparison: 60 long generated coding tasks at 64K."
+candidates = ["q3", "q4"]
+blocks = [{ cases = "coding-hard", contexts = [65536], output = 40960, params = { count = 4, levels = [4, 5, 6] } }]
+
+[suites.long]
+description = "Throughput at 128K and 256K allocations, plus a synthetic 256K retrieval task."
+candidates = ["q3", "q4"]
+blocks = [
+  { cases = "throughput", contexts = [131072, 262144], repeats = 2, output = 1024 },
+  { cases = "retrieval", contexts = [262144], output = 8192 },
+]
